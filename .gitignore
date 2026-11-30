@@ -9,3 +9,7 @@
 __pycache__/
 .ipynb_checkpoints/
 .env
+_eda_cache_*/
+~$*.docx
+*.parquet
+*.tmp
