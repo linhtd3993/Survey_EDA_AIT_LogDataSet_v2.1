@@ -1,0 +1,3073 @@
+{
+  "schema_version": "1.1.0",
+  "source_id": "ait_lds",
+  "stage": "B",
+  "run": {
+    "run_id": "ait_lds-B-20261201T180212Z-31618bc0d543",
+    "mode": "full",
+    "execution_status": "completed",
+    "started_at": "2026-12-01T18:02:12Z",
+    "finished_at": "2026-12-01T18:02:18Z",
+    "git_commit": "31fd18e11e8903b8abe2fa4670a99c5afa8afa83",
+    "git_dirty": true,
+    "environment": {
+      "python": "3.12.13",
+      "libraries": {
+        "pandas": "3.1.1",
+        "numpy": "2.5.5",
+        "PyYAML": "6.0.4"
+      }
+    },
+    "sample": null,
+    "requested_items": [
+      "B1.1",
+      "B1.2",
+      "B1.3",
+      "B1.4",
+      "B1.5",
+      "B2",
+      "B3.1",
+      "B3.2",
+      "B3.3",
+      "B3.4",
+      "B4",
+      "B5.1",
+      "B5.2",
+      "B5.3",
+      "B6.1",
+      "B6.2",
+      "B6.3",
+      "B6.4",
+      "B6.5",
+      "B6.6",
+      "B7",
+      "B8",
+      "B9"
+    ],
+    "error": null,
+    "requirements": {
+      "B1.1": {
+        "figure_roles": [
+          "account_volume",
+          "failure_distribution"
+        ]
+      },
+      "B1.2": {
+        "figure_roles": [
+          "lorenz"
+        ]
+      },
+      "B1.4": {
+        "figure_roles": [
+          "daily_volume"
+        ]
+      },
+      "B2": {
+        "figure_roles": [
+          "window_distribution",
+          "novelty_rates"
+        ]
+      },
+      "B3.1": {
+        "figure_roles": [
+          "session_volume"
+        ]
+      },
+      "B3.2": {
+        "figure_roles": [
+          "transition_matrix"
+        ]
+      },
+      "B5.1": {
+        "figure_roles": [
+          "stability"
+        ]
+      },
+      "B5.2": {
+        "figure_roles": [
+          "cold_start"
+        ]
+      },
+      "B5.3": {
+        "figure_roles": [
+          "segment_stability"
+        ]
+      },
+      "B6.1": {
+        "figure_roles": [
+          "numeric_association"
+        ]
+      },
+      "B6.2": {
+        "figure_roles": [
+          "categorical_association"
+        ]
+      },
+      "B6.3": {
+        "figure_roles": [
+          "graph_degree"
+        ]
+      },
+      "B7": {
+        "figure_roles": [
+          "missingness"
+        ]
+      }
+    }
+  },
+  "scope": {
+    "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+    "resource_ids": [
+      "auth_log_development"
+    ],
+    "snapshot_id": null,
+    "evaluation_protocol_ref": null
+  },
+  "references": {
+    "template": {
+      "path": "reports/eda/ait_lds/runs/ait_lds-B-20261201T180212Z-31618bc0d543/inputs/template.md",
+      "sha256": "525d1ceaa6cd5d8febf202d1102b3451e80b96809dfafe641dfdac0bf0f48bf4"
+    },
+    "datasheet": {
+      "path": "research/datasets/datasheets/ait_lds.md",
+      "sha256": "bda4e8786098ee114210fb03742870fe6e2d331285e7039cd385822153924da1"
+    },
+    "protocol": {
+      "path": "research/protocols/ait_lds.md",
+      "sha256": "b2ae38aca09badf9ea7fbb11b3d0eba1b433c80ff073e43784b35383dc54b13e"
+    },
+    "audit": {
+      "path": "reports/eda/ait_lds/DATA_INTEGRITY_AUDIT.md",
+      "sha256": "b7ca4eec7e17775902ccc668203ca13232e6813cd878e29405d1d5f33f230e9c"
+    },
+    "snapshot_manifest": {
+      "path": "outputs/pipeline/ait_lds/ait-auth-v2/manifest.json",
+      "sha256": "a80c149c91126be7b7c745111286b939c65109b03b735f2cd3c8385ea88676be"
+    },
+    "parent_a": {
+      "path": "reports/eda/ait_lds/results_a.json",
+      "sha256": "65bae87e8c3eb37c20d74ddbcea60accb511eea1da0fa11d8af2a0eda5b64f8d"
+    },
+    "behavior_code": {
+      "path": "src/ait_eda/behavior.py",
+      "sha256": "29f7a5d21635a648d375cc3638530b4a7136f94daf47859666a796d53efce1c0"
+    },
+    "notebook": {
+      "path": "reports/eda/ait_lds/runs/ait_lds-B-20261201T180212Z-31618bc0d543/inputs/notebook.ipynb",
+      "sha256": "29504d5650db6749739f5b116fd5df0fedfaf1ee23677364b827ee5c757dffbe"
+    }
+  },
+  "resources": [
+    {
+      "resource_id": "auth_log_development",
+      "path": "outputs\\pipeline\\ait_lds\\ait-auth-v2\\development\\events.csv",
+      "rows": 51907
+    }
+  ],
+  "items": {
+    "B1.1": {
+      "title": "Khối lượng",
+      "status": "measured",
+      "reason": null,
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "B1.1"
+        },
+        {
+          "ref_id": "protocol",
+          "section": "Source-Time Replay"
+        },
+        {
+          "ref_id": "snapshot_manifest",
+          "section": "ait-auth-v2"
+        }
+      ],
+      "tables": [
+        {
+          "table_id": "b1_1_volume",
+          "title": "Event volume and outcome counts per host-scoped account",
+          "scope": {
+            "resource_ids": [
+              "auth_log_development"
+            ],
+            "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+            "filter": null
+          },
+          "columns": [
+            {
+              "key": "n",
+              "label": "n",
+              "type": "integer",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "p50",
+              "label": "p50",
+              "type": "number",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "p90",
+              "label": "p90",
+              "type": "number",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "p99",
+              "label": "p99",
+              "type": "number",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "max",
+              "label": "max",
+              "type": "number",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "accounts",
+              "label": "accounts",
+              "type": "integer",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "events",
+              "label": "events",
+              "type": "integer",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "success",
+              "label": "success",
+              "type": "integer",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "failure",
+              "label": "failure",
+              "type": "integer",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "unknown",
+              "label": "unknown",
+              "type": "integer",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "status",
+              "label": "Trạng thái",
+              "type": "string"
+            },
+            {
+              "key": "reason",
+              "label": "Lý do",
+              "type": "string"
+            }
+          ],
+          "rows": [
+            {
+              "n": 177,
+              "p50": 110.0,
+              "p90": 908.4,
+              "p99": 1225.0,
+              "max": 1231.0,
+              "accounts": 177,
+              "events": 51907,
+              "success": 24874,
+              "failure": 590,
+              "unknown": 26443,
+              "status": "measured",
+              "reason": null
+            }
+          ]
+        }
+      ],
+      "artifact_ids": [
+        "fig_B1_1_b1_1_ccdf",
+        "fig_B1_1_b1_1_failure_hist"
+      ]
+    },
+    "B1.2": {
+      "title": "Mức tập trung",
+      "status": "measured",
+      "reason": null,
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "B1.2"
+        },
+        {
+          "ref_id": "protocol",
+          "section": "Source-Time Replay"
+        },
+        {
+          "ref_id": "snapshot_manifest",
+          "section": "ait-auth-v2"
+        }
+      ],
+      "tables": [
+        {
+          "table_id": "b1_2_concentration",
+          "title": "Account event concentration and Gini coefficient",
+          "scope": {
+            "resource_ids": [
+              "auth_log_development"
+            ],
+            "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+            "filter": null
+          },
+          "columns": [
+            {
+              "key": "gini",
+              "label": "gini",
+              "type": "number",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "account_fraction_for_80pct",
+              "label": "account_fraction_for_80pct",
+              "type": "number",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "top_1pct_event_fraction",
+              "label": "top_1pct_event_fraction",
+              "type": "number",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "accounts_over_1pct",
+              "label": "accounts_over_1pct",
+              "type": "integer",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "accounts",
+              "label": "accounts",
+              "type": "integer",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "status",
+              "label": "Trạng thái",
+              "type": "string"
+            },
+            {
+              "key": "reason",
+              "label": "Lý do",
+              "type": "string"
+            }
+          ],
+          "rows": [
+            {
+              "gini": 0.6652684685202425,
+              "account_fraction_for_80pct": 0.2655367231638418,
+              "top_1pct_event_fraction": 0.04731539098772805,
+              "accounts_over_1pct": 46,
+              "accounts": 177,
+              "status": "measured",
+              "reason": null
+            }
+          ]
+        }
+      ],
+      "artifact_ids": [
+        "fig_B1_2_b1_2_lorenz"
+      ]
+    },
+    "B1.3": {
+      "title": "Độ dài lịch sử",
+      "status": "measured",
+      "reason": null,
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "B1.3"
+        },
+        {
+          "ref_id": "protocol",
+          "section": "Source-Time Replay"
+        },
+        {
+          "ref_id": "snapshot_manifest",
+          "section": "ait-auth-v2"
+        }
+      ],
+      "tables": [
+        {
+          "table_id": "b1_3_history",
+          "title": "Account active span and active days distribution",
+          "scope": {
+            "resource_ids": [
+              "auth_log_development"
+            ],
+            "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+            "filter": null
+          },
+          "columns": [
+            {
+              "key": "n",
+              "label": "n",
+              "type": "integer",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "p50",
+              "label": "p50",
+              "type": "number",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "p90",
+              "label": "p90",
+              "type": "number",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "p99",
+              "label": "p99",
+              "type": "number",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "max",
+              "label": "max",
+              "type": "number",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "accounts",
+              "label": "accounts",
+              "type": "integer",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "active_days_p50",
+              "label": "active_days_p50",
+              "type": "number",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "active_days_p90",
+              "label": "active_days_p90",
+              "type": "number",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "status",
+              "label": "Trạng thái",
+              "type": "string"
+            },
+            {
+              "key": "reason",
+              "label": "Lý do",
+              "type": "string"
+            }
+          ],
+          "rows": [
+            {
+              "n": 177,
+              "p50": 4.021331018518518,
+              "p90": 5.979166666666667,
+              "p99": 6.985519444444445,
+              "max": 6.99755787037037,
+              "accounts": 177,
+              "active_days_p50": 3.0,
+              "active_days_p90": 6.0,
+              "status": "measured",
+              "reason": null
+            }
+          ]
+        }
+      ],
+      "artifact_ids": []
+    },
+    "B1.4": {
+      "title": "Đột biến và điểm thay đổi",
+      "status": "not_applicable",
+      "reason": "Mỗi scenario AIT chỉ dài ~4–6 ngày nên không đủ cửa sổ 7 ngày trước và 7 ngày sau theo quy tắc B1.4.",
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "B1.4"
+        },
+        {
+          "ref_id": "protocol",
+          "section": "Source-Time Replay"
+        },
+        {
+          "ref_id": "snapshot_manifest",
+          "section": "ait-auth-v2"
+        }
+      ],
+      "tables": [
+        {
+          "table_id": "b1_4_window_check",
+          "title": "Scenario duration check for 7-day spike/changepoint rule",
+          "scope": {
+            "resource_ids": [
+              "auth_log_development"
+            ],
+            "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+            "filter": null
+          },
+          "columns": [
+            {
+              "key": "observed_distinct_days",
+              "label": "observed_distinct_days",
+              "type": "integer",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "required_before_after_days",
+              "label": "required_before_after_days",
+              "type": "integer",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "decision",
+              "label": "decision",
+              "type": "string"
+            },
+            {
+              "key": "status",
+              "label": "Trạng thái",
+              "type": "string"
+            },
+            {
+              "key": "reason",
+              "label": "Lý do",
+              "type": "string"
+            }
+          ],
+          "rows": [
+            {
+              "observed_distinct_days": 27,
+              "required_before_after_days": 15,
+              "decision": "not_applicable_short_scenarios",
+              "status": "not_applicable",
+              "reason": "Mỗi scenario AIT chỉ dài ~4–6 ngày nên không đủ cửa sổ 7 ngày trước và 7 ngày sau theo quy tắc B1.4."
+            }
+          ]
+        }
+      ],
+      "artifact_ids": []
+    },
+    "B1.5": {
+      "title": "Ngoại lai",
+      "status": "measured",
+      "reason": null,
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "B1.5"
+        },
+        {
+          "ref_id": "protocol",
+          "section": "Source-Time Replay"
+        },
+        {
+          "ref_id": "snapshot_manifest",
+          "section": "ait-auth-v2"
+        }
+      ],
+      "tables": [
+        {
+          "table_id": "b1_5_outliers",
+          "title": "Account event volume outliers (Q3 + 3*IQR)",
+          "scope": {
+            "resource_ids": [
+              "auth_log_development"
+            ],
+            "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+            "filter": null
+          },
+          "columns": [
+            {
+              "key": "metric",
+              "label": "metric",
+              "type": "string"
+            },
+            {
+              "key": "threshold",
+              "label": "threshold",
+              "type": "number",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "outliers",
+              "label": "outliers",
+              "type": "integer",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "accounts",
+              "label": "accounts",
+              "type": "integer",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "classification",
+              "label": "classification",
+              "type": "string"
+            },
+            {
+              "key": "status",
+              "label": "Trạng thái",
+              "type": "string"
+            },
+            {
+              "key": "reason",
+              "label": "Lý do",
+              "type": "string"
+            }
+          ],
+          "rows": [
+            {
+              "metric": "events_per_account",
+              "threshold": 2375.0,
+              "outliers": 0,
+              "accounts": 177,
+              "classification": "valid_but_rare_in_synthetic_testbed",
+              "status": "measured",
+              "reason": null
+            }
+          ]
+        }
+      ],
+      "artifact_ids": []
+    },
+    "B2": {
+      "title": "Quan hệ thực thể",
+      "status": "measured",
+      "reason": null,
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "B2"
+        },
+        {
+          "ref_id": "protocol",
+          "section": "Source-Time Replay"
+        },
+        {
+          "ref_id": "snapshot_manifest",
+          "section": "ait-auth-v2"
+        }
+      ],
+      "tables": [
+        {
+          "table_id": "b2_novelty",
+          "title": "Entity novelty rates across prior account history",
+          "scope": {
+            "resource_ids": [
+              "auth_log_development"
+            ],
+            "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+            "filter": null
+          },
+          "columns": [
+            {
+              "key": "attribute",
+              "label": "attribute",
+              "type": "string"
+            },
+            {
+              "key": "evaluated",
+              "label": "evaluated",
+              "type": "integer",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "new_values",
+              "label": "new_values",
+              "type": "integer",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "new_rate",
+              "label": "new_rate",
+              "type": "number",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "status",
+              "label": "Trạng thái",
+              "type": "string"
+            },
+            {
+              "key": "reason",
+              "label": "Lý do",
+              "type": "string"
+            }
+          ],
+          "rows": [
+            {
+              "attribute": "network_key",
+              "evaluated": 838,
+              "new_values": 105,
+              "new_rate": 0.12529832935560858,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "attribute": "target_device_key",
+              "evaluated": 51907,
+              "new_values": 177,
+              "new_rate": 0.003409944708806134,
+              "status": "measured",
+              "reason": null
+            }
+          ]
+        }
+      ],
+      "artifact_ids": [
+        "fig_B2_b2_window_dist",
+        "fig_B2_b2_novelty_rates"
+      ]
+    },
+    "B3.1": {
+      "title": "Dựng phiên",
+      "status": "measured",
+      "reason": null,
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "B3.1"
+        },
+        {
+          "ref_id": "protocol",
+          "section": "Source-Time Replay"
+        },
+        {
+          "ref_id": "snapshot_manifest",
+          "section": "ait-auth-v2"
+        }
+      ],
+      "tables": [
+        {
+          "table_id": "b3_1_sessions",
+          "title": "Inferred inactivity sessions (15m, 30m, 60m)",
+          "scope": {
+            "resource_ids": [
+              "auth_log_development"
+            ],
+            "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+            "filter": null
+          },
+          "columns": [
+            {
+              "key": "method",
+              "label": "method",
+              "type": "string"
+            },
+            {
+              "key": "sessions",
+              "label": "sessions",
+              "type": "integer",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "events_covered",
+              "label": "events_covered",
+              "type": "integer",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "events_p50",
+              "label": "events_p50",
+              "type": "number",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "events_p90",
+              "label": "events_p90",
+              "type": "number",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "events_p99",
+              "label": "events_p99",
+              "type": "number",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "events_max",
+              "label": "events_max",
+              "type": "number",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "seconds_p50",
+              "label": "seconds_p50",
+              "type": "number",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "seconds_p90",
+              "label": "seconds_p90",
+              "type": "number",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "seconds_p99",
+              "label": "seconds_p99",
+              "type": "number",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "seconds_max",
+              "label": "seconds_max",
+              "type": "number",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "status",
+              "label": "Trạng thái",
+              "type": "string"
+            },
+            {
+              "key": "reason",
+              "label": "Lý do",
+              "type": "string"
+            }
+          ],
+          "rows": [
+            {
+              "method": "inactivity_15m",
+              "sessions": 13285,
+              "events_covered": 51907,
+              "events_p50": 2.0,
+              "events_p90": 4.0,
+              "events_p99": 10.0,
+              "events_max": 1164.0,
+              "seconds_p50": 0.0,
+              "seconds_p90": 480.0,
+              "seconds_p99": 2280.0,
+              "seconds_max": 517502.0,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "method": "inactivity_30m",
+              "sessions": 3433,
+              "events_covered": 51907,
+              "events_p50": 2.0,
+              "events_p90": 4.0,
+              "events_p99": 408.0,
+              "events_max": 1164.0,
+              "seconds_p50": 0.0,
+              "seconds_p90": 540.0,
+              "seconds_p99": 231047.31999999942,
+              "seconds_max": 517502.0,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "method": "inactivity_60m",
+              "sessions": 441,
+              "events_covered": 51907,
+              "events_p50": 6.0,
+              "events_p90": 596.0,
+              "events_p99": 1199.4000000000015,
+              "events_max": 1231.0,
+              "seconds_p50": 221.0,
+              "seconds_p90": 343800.0,
+              "seconds_p99": 567843.2000000019,
+              "seconds_max": 602978.0,
+              "status": "measured",
+              "reason": null
+            }
+          ]
+        }
+      ],
+      "artifact_ids": [
+        "fig_B3_1_b3_1_session_ccdf"
+      ]
+    },
+    "B3.2": {
+      "title": "Chuyển tiếp",
+      "status": "measured",
+      "reason": null,
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "B3.2"
+        },
+        {
+          "ref_id": "protocol",
+          "section": "Source-Time Replay"
+        },
+        {
+          "ref_id": "snapshot_manifest",
+          "section": "ait-auth-v2"
+        }
+      ],
+      "tables": [
+        {
+          "table_id": "b3_2_transitions",
+          "title": "Consecutive action_type transition counts and rates",
+          "scope": {
+            "resource_ids": [
+              "auth_log_development"
+            ],
+            "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+            "filter": null
+          },
+          "columns": [
+            {
+              "key": "from_action",
+              "label": "from_action",
+              "type": "string"
+            },
+            {
+              "key": "to_action",
+              "label": "to_action",
+              "type": "string"
+            },
+            {
+              "key": "pairs",
+              "label": "pairs",
+              "type": "integer",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "pair_rate",
+              "label": "pair_rate",
+              "type": "number",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "status",
+              "label": "Trạng thái",
+              "type": "string"
+            },
+            {
+              "key": "reason",
+              "label": "Lý do",
+              "type": "string"
+            }
+          ],
+          "rows": [
+            {
+              "from_action": "session_create",
+              "to_action": "logout",
+              "pairs": 23985,
+              "pair_rate": 0.46365745215542237,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "from_action": "logout",
+              "to_action": "session_create",
+              "pairs": 23860,
+              "pair_rate": 0.46124105934660736,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "from_action": "user_impersonate",
+              "to_action": "user_impersonate",
+              "pairs": 1801,
+              "pair_rate": 0.034815387589406534,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "from_action": "login",
+              "to_action": "login",
+              "pairs": 525,
+              "pair_rate": 0.010148849797023005,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "from_action": "session_create",
+              "to_action": "session_create",
+              "pairs": 446,
+              "pair_rate": 0.008621689541851923,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "from_action": "logout",
+              "to_action": "logout",
+              "pairs": 358,
+              "pair_rate": 0.006920549004446163,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "from_action": "login",
+              "to_action": "session_create",
+              "pairs": 248,
+              "pair_rate": 0.004794123332688962,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "from_action": "logout",
+              "to_action": "login",
+              "pairs": 205,
+              "pair_rate": 0.003962884206456602,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "from_action": "session_create",
+              "to_action": "user_impersonate",
+              "pairs": 160,
+              "pair_rate": 0.003092982795283201,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "from_action": "user_impersonate",
+              "to_action": "logout",
+              "pairs": 131,
+              "pair_rate": 0.002532379663638121,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "from_action": "session_create",
+              "to_action": "login",
+              "pairs": 8,
+              "pair_rate": 0.00015464913976416007,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "from_action": "user_impersonate",
+              "to_action": "login",
+              "pairs": 2,
+              "pair_rate": 3.866228494104002e-05,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "from_action": "logout",
+              "to_action": "user_impersonate",
+              "pairs": 1,
+              "pair_rate": 1.933114247052001e-05,
+              "status": "measured",
+              "reason": null
+            }
+          ]
+        }
+      ],
+      "artifact_ids": [
+        "fig_B3_2_b3_2_transition_matrix"
+      ]
+    },
+    "B3.3": {
+      "title": "Chuyển tiếp hiếm",
+      "status": "measured",
+      "reason": null,
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "B3.3"
+        },
+        {
+          "ref_id": "protocol",
+          "section": "Source-Time Replay"
+        },
+        {
+          "ref_id": "snapshot_manifest",
+          "section": "ait-auth-v2"
+        }
+      ],
+      "tables": [
+        {
+          "table_id": "b3_3_rare_transitions",
+          "title": "Rare action_type transitions (< 0.01%)",
+          "scope": {
+            "resource_ids": [
+              "auth_log_development"
+            ],
+            "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+            "filter": null
+          },
+          "columns": [
+            {
+              "key": "from_action",
+              "label": "from_action",
+              "type": "string"
+            },
+            {
+              "key": "to_action",
+              "label": "to_action",
+              "type": "string"
+            },
+            {
+              "key": "pairs",
+              "label": "pairs",
+              "type": "integer",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "pair_rate",
+              "label": "pair_rate",
+              "type": "number",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "status",
+              "label": "Trạng thái",
+              "type": "string"
+            },
+            {
+              "key": "reason",
+              "label": "Lý do",
+              "type": "string"
+            }
+          ],
+          "rows": [
+            {
+              "from_action": "logout",
+              "to_action": "user_impersonate",
+              "pairs": 1,
+              "pair_rate": 1.933114247052001e-05,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "from_action": "user_impersonate",
+              "to_action": "login",
+              "pairs": 2,
+              "pair_rate": 3.866228494104002e-05,
+              "status": "measured",
+              "reason": null
+            }
+          ]
+        }
+      ],
+      "artifact_ids": []
+    },
+    "B3.4": {
+      "title": "Yêu cầu, quyết định, kết quả",
+      "status": "not_applicable",
+      "reason": "auth.log không có chuỗi gateway requested -> decided -> completed/denied; các giá trị stage chỉ phản ánh syslog lifecycle.",
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "B3.4"
+        },
+        {
+          "ref_id": "protocol",
+          "section": "Source-Time Replay"
+        },
+        {
+          "ref_id": "snapshot_manifest",
+          "section": "ait-auth-v2"
+        }
+      ],
+      "tables": [
+        {
+          "table_id": "b3_4_stage_check",
+          "title": "Observed stage tokens in auth.log snapshot",
+          "scope": {
+            "resource_ids": [
+              "auth_log_development"
+            ],
+            "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+            "filter": null
+          },
+          "columns": [
+            {
+              "key": "stage",
+              "label": "stage",
+              "type": "string"
+            },
+            {
+              "key": "events",
+              "label": "events",
+              "type": "integer",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "status",
+              "label": "Trạng thái",
+              "type": "string"
+            },
+            {
+              "key": "reason",
+              "label": "Lý do",
+              "type": "string"
+            }
+          ],
+          "rows": [
+            {
+              "stage": "completed",
+              "events": 24626,
+              "status": "not_applicable",
+              "reason": "auth.log không có chuỗi gateway requested -> decided -> completed/denied; các giá trị stage chỉ phản ánh syslog lifecycle."
+            },
+            {
+              "stage": "observed",
+              "events": 24481,
+              "status": "not_applicable",
+              "reason": "auth.log không có chuỗi gateway requested -> decided -> completed/denied; các giá trị stage chỉ phản ánh syslog lifecycle."
+            },
+            {
+              "stage": "attempted",
+              "events": 2800,
+              "status": "not_applicable",
+              "reason": "auth.log không có chuỗi gateway requested -> decided -> completed/denied; các giá trị stage chỉ phản ánh syslog lifecycle."
+            }
+          ]
+        }
+      ],
+      "artifact_ids": []
+    },
+    "B4": {
+      "title": "Nhóm đồng cấp",
+      "status": "not_applicable",
+      "reason": "Nguồn AIT auth.log không có thuộc tính vai trò hoặc phòng ban được xác minh tại thời điểm sự kiện.",
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "B4"
+        },
+        {
+          "ref_id": "protocol",
+          "section": "Source-Time Replay"
+        },
+        {
+          "ref_id": "snapshot_manifest",
+          "section": "ait-auth-v2"
+        }
+      ],
+      "tables": [],
+      "artifact_ids": []
+    },
+    "B5.1": {
+      "title": "Ổn định giữa hai cửa sổ",
+      "status": "measured",
+      "reason": null,
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "B5.1"
+        },
+        {
+          "ref_id": "protocol",
+          "section": "Source-Time Replay"
+        },
+        {
+          "ref_id": "snapshot_manifest",
+          "section": "ait-auth-v2"
+        }
+      ],
+      "tables": [
+        {
+          "table_id": "b5_1_psi",
+          "title": "Distribution stability (PSI) between early and late halves",
+          "scope": {
+            "resource_ids": [
+              "auth_log_development"
+            ],
+            "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+            "filter": null
+          },
+          "columns": [
+            {
+              "key": "metric",
+              "label": "metric",
+              "type": "string"
+            },
+            {
+              "key": "psi",
+              "label": "psi",
+              "type": "number",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "early_events",
+              "label": "early_events",
+              "type": "integer",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "late_events",
+              "label": "late_events",
+              "type": "integer",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "status",
+              "label": "Trạng thái",
+              "type": "string"
+            },
+            {
+              "key": "reason",
+              "label": "Lý do",
+              "type": "string"
+            }
+          ],
+          "rows": [
+            {
+              "metric": "events_per_account",
+              "psi": 0.06553464940412669,
+              "early_events": 25933,
+              "late_events": 25974,
+              "status": "measured",
+              "reason": null
+            }
+          ]
+        }
+      ],
+      "artifact_ids": [
+        "fig_B5_1_b5_1_stability"
+      ]
+    },
+    "B5.2": {
+      "title": "Khởi động lạnh",
+      "status": "measured",
+      "reason": null,
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "B5.2"
+        },
+        {
+          "ref_id": "protocol",
+          "section": "Source-Time Replay"
+        },
+        {
+          "ref_id": "snapshot_manifest",
+          "section": "ait-auth-v2"
+        }
+      ],
+      "tables": [
+        {
+          "table_id": "b5_2_cold_start",
+          "title": "Network novelty rate by prior history length",
+          "scope": {
+            "resource_ids": [
+              "auth_log_development"
+            ],
+            "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+            "filter": null
+          },
+          "columns": [
+            {
+              "key": "history_events",
+              "label": "history_events",
+              "type": "integer",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "evaluated",
+              "label": "evaluated",
+              "type": "integer",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "new_rate",
+              "label": "new_rate",
+              "type": "number",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "status",
+              "label": "Trạng thái",
+              "type": "string"
+            },
+            {
+              "key": "reason",
+              "label": "Lý do",
+              "type": "string"
+            }
+          ],
+          "rows": [
+            {
+              "history_events": 1,
+              "evaluated": 733,
+              "new_rate": 0.0,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "history_events": 2,
+              "evaluated": 656,
+              "new_rate": 0.0,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "history_events": 5,
+              "evaluated": 526,
+              "new_rate": 0.0,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "history_events": 10,
+              "evaluated": 399,
+              "new_rate": 0.0,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "history_events": 20,
+              "evaluated": 353,
+              "new_rate": 0.0,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "history_events": 50,
+              "evaluated": 263,
+              "new_rate": 0.0,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "history_events": 100,
+              "evaluated": 137,
+              "new_rate": 0.0,
+              "status": "measured",
+              "reason": null
+            }
+          ]
+        }
+      ],
+      "artifact_ids": [
+        "fig_B5_2_b5_2_cold_start"
+      ]
+    },
+    "B5.3": {
+      "title": "Ổn định giữa các phân đoạn",
+      "status": "measured",
+      "reason": null,
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "B5.3"
+        },
+        {
+          "ref_id": "protocol",
+          "section": "Source-Time Replay"
+        },
+        {
+          "ref_id": "snapshot_manifest",
+          "section": "ait-auth-v2"
+        }
+      ],
+      "tables": [
+        {
+          "table_id": "b5_3_segment_psi",
+          "title": "Segment stability PSI by action_type (>= 1% share)",
+          "scope": {
+            "resource_ids": [
+              "auth_log_development"
+            ],
+            "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+            "filter": null
+          },
+          "columns": [
+            {
+              "key": "segment",
+              "label": "segment",
+              "type": "string"
+            },
+            {
+              "key": "events",
+              "label": "events",
+              "type": "integer",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "psi_vs_rest",
+              "label": "psi_vs_rest",
+              "type": "number",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "status",
+              "label": "Trạng thái",
+              "type": "string"
+            },
+            {
+              "key": "reason",
+              "label": "Lý do",
+              "type": "string"
+            }
+          ],
+          "rows": [
+            {
+              "segment": "session_create",
+              "events": 24626,
+              "psi_vs_rest": 0.5176878328464335,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "segment": "logout",
+              "events": 24481,
+              "psi_vs_rest": 0.3285411624580041,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "segment": "user_impersonate",
+              "events": 1962,
+              "psi_vs_rest": 1.8507389541340515,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "segment": "login",
+              "events": 838,
+              "psi_vs_rest": 3.620534072812919,
+              "status": "measured",
+              "reason": null
+            }
+          ]
+        }
+      ],
+      "artifact_ids": [
+        "fig_B5_3_b5_3_segment_stability"
+      ]
+    },
+    "B6.1": {
+      "title": "Số – số",
+      "status": "measured",
+      "reason": null,
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "B6.1"
+        },
+        {
+          "ref_id": "protocol",
+          "section": "Source-Time Replay"
+        },
+        {
+          "ref_id": "snapshot_manifest",
+          "section": "ait-auth-v2"
+        }
+      ],
+      "tables": [
+        {
+          "table_id": "b6_1_spearman",
+          "title": "Pairwise Spearman correlation across account metrics",
+          "scope": {
+            "resource_ids": [
+              "auth_log_development"
+            ],
+            "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+            "filter": null
+          },
+          "columns": [
+            {
+              "key": "left",
+              "label": "left",
+              "type": "string"
+            },
+            {
+              "key": "right",
+              "label": "right",
+              "type": "string"
+            },
+            {
+              "key": "spearman",
+              "label": "spearman",
+              "type": "number",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "accounts",
+              "label": "accounts",
+              "type": "integer",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "status",
+              "label": "Trạng thái",
+              "type": "string"
+            },
+            {
+              "key": "reason",
+              "label": "Lý do",
+              "type": "string"
+            }
+          ],
+          "rows": [
+            {
+              "left": "events",
+              "right": "failures",
+              "spearman": -0.7089107192522228,
+              "accounts": 177,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "left": "events",
+              "right": "failure_rate",
+              "spearman": -0.7994052400046846,
+              "accounts": 177,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "left": "events",
+              "right": "networks",
+              "spearman": -0.8294524605244822,
+              "accounts": 177,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "left": "events",
+              "right": "span_days",
+              "spearman": 0.8026666259830928,
+              "accounts": 177,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "left": "events",
+              "right": "active_days",
+              "spearman": 0.8492690563769106,
+              "accounts": 177,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "left": "failures",
+              "right": "failure_rate",
+              "spearman": 0.9685742788784606,
+              "accounts": 177,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "left": "failures",
+              "right": "networks",
+              "spearman": 0.6110154580236073,
+              "accounts": 177,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "left": "failures",
+              "right": "span_days",
+              "spearman": -0.5596746040035011,
+              "accounts": 177,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "left": "failures",
+              "right": "active_days",
+              "spearman": -0.41600359605382686,
+              "accounts": 177,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "left": "failure_rate",
+              "right": "networks",
+              "spearman": 0.6308400618805605,
+              "accounts": 177,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "left": "failure_rate",
+              "right": "span_days",
+              "spearman": -0.6609705398752306,
+              "accounts": 177,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "left": "failure_rate",
+              "right": "active_days",
+              "spearman": -0.527691231092086,
+              "accounts": 177,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "left": "networks",
+              "right": "span_days",
+              "spearman": -0.5320580714850707,
+              "accounts": 177,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "left": "networks",
+              "right": "active_days",
+              "spearman": -0.7812143756371313,
+              "accounts": 177,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "left": "span_days",
+              "right": "active_days",
+              "spearman": 0.7655096290243306,
+              "accounts": 177,
+              "status": "measured",
+              "reason": null
+            }
+          ]
+        }
+      ],
+      "artifact_ids": [
+        "fig_B6_1_b6_1_numeric_assoc"
+      ]
+    },
+    "B6.2": {
+      "title": "Phân loại – phân loại",
+      "status": "measured",
+      "reason": null,
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "B6.2"
+        },
+        {
+          "ref_id": "protocol",
+          "section": "Source-Time Replay"
+        },
+        {
+          "ref_id": "snapshot_manifest",
+          "section": "ait-auth-v2"
+        }
+      ],
+      "tables": [
+        {
+          "table_id": "b6_2_cramers",
+          "title": "Pairwise Cramér's V across categorical event fields",
+          "scope": {
+            "resource_ids": [
+              "auth_log_development"
+            ],
+            "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+            "filter": null
+          },
+          "columns": [
+            {
+              "key": "left",
+              "label": "left",
+              "type": "string"
+            },
+            {
+              "key": "right",
+              "label": "right",
+              "type": "string"
+            },
+            {
+              "key": "cramers_v",
+              "label": "cramers_v",
+              "type": "number",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "events",
+              "label": "events",
+              "type": "integer",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "status",
+              "label": "Trạng thái",
+              "type": "string"
+            },
+            {
+              "key": "reason",
+              "label": "Lý do",
+              "type": "string"
+            }
+          ],
+          "rows": [
+            {
+              "left": "event_class",
+              "right": "action_type",
+              "cramers_v": 0.9999999999999999,
+              "events": 51907,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "left": "event_class",
+              "right": "stage",
+              "cramers_v": 0.7071067811865475,
+              "events": 51907,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "left": "event_class",
+              "right": "outcome",
+              "cramers_v": 0.6079540545921611,
+              "events": 51907,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "left": "event_class",
+              "right": "auth_method",
+              "cramers_v": 0.5408906953151359,
+              "events": 51907,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "left": "action_type",
+              "right": "stage",
+              "cramers_v": 0.9999999999999999,
+              "events": 51907,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "left": "action_type",
+              "right": "outcome",
+              "cramers_v": 0.921150816127716,
+              "events": 51907,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "left": "action_type",
+              "right": "auth_method",
+              "cramers_v": 0.5408906953151359,
+              "events": 51907,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "left": "stage",
+              "right": "outcome",
+              "cramers_v": 0.7679260752201642,
+              "events": 51907,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "left": "stage",
+              "right": "auth_method",
+              "cramers_v": 0.2901653359033055,
+              "events": 51907,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "left": "outcome",
+              "right": "auth_method",
+              "cramers_v": 0.07223158588365759,
+              "events": 51907,
+              "status": "measured",
+              "reason": null
+            }
+          ]
+        }
+      ],
+      "artifact_ids": [
+        "fig_B6_2_b6_2_cat_assoc"
+      ]
+    },
+    "B6.3": {
+      "title": "Đồ thị thực thể",
+      "status": "measured",
+      "reason": null,
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "B6.3"
+        },
+        {
+          "ref_id": "protocol",
+          "section": "Source-Time Replay"
+        },
+        {
+          "ref_id": "snapshot_manifest",
+          "section": "ait-auth-v2"
+        }
+      ],
+      "tables": [
+        {
+          "table_id": "b6_3_graph",
+          "title": "Bipartite account-device graph degree summary",
+          "scope": {
+            "resource_ids": [
+              "auth_log_development"
+            ],
+            "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+            "filter": null
+          },
+          "columns": [
+            {
+              "key": "account_nodes",
+              "label": "account_nodes",
+              "type": "integer",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "device_nodes",
+              "label": "device_nodes",
+              "type": "integer",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "edges",
+              "label": "edges",
+              "type": "integer",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "account_degree_p99",
+              "label": "account_degree_p99",
+              "type": "number",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "device_degree_p99",
+              "label": "device_degree_p99",
+              "type": "number",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "status",
+              "label": "Trạng thái",
+              "type": "string"
+            },
+            {
+              "key": "reason",
+              "label": "Lý do",
+              "type": "string"
+            }
+          ],
+          "rows": [
+            {
+              "account_nodes": 177,
+              "device_nodes": 64,
+              "edges": 177,
+              "account_degree_p99": 1.0,
+              "device_degree_p99": 11.369999999999997,
+              "status": "measured",
+              "reason": null
+            }
+          ]
+        }
+      ],
+      "artifact_ids": [
+        "fig_B6_3_b6_3_graph_degree"
+      ]
+    },
+    "B6.4": {
+      "title": "Ghép đa nguồn",
+      "status": "not_applicable",
+      "reason": "Snapshot ait-auth-v2 chỉ chuẩn hóa một nguồn auth.log; không nối đa nguồn khi thiếu khóa định danh xuyên nguồn.",
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "B6.4"
+        },
+        {
+          "ref_id": "protocol",
+          "section": "Source-Time Replay"
+        },
+        {
+          "ref_id": "snapshot_manifest",
+          "section": "ait-auth-v2"
+        }
+      ],
+      "tables": [],
+      "artifact_ids": []
+    },
+    "B6.5": {
+      "title": "Độ bền của quan hệ",
+      "status": "measured",
+      "reason": null,
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "B6.5"
+        },
+        {
+          "ref_id": "protocol",
+          "section": "Source-Time Replay"
+        },
+        {
+          "ref_id": "snapshot_manifest",
+          "section": "ait-auth-v2"
+        }
+      ],
+      "tables": [
+        {
+          "table_id": "b6_5_robustness",
+          "title": "Early vs late half correlation sign consistency",
+          "scope": {
+            "resource_ids": [
+              "auth_log_development"
+            ],
+            "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+            "filter": null
+          },
+          "columns": [
+            {
+              "key": "left",
+              "label": "left",
+              "type": "string"
+            },
+            {
+              "key": "right",
+              "label": "right",
+              "type": "string"
+            },
+            {
+              "key": "whole",
+              "label": "whole",
+              "type": "number",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "early",
+              "label": "early",
+              "type": "number",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "late",
+              "label": "late",
+              "type": "number",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "sign_reversal",
+              "label": "sign_reversal",
+              "type": "string"
+            },
+            {
+              "key": "status",
+              "label": "Trạng thái",
+              "type": "string"
+            },
+            {
+              "key": "reason",
+              "label": "Lý do",
+              "type": "string"
+            }
+          ],
+          "rows": [
+            {
+              "left": "events",
+              "right": "failures",
+              "whole": -0.7089107192522228,
+              "early": -0.7156488655843355,
+              "late": -0.71217940974226,
+              "sign_reversal": "False",
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "left": "events",
+              "right": "failure_rate",
+              "whole": -0.7994052400046846,
+              "early": -0.7802166419218393,
+              "late": -0.7777307444783833,
+              "sign_reversal": "False",
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "left": "events",
+              "right": "networks",
+              "whole": -0.8294524605244822,
+              "early": -0.8382686796722583,
+              "late": -0.8438832318524788,
+              "sign_reversal": "False",
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "left": "events",
+              "right": "span_days",
+              "whole": 0.8026666259830928,
+              "early": 0.7436003349908209,
+              "late": 0.7889711381604235,
+              "sign_reversal": "False",
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "left": "events",
+              "right": "active_days",
+              "whole": 0.8492690563769106,
+              "early": 0.807395938874949,
+              "late": 0.8591109888335979,
+              "sign_reversal": "False",
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "left": "failures",
+              "right": "failure_rate",
+              "whole": 0.9685742788784606,
+              "early": 0.9767559156123117,
+              "late": 0.9769421997704478,
+              "sign_reversal": "False",
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "left": "failures",
+              "right": "networks",
+              "whole": 0.6110154580236073,
+              "early": 0.58218516683244,
+              "late": 0.6085749695685122,
+              "sign_reversal": "False",
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "left": "failures",
+              "right": "span_days",
+              "whole": -0.5596746040035011,
+              "early": -0.4830781801948042,
+              "late": -0.6299904684176149,
+              "sign_reversal": "False",
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "left": "failures",
+              "right": "active_days",
+              "whole": -0.41600359605382686,
+              "early": -0.3126983153123903,
+              "late": -0.49175595806516786,
+              "sign_reversal": "False",
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "left": "failure_rate",
+              "right": "networks",
+              "whole": 0.6308400618805605,
+              "early": 0.5960395606792698,
+              "late": 0.6229385624978726,
+              "sign_reversal": "False",
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "left": "failure_rate",
+              "right": "span_days",
+              "whole": -0.6609705398752306,
+              "early": -0.5641161532641794,
+              "late": -0.7013087314528652,
+              "sign_reversal": "False",
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "left": "failure_rate",
+              "right": "active_days",
+              "whole": -0.527691231092086,
+              "early": -0.4084288548145491,
+              "late": -0.5757681089035607,
+              "sign_reversal": "False",
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "left": "networks",
+              "right": "span_days",
+              "whole": -0.5320580714850707,
+              "early": -0.4809791244292874,
+              "late": -0.5194859448372033,
+              "sign_reversal": "False",
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "left": "networks",
+              "right": "active_days",
+              "whole": -0.7812143756371313,
+              "early": -0.7831515743809783,
+              "late": -0.7966395552639307,
+              "sign_reversal": "False",
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "left": "span_days",
+              "right": "active_days",
+              "whole": 0.7655096290243306,
+              "early": 0.6997420731075952,
+              "late": 0.7259717725377637,
+              "sign_reversal": "False",
+              "status": "measured",
+              "reason": null
+            }
+          ]
+        }
+      ],
+      "artifact_ids": []
+    },
+    "B6.6": {
+      "title": "Quan hệ phải có theo tài liệu",
+      "status": "not_applicable",
+      "reason": "Datasheet AIT không quy định cặp trường có quan hệ hàm bắt buộc ở cấp auth.log như ASN-Country của RBA.",
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "B6.6"
+        },
+        {
+          "ref_id": "protocol",
+          "section": "Source-Time Replay"
+        },
+        {
+          "ref_id": "snapshot_manifest",
+          "section": "ait-auth-v2"
+        }
+      ],
+      "tables": [],
+      "artifact_ids": []
+    },
+    "B7": {
+      "title": "Cơ chế thiếu",
+      "status": "measured",
+      "reason": null,
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "B7"
+        },
+        {
+          "ref_id": "protocol",
+          "section": "Source-Time Replay"
+        },
+        {
+          "ref_id": "snapshot_manifest",
+          "section": "ait-auth-v2"
+        }
+      ],
+      "tables": [
+        {
+          "table_id": "b7_missingness",
+          "title": "Field missingness rate conditioned on action_type",
+          "scope": {
+            "resource_ids": [
+              "auth_log_development"
+            ],
+            "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+            "filter": null
+          },
+          "columns": [
+            {
+              "key": "field",
+              "label": "field",
+              "type": "string"
+            },
+            {
+              "key": "action_type",
+              "label": "action_type",
+              "type": "string"
+            },
+            {
+              "key": "missing",
+              "label": "missing",
+              "type": "integer",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "events",
+              "label": "events",
+              "type": "integer",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "missing_rate",
+              "label": "missing_rate",
+              "type": "number",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "status",
+              "label": "Trạng thái",
+              "type": "string"
+            },
+            {
+              "key": "reason",
+              "label": "Lý do",
+              "type": "string"
+            }
+          ],
+          "rows": [
+            {
+              "field": "network_key",
+              "action_type": "login",
+              "missing": 0,
+              "events": 838,
+              "missing_rate": 0.0,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "field": "network_key",
+              "action_type": "logout",
+              "missing": 24481,
+              "events": 24481,
+              "missing_rate": 1.0,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "field": "network_key",
+              "action_type": "session_create",
+              "missing": 24626,
+              "events": 24626,
+              "missing_rate": 1.0,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "field": "network_key",
+              "action_type": "user_impersonate",
+              "missing": 1962,
+              "events": 1962,
+              "missing_rate": 1.0,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "field": "target_account_key",
+              "action_type": "login",
+              "missing": 838,
+              "events": 838,
+              "missing_rate": 1.0,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "field": "target_account_key",
+              "action_type": "logout",
+              "missing": 24481,
+              "events": 24481,
+              "missing_rate": 1.0,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "field": "target_account_key",
+              "action_type": "session_create",
+              "missing": 24626,
+              "events": 24626,
+              "missing_rate": 1.0,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "field": "target_account_key",
+              "action_type": "user_impersonate",
+              "missing": 0,
+              "events": 1962,
+              "missing_rate": 0.0,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "field": "auth_method",
+              "action_type": "login",
+              "missing": 590,
+              "events": 838,
+              "missing_rate": 0.7040572792362768,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "field": "auth_method",
+              "action_type": "logout",
+              "missing": 24481,
+              "events": 24481,
+              "missing_rate": 1.0,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "field": "auth_method",
+              "action_type": "session_create",
+              "missing": 24626,
+              "events": 24626,
+              "missing_rate": 1.0,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "field": "auth_method",
+              "action_type": "user_impersonate",
+              "missing": 1962,
+              "events": 1962,
+              "missing_rate": 1.0,
+              "status": "measured",
+              "reason": null
+            }
+          ]
+        }
+      ],
+      "artifact_ids": [
+        "fig_B7_b7_missingness"
+      ]
+    },
+    "B8": {
+      "title": "Ứng viên pattern và feature",
+      "status": "measured",
+      "reason": null,
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "B8"
+        },
+        {
+          "ref_id": "protocol",
+          "section": "Source-Time Replay"
+        },
+        {
+          "ref_id": "snapshot_manifest",
+          "section": "ait-auth-v2"
+        }
+      ],
+      "tables": [
+        {
+          "table_id": "b8_candidates",
+          "title": "Evidence-backed feature candidates from development EDA",
+          "scope": {
+            "resource_ids": [
+              "auth_log_development"
+            ],
+            "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+            "filter": null
+          },
+          "columns": [
+            {
+              "key": "candidate",
+              "label": "candidate",
+              "type": "string"
+            },
+            {
+              "key": "basis",
+              "label": "basis",
+              "type": "string"
+            },
+            {
+              "key": "definition",
+              "label": "definition",
+              "type": "string"
+            },
+            {
+              "key": "benign",
+              "label": "benign",
+              "type": "string"
+            },
+            {
+              "key": "status",
+              "label": "Trạng thái",
+              "type": "string"
+            },
+            {
+              "key": "reason",
+              "label": "Lý do",
+              "type": "string"
+            }
+          ],
+          "rows": [
+            {
+              "candidate": "prior_event_count_1h",
+              "basis": "B1.1/B5.1",
+              "definition": "strict prior source-time events in 1h",
+              "benign": "scheduled/system activity",
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "candidate": "action_unseen_before",
+              "basis": "B3.2/B5.2",
+              "definition": "action absent from strict prior account history",
+              "benign": "new legitimate workflow",
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "candidate": "failed_login_count_1h",
+              "basis": "B1.1",
+              "definition": "strict prior failed login attempts in 1h",
+              "benign": "typing/configuration errors",
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "candidate": "distinct_network_count_24h",
+              "basis": "B2/B5.2",
+              "definition": "distinct strict prior network keys in 24h",
+              "benign": "legitimate remote access",
+              "status": "measured",
+              "reason": null
+            }
+          ]
+        }
+      ],
+      "artifact_ids": []
+    },
+    "B9": {
+      "title": "Đầu ra cho các bước sau",
+      "status": "measured",
+      "reason": null,
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "B9"
+        },
+        {
+          "ref_id": "protocol",
+          "section": "Source-Time Replay"
+        },
+        {
+          "ref_id": "snapshot_manifest",
+          "section": "ait-auth-v2"
+        }
+      ],
+      "tables": [
+        {
+          "table_id": "b9_handoff",
+          "title": "Downstream handoff decision for EDA C",
+          "scope": {
+            "resource_ids": [
+              "auth_log_development"
+            ],
+            "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+            "filter": null
+          },
+          "columns": [
+            {
+              "key": "output",
+              "label": "output",
+              "type": "string"
+            },
+            {
+              "key": "count",
+              "label": "count",
+              "type": "integer",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "decision",
+              "label": "decision",
+              "type": "string"
+            },
+            {
+              "key": "status",
+              "label": "Trạng thái",
+              "type": "string"
+            },
+            {
+              "key": "reason",
+              "label": "Lý do",
+              "type": "string"
+            }
+          ],
+          "rows": [
+            {
+              "output": "feature_candidates",
+              "count": 4,
+              "decision": "conditional_go_source_time_replay",
+              "status": "measured",
+              "reason": null
+            }
+          ]
+        }
+      ],
+      "artifact_ids": []
+    }
+  },
+  "artifacts": [
+    {
+      "artifact_id": "fig_B1_1_b1_1_ccdf",
+      "kind": "figure",
+      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T180212Z-31618bc0d543/B1.1_b1_1_ccdf.png",
+      "item_ids": [
+        "B1.1"
+      ],
+      "contains_source_data": false,
+      "role": "account_volume",
+      "table_refs": [
+        {
+          "item_id": "B1.1",
+          "table_id": "b1_1_volume"
+        }
+      ],
+      "scope": {
+        "resource_ids": [
+          "auth_log_development"
+        ],
+        "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+        "filter": null
+      },
+      "series": {}
+    },
+    {
+      "artifact_id": "fig_B1_1_b1_1_failure_hist",
+      "kind": "figure",
+      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T180212Z-31618bc0d543/B1.1_b1_1_failure_hist.png",
+      "item_ids": [
+        "B1.1"
+      ],
+      "contains_source_data": false,
+      "role": "failure_distribution",
+      "table_refs": [
+        {
+          "item_id": "B1.1",
+          "table_id": "b1_1_volume"
+        }
+      ],
+      "scope": {
+        "resource_ids": [
+          "auth_log_development"
+        ],
+        "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+        "filter": null
+      },
+      "series": {}
+    },
+    {
+      "artifact_id": "fig_B1_2_b1_2_lorenz",
+      "kind": "figure",
+      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T180212Z-31618bc0d543/B1.2_b1_2_lorenz.png",
+      "item_ids": [
+        "B1.2"
+      ],
+      "contains_source_data": false,
+      "role": "lorenz",
+      "table_refs": [
+        {
+          "item_id": "B1.2",
+          "table_id": "b1_2_concentration"
+        }
+      ],
+      "scope": {
+        "resource_ids": [
+          "auth_log_development"
+        ],
+        "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+        "filter": null
+      },
+      "series": {}
+    },
+    {
+      "artifact_id": "fig_B2_b2_window_dist",
+      "kind": "figure",
+      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T180212Z-31618bc0d543/B2_b2_window_dist.png",
+      "item_ids": [
+        "B2"
+      ],
+      "contains_source_data": false,
+      "role": "window_distribution",
+      "table_refs": [
+        {
+          "item_id": "B2",
+          "table_id": "b2_novelty"
+        }
+      ],
+      "scope": {
+        "resource_ids": [
+          "auth_log_development"
+        ],
+        "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+        "filter": null
+      },
+      "series": {}
+    },
+    {
+      "artifact_id": "fig_B2_b2_novelty_rates",
+      "kind": "figure",
+      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T180212Z-31618bc0d543/B2_b2_novelty_rates.png",
+      "item_ids": [
+        "B2"
+      ],
+      "contains_source_data": false,
+      "role": "novelty_rates",
+      "table_refs": [
+        {
+          "item_id": "B2",
+          "table_id": "b2_novelty"
+        }
+      ],
+      "scope": {
+        "resource_ids": [
+          "auth_log_development"
+        ],
+        "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+        "filter": null
+      },
+      "series": {}
+    },
+    {
+      "artifact_id": "fig_B3_1_b3_1_session_ccdf",
+      "kind": "figure",
+      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T180212Z-31618bc0d543/B3.1_b3_1_session_ccdf.png",
+      "item_ids": [
+        "B3.1"
+      ],
+      "contains_source_data": false,
+      "role": "session_volume",
+      "table_refs": [
+        {
+          "item_id": "B3.1",
+          "table_id": "b3_1_sessions"
+        }
+      ],
+      "scope": {
+        "resource_ids": [
+          "auth_log_development"
+        ],
+        "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+        "filter": null
+      },
+      "series": {}
+    },
+    {
+      "artifact_id": "fig_B3_2_b3_2_transition_matrix",
+      "kind": "figure",
+      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T180212Z-31618bc0d543/B3.2_b3_2_transition_matrix.png",
+      "item_ids": [
+        "B3.2"
+      ],
+      "contains_source_data": false,
+      "role": "transition_matrix",
+      "table_refs": [
+        {
+          "item_id": "B3.2",
+          "table_id": "b3_2_transitions"
+        }
+      ],
+      "scope": {
+        "resource_ids": [
+          "auth_log_development"
+        ],
+        "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+        "filter": null
+      },
+      "series": {}
+    },
+    {
+      "artifact_id": "fig_B5_1_b5_1_stability",
+      "kind": "figure",
+      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T180212Z-31618bc0d543/B5.1_b5_1_stability.png",
+      "item_ids": [
+        "B5.1"
+      ],
+      "contains_source_data": false,
+      "role": "stability",
+      "table_refs": [
+        {
+          "item_id": "B5.1",
+          "table_id": "b5_1_psi"
+        }
+      ],
+      "scope": {
+        "resource_ids": [
+          "auth_log_development"
+        ],
+        "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+        "filter": null
+      },
+      "series": {}
+    },
+    {
+      "artifact_id": "fig_B5_2_b5_2_cold_start",
+      "kind": "figure",
+      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T180212Z-31618bc0d543/B5.2_b5_2_cold_start.png",
+      "item_ids": [
+        "B5.2"
+      ],
+      "contains_source_data": false,
+      "role": "cold_start",
+      "table_refs": [
+        {
+          "item_id": "B5.2",
+          "table_id": "b5_2_cold_start"
+        }
+      ],
+      "scope": {
+        "resource_ids": [
+          "auth_log_development"
+        ],
+        "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+        "filter": null
+      },
+      "series": {}
+    },
+    {
+      "artifact_id": "fig_B5_3_b5_3_segment_stability",
+      "kind": "figure",
+      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T180212Z-31618bc0d543/B5.3_b5_3_segment_stability.png",
+      "item_ids": [
+        "B5.3"
+      ],
+      "contains_source_data": false,
+      "role": "segment_stability",
+      "table_refs": [
+        {
+          "item_id": "B5.3",
+          "table_id": "b5_3_segment_psi"
+        }
+      ],
+      "scope": {
+        "resource_ids": [
+          "auth_log_development"
+        ],
+        "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+        "filter": null
+      },
+      "series": {}
+    },
+    {
+      "artifact_id": "fig_B6_1_b6_1_numeric_assoc",
+      "kind": "figure",
+      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T180212Z-31618bc0d543/B6.1_b6_1_numeric_assoc.png",
+      "item_ids": [
+        "B6.1"
+      ],
+      "contains_source_data": false,
+      "role": "numeric_association",
+      "table_refs": [
+        {
+          "item_id": "B6.1",
+          "table_id": "b6_1_spearman"
+        }
+      ],
+      "scope": {
+        "resource_ids": [
+          "auth_log_development"
+        ],
+        "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+        "filter": null
+      },
+      "series": {}
+    },
+    {
+      "artifact_id": "fig_B6_2_b6_2_cat_assoc",
+      "kind": "figure",
+      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T180212Z-31618bc0d543/B6.2_b6_2_cat_assoc.png",
+      "item_ids": [
+        "B6.2"
+      ],
+      "contains_source_data": false,
+      "role": "categorical_association",
+      "table_refs": [
+        {
+          "item_id": "B6.2",
+          "table_id": "b6_2_cramers"
+        }
+      ],
+      "scope": {
+        "resource_ids": [
+          "auth_log_development"
+        ],
+        "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+        "filter": null
+      },
+      "series": {}
+    },
+    {
+      "artifact_id": "fig_B6_3_b6_3_graph_degree",
+      "kind": "figure",
+      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T180212Z-31618bc0d543/B6.3_b6_3_graph_degree.png",
+      "item_ids": [
+        "B6.3"
+      ],
+      "contains_source_data": false,
+      "role": "graph_degree",
+      "table_refs": [
+        {
+          "item_id": "B6.3",
+          "table_id": "b6_3_graph"
+        }
+      ],
+      "scope": {
+        "resource_ids": [
+          "auth_log_development"
+        ],
+        "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+        "filter": null
+      },
+      "series": {}
+    },
+    {
+      "artifact_id": "fig_B7_b7_missingness",
+      "kind": "figure",
+      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T180212Z-31618bc0d543/B7_b7_missingness.png",
+      "item_ids": [
+        "B7"
+      ],
+      "contains_source_data": false,
+      "role": "missingness",
+      "table_refs": [
+        {
+          "item_id": "B7",
+          "table_id": "b7_missingness"
+        }
+      ],
+      "scope": {
+        "resource_ids": [
+          "auth_log_development"
+        ],
+        "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+        "filter": null
+      },
+      "series": {}
+    }
+  ],
+  "flags": []
+}

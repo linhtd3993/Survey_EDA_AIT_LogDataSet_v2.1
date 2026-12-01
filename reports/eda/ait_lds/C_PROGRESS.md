@@ -2,7 +2,7 @@
 
 Đánh giá đủ 7 mục và từng feature ứng viên. Có feature spec prototype và code point-in-time được kiểm fixture; chưa có feature profiling/C5 trên snapshot thật. Phần thực nghiệm C chưa hoàn thành.
 
-Run: `ait_lds-C-20261201T153537Z-fa9c1ab5e901`. Schema: `1.1.0`.
+Run: `ait_lds-C-20261201T163748Z-b2ffa73c88c4`. Schema: `1.1.0`.
 
 | Mục | Câu hỏi | Trạng thái | Số bảng | Lý do / bằng chứng |
 | --- | --- | --- | --- | --- |

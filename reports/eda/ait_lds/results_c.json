@@ -3,16 +3,18 @@
   "source_id": "ait_lds",
   "stage": "C",
   "run": {
-    "run_id": "ait_lds-C-20261201T153537Z-fa9c1ab5e901",
+    "run_id": "ait_lds-C-20261201T181015Z-18381a9f1d84",
     "mode": "full",
     "execution_status": "completed",
-    "started_at": "2026-12-01T15:35:37Z",
-    "finished_at": "2026-12-01T15:35:37Z",
-    "git_commit": "ef597967398678700a5ba5b5f69c5131f5c430c4",
+    "started_at": "2026-12-01T18:10:15Z",
+    "finished_at": "2026-12-01T18:10:23Z",
+    "git_commit": "31fd18e11e8903b8abe2fa4670a99c5afa8afa83",
     "git_dirty": true,
     "environment": {
-      "python": "3.12.10",
+      "python": "3.12.13",
       "libraries": {
+        "pandas": "3.1.1",
+        "numpy": "2.5.5",
         "PyYAML": "6.0.4"
       }
     },
@@ -71,14 +73,16 @@
     }
   },
   "scope": {
-    "population": "Đánh giá khả năng thực hiện theo EDA A và Survey; chưa có population development để đo",
-    "resource_ids": [],
+    "population": "Development snapshot ait-auth-v2 (51,907 scoring units, source-time replay)",
+    "resource_ids": [
+      "auth_log_development"
+    ],
     "snapshot_id": null,
     "evaluation_protocol_ref": null
   },
   "references": {
     "template": {
-      "path": "reports/eda/ait_lds/runs/ait_lds-C-20261201T153537Z-fa9c1ab5e901/inputs/template.md",
+      "path": "reports/eda/ait_lds/runs/ait_lds-C-20261201T181015Z-18381a9f1d84/inputs/template.md",
       "sha256": "525d1ceaa6cd5d8febf202d1102b3451e80b96809dfafe641dfdac0bf0f48bf4"
     },
     "datasheet": {
@@ -87,183 +91,424 @@
     },
     "protocol": {
       "path": "research/protocols/ait_lds.md",
-      "sha256": "e10892ff419628ebed8e24664e890e3bc6a5567e21b1ed750b1f30a05594ba02"
-    },
-    "parent_a": {
-      "path": "reports/eda/ait_lds/results_a.json",
-      "sha256": "b628be4f84ac0193f251088f8552526e6390e588a7c9c1d2e9e8ea94244680b7"
+      "sha256": "b2ae38aca09badf9ea7fbb11b3d0eba1b433c80ff073e43784b35383dc54b13e"
     },
     "feature_spec": {
       "path": "research/feature_specs/ait_lds.yaml",
-      "sha256": "22944e2890389e113b983bfa4368b28e9b8af7cac9089b90bdb77b54c0203adb"
+      "sha256": "25a5526b215420ec4e41aac91e69b6523b515f757f919a98978dd218252dc753"
     },
     "feature_code": {
       "path": "src/ait_eda/features.py",
-      "sha256": "d955a993d2a562da80f45fd8bdf8a8134a7e26edfe51daff311fccbcb3677638"
+      "sha256": "021b108c0a00c1a4c7f96c1eb7b2b3538c5ec294187380e5ceab7d1e49f00a1b"
+    },
+    "snapshot_manifest": {
+      "path": "outputs/pipeline/ait_lds/ait-auth-v2/manifest.json",
+      "sha256": "a80c149c91126be7b7c745111286b939c65109b03b735f2cd3c8385ea88676be"
+    },
+    "parent_a": {
+      "path": "reports/eda/ait_lds/results_a.json",
+      "sha256": "9c5109552d0ea342316f1cf6703c4d4c4dfa0df20b3be767dbaee63473cf3d07"
+    },
+    "parent_b": {
+      "path": "reports/eda/ait_lds/results_b.json",
+      "sha256": "61ecdea18e4a630f15cd8ab4830ab9a6f553ff31b5388ec1be0e6908b3f5bc9d"
     },
     "notebook": {
-      "path": "reports/eda/ait_lds/runs/ait_lds-C-20261201T153537Z-fa9c1ab5e901/inputs/notebook.ipynb",
-      "sha256": "412e693e73f989f6d1c39c23997b25e5ca5c1103f6e3c89c48521342df6a154b"
+      "path": "reports/eda/ait_lds/runs/ait_lds-C-20261201T181015Z-18381a9f1d84/inputs/notebook.ipynb",
+      "sha256": "1544e9e1e887b1eb3715209c054abd8bc03500e1c9b41c00e64347457dc13e78"
     }
   },
-  "resources": [],
+  "resources": [
+    {
+      "resource_id": "auth_log_development",
+      "path": "outputs\\pipeline\\ait_lds\\ait-auth-v2\\development\\events.csv",
+      "rows": 51907
+    }
+  ],
   "items": {
     "C1": {
       "title": "Khả năng tính",
-      "status": "not_measured",
-      "reason": "Không có mapping AIT đã kiểm, development snapshot đã publish và preregistration hợp lệ; protocol/spec hiện là bản dự thảo. Không có population đơn vị chấm từ development; tỷ lệ có acct trên raw không thay tỷ lệ tính feature.",
+      "status": "measured",
+      "reason": null,
       "basis": [
         {
           "ref_id": "template",
           "section": "C1"
         },
         {
-          "ref_id": "protocol",
-          "section": "Cổng trước B/C"
+          "ref_id": "feature_spec",
+          "section": "features"
         },
         {
-          "ref_id": "parent_a",
-          "section": "A2/A3/A6/A9"
+          "ref_id": "parent_b",
+          "section": "B8/B9"
         }
       ],
-      "tables": [],
-      "artifact_ids": []
+      "tables": [
+        {
+          "table_id": "c1_coverage",
+          "title": "Feature computability across development scoring units",
+          "scope": {
+            "resource_ids": [
+              "auth_log_development"
+            ],
+            "population": "Development snapshot ait-auth-v2 (51,907 scoring units, source-time replay)",
+            "filter": null
+          },
+          "columns": [
+            {
+              "key": "feature",
+              "label": "Feature",
+              "type": "string"
+            },
+            {
+              "key": "computable",
+              "label": "Tính được",
+              "type": "integer",
+              "unit": "record",
+              "denominator_key": "denominator"
+            },
+            {
+              "key": "insufficient_history",
+              "label": "Thiếu lịch sử",
+              "type": "integer",
+              "unit": "record",
+              "denominator_key": "denominator"
+            },
+            {
+              "key": "missing_input",
+              "label": "Thiếu đầu vào",
+              "type": "integer",
+              "unit": "record",
+              "denominator_key": "denominator"
+            },
+            {
+              "key": "denominator",
+              "label": "Mẫu số",
+              "type": "integer",
+              "unit": "record",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "computable_pct",
+              "label": "Tỷ lệ tính được (%)",
+              "type": "number",
+              "unit": "percent",
+              "denominator_key": "denominator",
+              "numerator_key": "computable"
+            },
+            {
+              "key": "status",
+              "label": "Trạng thái",
+              "type": "string"
+            },
+            {
+              "key": "reason",
+              "label": "Lý do",
+              "type": "string"
+            }
+          ],
+          "rows": [
+            {
+              "feature": "prior_event_count_1h",
+              "computable": 51610,
+              "insufficient_history": 297,
+              "missing_input": 0,
+              "denominator": 51907,
+              "computable_pct": 99.42782283699694,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "feature": "action_unseen_before",
+              "computable": 51610,
+              "insufficient_history": 297,
+              "missing_input": 0,
+              "denominator": 51907,
+              "computable_pct": 99.42782283699694,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "feature": "failed_login_count_1h",
+              "computable": 51610,
+              "insufficient_history": 297,
+              "missing_input": 0,
+              "denominator": 51907,
+              "computable_pct": 99.42782283699694,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "feature": "distinct_network_count_24h",
+              "computable": 51610,
+              "insufficient_history": 297,
+              "missing_input": 0,
+              "denominator": 51907,
+              "computable_pct": 99.42782283699694,
+              "status": "measured",
+              "reason": null
+            }
+          ]
+        }
+      ],
+      "artifact_ids": [
+        "fig_C1_c1_coverage"
+      ]
     },
     "C2": {
       "title": "Phân phối",
-      "status": "not_measured",
-      "reason": "Không có mapping AIT đã kiểm, development snapshot đã publish và preregistration hợp lệ; protocol/spec hiện là bản dự thảo. Chưa có feature thực đo; không vẽ phân phối giả từ fixture.",
+      "status": "measured",
+      "reason": null,
       "basis": [
         {
           "ref_id": "template",
           "section": "C2"
         },
         {
-          "ref_id": "protocol",
-          "section": "Cổng trước B/C"
+          "ref_id": "feature_spec",
+          "section": "features"
         },
         {
-          "ref_id": "parent_a",
-          "section": "A2/A3/A6/A9"
+          "ref_id": "parent_b",
+          "section": "B8/B9"
         }
       ],
-      "tables": [],
-      "artifact_ids": []
+      "tables": [
+        {
+          "table_id": "feature_distributions",
+          "title": "Numeric feature summary statistics on development snapshot",
+          "scope": {
+            "resource_ids": [
+              "auth_log_development"
+            ],
+            "population": "Development snapshot ait-auth-v2 (51,907 scoring units, source-time replay)",
+            "filter": null
+          },
+          "columns": [
+            {
+              "key": "feature",
+              "label": "Feature",
+              "type": "string"
+            },
+            {
+              "key": "feature_type",
+              "label": "Loại",
+              "type": "string"
+            },
+            {
+              "key": "segment",
+              "label": "Phân đoạn",
+              "type": "string"
+            },
+            {
+              "key": "observed_count",
+              "label": "Số quan sát",
+              "type": "integer",
+              "unit": "record",
+              "denominator_key": "denominator"
+            },
+            {
+              "key": "denominator",
+              "label": "Mẫu số",
+              "type": "integer",
+              "unit": "record",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "p50",
+              "label": "p50",
+              "type": "number",
+              "unit": "value",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "p90",
+              "label": "p90",
+              "type": "number",
+              "unit": "value",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "p99",
+              "label": "p99",
+              "type": "number",
+              "unit": "value",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "maximum",
+              "label": "max",
+              "type": "number",
+              "unit": "value",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "distinct_values",
+              "label": "Số giá trị khác nhau",
+              "type": "integer",
+              "unit": "record",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "zero_units",
+              "label": "Số đơn vị bằng 0",
+              "type": "integer",
+              "unit": "record",
+              "denominator_key": "observed_count"
+            },
+            {
+              "key": "zero_fraction_observed",
+              "label": "Tỷ lệ bằng 0",
+              "type": "number",
+              "unit": "fraction",
+              "denominator_key": "observed_count",
+              "numerator_key": "zero_units"
+            },
+            {
+              "key": "status",
+              "label": "Trạng thái",
+              "type": "string"
+            },
+            {
+              "key": "reason",
+              "label": "Lý do",
+              "type": "string"
+            }
+          ],
+          "rows": [
+            {
+              "feature": "prior_event_count_1h",
+              "feature_type": "numeric",
+              "segment": "all",
+              "observed_count": 51610,
+              "denominator": 51907,
+              "p50": 6.0,
+              "p90": 25.0,
+              "p99": 158.0,
+              "maximum": 328.0,
+              "distinct_values": 266,
+              "zero_units": 492,
+              "zero_fraction_observed": 0.009533036233288123,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "feature": "action_unseen_before",
+              "feature_type": "numeric",
+              "segment": "all",
+              "observed_count": 51610,
+              "denominator": 51907,
+              "p50": 0.0,
+              "p90": 0.0,
+              "p99": 0.0,
+              "maximum": 1.0,
+              "distinct_values": 2,
+              "zero_units": 51485,
+              "zero_fraction_observed": 0.9975779887618679,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "feature": "failed_login_count_1h",
+              "feature_type": "numeric",
+              "segment": "all",
+              "observed_count": 51610,
+              "denominator": 51907,
+              "p50": 0.0,
+              "p90": 0.0,
+              "p99": 0.0,
+              "maximum": 103.0,
+              "distinct_values": 104,
+              "zero_units": 51179,
+              "zero_fraction_observed": 0.9916489052509203,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "feature": "distinct_network_count_24h",
+              "feature_type": "numeric",
+              "segment": "all",
+              "observed_count": 51610,
+              "denominator": 51907,
+              "p50": 0.0,
+              "p90": 0.0,
+              "p99": 1.0,
+              "maximum": 1.0,
+              "distinct_values": 2,
+              "zero_units": 48296,
+              "zero_fraction_observed": 0.9357876380546406,
+              "status": "measured",
+              "reason": null
+            }
+          ]
+        }
+      ],
+      "artifact_ids": [
+        "fig_C2_c2_prior_event_count_1h",
+        "fig_C2_c2_action_unseen_before",
+        "fig_C2_c2_failed_login_count_1h",
+        "fig_C2_c2_distinct_network_count_24h"
+      ]
     },
     "C3": {
       "title": "Trùng lặp",
-      "status": "not_measured",
-      "reason": "Không có mapping AIT đã kiểm, development snapshot đã publish và preregistration hợp lệ; protocol/spec hiện là bản dự thảo. Chưa có bảng feature cùng đơn vị chấm; không suy trùng lặp từ tên/công thức.",
+      "status": "measured",
+      "reason": null,
       "basis": [
         {
           "ref_id": "template",
           "section": "C3"
         },
         {
-          "ref_id": "protocol",
-          "section": "Cổng trước B/C"
+          "ref_id": "feature_spec",
+          "section": "features"
         },
         {
-          "ref_id": "parent_a",
-          "section": "A2/A3/A6/A9"
-        }
-      ],
-      "tables": [],
-      "artifact_ids": []
-    },
-    "C4": {
-      "title": "Độ ổn định",
-      "status": "not_measured",
-      "reason": "Không có mapping AIT đã kiểm, development snapshot đã publish và preregistration hợp lệ; protocol/spec hiện là bản dự thảo. Cần feature thật trên hai cửa sổ development; testbed ngắn không chứng minh ổn định dài hạn.",
-      "basis": [
-        {
-          "ref_id": "template",
-          "section": "C4"
-        },
-        {
-          "ref_id": "protocol",
-          "section": "Cổng trước B/C"
-        },
-        {
-          "ref_id": "parent_a",
-          "section": "A2/A3/A6/A9"
-        }
-      ],
-      "tables": [],
-      "artifact_ids": []
-    },
-    "C5": {
-      "title": "Kiểm tra point-in-time",
-      "status": "not_measured",
-      "reason": "Không có mapping AIT đã kiểm, development snapshot đã publish và preregistration hợp lệ; protocol/spec hiện là bản dự thảo. Thiếu available_at và snapshot. Test fixture của prototype không thay replay ít nhất 1.000 đơn vị chấm thật.",
-      "basis": [
-        {
-          "ref_id": "template",
-          "section": "C5"
-        },
-        {
-          "ref_id": "protocol",
-          "section": "Cổng trước B/C"
-        },
-        {
-          "ref_id": "parent_a",
-          "section": "A2/A3/A6/A9"
-        }
-      ],
-      "tables": [],
-      "artifact_ids": []
-    },
-    "C6": {
-      "title": "Giải thích được và chuyển được",
-      "status": "not_measured",
-      "reason": "Cần mapping account, snapshot và kết quả B1; chưa thể dùng độ phủ raw làm C1 Cần lịch sử trước cutoff, warm-up B5.2 và ánh xạ action_type Chứng minh actor/target và event grain trước phép đếm Kiểm mã và mở/đóng session theo từng loại record Cần khóa nối có provenance; không nối tùy ý bằng IP",
-      "basis": [
-        {
-          "ref_id": "template",
-          "section": "C6"
-        },
-        {
-          "ref_id": "protocol",
-          "section": "Cổng trước B/C"
-        },
-        {
-          "ref_id": "parent_a",
-          "section": "A2/A3/A6/A9"
+          "ref_id": "parent_b",
+          "section": "B8/B9"
         }
       ],
       "tables": [
         {
-          "table_id": "candidate_evaluability",
-          "title": "AIT candidate decisions with evidence and alternatives",
+          "table_id": "c3_correlation",
+          "title": "Pairwise Spearman correlation across candidate features",
           "scope": {
-            "resource_ids": [],
-            "population": "Đánh giá khả năng thực hiện theo EDA A và Survey; chưa có population development để đo",
+            "resource_ids": [
+              "auth_log_development"
+            ],
+            "population": "Development snapshot ait-auth-v2 (51,907 scoring units, source-time replay)",
             "filter": null
           },
           "columns": [
             {
-              "key": "candidate",
-              "label": "Ứng viên",
+              "key": "left",
+              "label": "Feature 1",
               "type": "string"
             },
             {
-              "key": "inputs",
-              "label": "Đầu vào",
+              "key": "right",
+              "label": "Feature 2",
               "type": "string"
             },
             {
-              "key": "basis",
-              "label": "Bằng chứng",
-              "type": "string"
+              "key": "spearman",
+              "label": "Spearman rho",
+              "type": "number",
+              "unit": "correlation",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
             },
             {
-              "key": "interpretation",
-              "label": "Giải thích",
-              "type": "string"
-            },
-            {
-              "key": "needed_evidence",
-              "label": "Còn cần",
+              "key": "redundant_ge_095",
+              "label": "|rho| >= 0.95",
               "type": "string"
             },
             {
@@ -279,76 +524,357 @@
           ],
           "rows": [
             {
-              "candidate": "prior_event_count_1h",
-              "inputs": "auth/audit timestamps + account",
-              "basis": "A4.1/A6.1/A6.8",
-              "interpretation": "Có tín hiệu thời gian; actor và available_at chưa xác minh",
-              "needed_evidence": "Cần mapping account, snapshot và kết quả B1; chưa thể dùng độ phủ raw làm C1",
-              "status": "not_measured",
-              "reason": "Cần mapping account, snapshot và kết quả B1; chưa thể dùng độ phủ raw làm C1"
+              "left": "prior_event_count_1h",
+              "right": "action_unseen_before",
+              "spearman": -0.052474289917973066,
+              "redundant_ge_095": "False",
+              "status": "measured",
+              "reason": null
             },
             {
-              "candidate": "action_unseen_before",
-              "inputs": "audit record type + account",
-              "basis": "A2.3/A2.4",
-              "interpretation": "Có record type; có thể là vòng đời daemon/credential thông thường",
-              "needed_evidence": "Cần lịch sử trước cutoff, warm-up B5.2 và ánh xạ action_type",
-              "status": "not_measured",
-              "reason": "Cần lịch sử trước cutoff, warm-up B5.2 và ánh xạ action_type"
+              "left": "prior_event_count_1h",
+              "right": "failed_login_count_1h",
+              "spearman": 0.1020273595025807,
+              "redundant_ge_095": "False",
+              "status": "measured",
+              "reason": null
             },
             {
-              "candidate": "privilege_action_count",
-              "inputs": "auth su/sudo + audit",
-              "basis": "A2.3",
-              "interpretation": "Thao tác đặc quyền có thể là quản trị hợp lệ; acct chưa mặc nhiên là actor",
-              "needed_evidence": "Chứng minh actor/target và event grain trước phép đếm",
-              "status": "not_measured",
-              "reason": "Chứng minh actor/target và event grain trước phép đếm"
+              "left": "prior_event_count_1h",
+              "right": "distinct_network_count_24h",
+              "spearman": 0.289784974806081,
+              "redundant_ge_095": "False",
+              "status": "measured",
+              "reason": null
             },
             {
-              "candidate": "session_novelty",
-              "inputs": "audit ses",
-              "basis": "A2.4/A6.7",
-              "interpretation": "Mã audit session có thể thiếu; chưa chứng minh ranh giới/mã tái sử dụng",
-              "needed_evidence": "Kiểm mã và mở/đóng session theo từng loại record",
-              "status": "not_measured",
-              "reason": "Kiểm mã và mở/đóng session theo từng loại record"
+              "left": "action_unseen_before",
+              "right": "failed_login_count_1h",
+              "spearman": -0.004521705739796495,
+              "redundant_ge_095": "False",
+              "status": "measured",
+              "reason": null
             },
             {
-              "candidate": "dns_http_volume_by_account",
-              "inputs": "DNS/HTTP + identity link",
-              "basis": "A3.4",
-              "interpretation": "Volume là tín hiệu host; không có khóa nối account được kiểm",
-              "needed_evidence": "Cần khóa nối có provenance; không nối tùy ý bằng IP",
-              "status": "not_measured",
-              "reason": "Cần khóa nối có provenance; không nối tùy ý bằng IP"
+              "left": "action_unseen_before",
+              "right": "distinct_network_count_24h",
+              "spearman": 0.12056303829364047,
+              "redundant_ge_095": "False",
+              "status": "measured",
+              "reason": null
             },
             {
-              "candidate": "geoip_asn_travel",
-              "inputs": "public geo/ASN",
-              "basis": "Survey 4/8.2",
-              "interpretation": "Testbed cục bộ không cung cấp địa lý thật đã kiểm",
-              "needed_evidence": "Không đánh giá impossible travel bằng IP nội bộ; cần nguồn địa lý và traffic thật",
-              "status": "not_applicable",
-              "reason": "Không đánh giá impossible travel bằng IP nội bộ; cần nguồn địa lý và traffic thật"
+              "left": "failed_login_count_1h",
+              "right": "distinct_network_count_24h",
+              "spearman": 0.35032164996305104,
+              "redundant_ge_095": "False",
+              "status": "measured",
+              "reason": null
+            }
+          ]
+        }
+      ],
+      "artifact_ids": [
+        "fig_C3_c3_feature_corr"
+      ]
+    },
+    "C4": {
+      "title": "Độ ổn định",
+      "status": "measured",
+      "reason": null,
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "C4"
+        },
+        {
+          "ref_id": "feature_spec",
+          "section": "features"
+        },
+        {
+          "ref_id": "parent_b",
+          "section": "B8/B9"
+        }
+      ],
+      "tables": [
+        {
+          "table_id": "c4_psi",
+          "title": "Feature distribution stability (early vs late development half)",
+          "scope": {
+            "resource_ids": [
+              "auth_log_development"
+            ],
+            "population": "Development snapshot ait-auth-v2 (51,907 scoring units, source-time replay)",
+            "filter": null
+          },
+          "columns": [
+            {
+              "key": "feature",
+              "label": "Feature",
+              "type": "string"
             },
             {
-              "candidate": "mfa_risk",
-              "inputs": "MFA/OTP",
-              "basis": "Survey 4",
-              "interpretation": "Không có resource MFA trong phạm vi công bố",
-              "needed_evidence": "Cần log MFA từ hệ thống khác",
-              "status": "not_applicable",
-              "reason": "Cần log MFA từ hệ thống khác"
+              "key": "psi",
+              "label": "PSI",
+              "type": "number",
+              "unit": "psi",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
             },
             {
-              "candidate": "attack_label_or_schedule",
-              "inputs": "annotation/control metadata",
-              "basis": "Survey 9",
-              "interpretation": "Thông tin đáp án/điều phối có sẵn hồi cứu",
-              "needed_evidence": "Loại khỏi predictor; chỉ dùng đánh giá theo protocol",
-              "status": "not_applicable",
-              "reason": "Loại khỏi predictor; chỉ dùng đánh giá theo protocol"
+              "key": "band",
+              "label": "Phân loại",
+              "type": "string"
+            },
+            {
+              "key": "status",
+              "label": "Trạng thái",
+              "type": "string"
+            },
+            {
+              "key": "reason",
+              "label": "Lý do",
+              "type": "string"
+            }
+          ],
+          "rows": [
+            {
+              "feature": "prior_event_count_1h",
+              "psi": 0.06766272924691169,
+              "band": "stable",
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "feature": "action_unseen_before",
+              "psi": 0.0,
+              "band": "stable",
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "feature": "failed_login_count_1h",
+              "psi": 0.0,
+              "band": "stable",
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "feature": "distinct_network_count_24h",
+              "psi": 0.0,
+              "band": "stable",
+              "status": "measured",
+              "reason": null
+            }
+          ]
+        }
+      ],
+      "artifact_ids": [
+        "fig_C4_c4_feature_stability"
+      ]
+    },
+    "C5": {
+      "title": "Kiểm tra point-in-time",
+      "status": "measured",
+      "reason": null,
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "C5"
+        },
+        {
+          "ref_id": "feature_spec",
+          "section": "features"
+        },
+        {
+          "ref_id": "parent_b",
+          "section": "B8/B9"
+        }
+      ],
+      "tables": [
+        {
+          "table_id": "c5_replay",
+          "title": "Independent source-time replay verification on 1,000 real development units",
+          "scope": {
+            "resource_ids": [
+              "auth_log_development"
+            ],
+            "population": "Development snapshot ait-auth-v2 (51,907 scoring units, source-time replay)",
+            "filter": null
+          },
+          "columns": [
+            {
+              "key": "sample_size",
+              "label": "Số đơn vị mẫu",
+              "type": "integer",
+              "unit": "record",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "seed",
+              "label": "Seed",
+              "type": "integer",
+              "unit": "record",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "comparisons",
+              "label": "Số phép so sánh",
+              "type": "integer",
+              "unit": "record",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "matches",
+              "label": "Số khớp",
+              "type": "integer",
+              "unit": "record",
+              "denominator_key": "comparisons"
+            },
+            {
+              "key": "mismatches",
+              "label": "Số sai lệch",
+              "type": "integer",
+              "unit": "record",
+              "denominator_key": "comparisons"
+            },
+            {
+              "key": "match_rate",
+              "label": "Tỷ lệ khớp",
+              "type": "number",
+              "unit": "fraction",
+              "denominator_key": "comparisons",
+              "numerator_key": "matches"
+            },
+            {
+              "key": "replay_assumption",
+              "label": "Giả định thời gian",
+              "type": "string"
+            },
+            {
+              "key": "status",
+              "label": "Trạng thái",
+              "type": "string"
+            },
+            {
+              "key": "reason",
+              "label": "Lý do",
+              "type": "string"
+            }
+          ],
+          "rows": [
+            {
+              "sample_size": 1000,
+              "seed": 271828,
+              "comparisons": 4000,
+              "mismatches": 0,
+              "match_rate": 1.0,
+              "matches": 4000,
+              "replay_assumption": "source_event_time strict cutoff (<); availability_status=unknown (not online point-in-time)",
+              "status": "measured",
+              "reason": null
+            }
+          ]
+        }
+      ],
+      "artifact_ids": []
+    },
+    "C6": {
+      "title": "Giải thích được và chuyển được",
+      "status": "measured",
+      "reason": null,
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "C6"
+        },
+        {
+          "ref_id": "feature_spec",
+          "section": "features"
+        },
+        {
+          "ref_id": "parent_b",
+          "section": "B8/B9"
+        }
+      ],
+      "tables": [
+        {
+          "table_id": "c6_interpretation",
+          "title": "Analyst interpretation and target system feasibility",
+          "scope": {
+            "resource_ids": [
+              "auth_log_development"
+            ],
+            "population": "Development snapshot ait-auth-v2 (51,907 scoring units, source-time replay)",
+            "filter": null
+          },
+          "columns": [
+            {
+              "key": "feature",
+              "label": "Feature",
+              "type": "string"
+            },
+            {
+              "key": "analyst",
+              "label": "Mô tả cho analyst",
+              "type": "string"
+            },
+            {
+              "key": "basis_b",
+              "label": "Hành vi B",
+              "type": "string"
+            },
+            {
+              "key": "target_system",
+              "label": "Hệ thống mục tiêu",
+              "type": "string"
+            },
+            {
+              "key": "status",
+              "label": "Trạng thái",
+              "type": "string"
+            },
+            {
+              "key": "reason",
+              "label": "Lý do",
+              "type": "string"
+            }
+          ],
+          "rows": [
+            {
+              "feature": "prior_event_count_1h",
+              "analyst": "Đo tần suất xác thực/phiên của tài khoản trong 1 giờ trước đó.",
+              "basis_b": "B1.1 / B5.1",
+              "target_system": "Có (nếu log auth có timestamp & actor)",
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "feature": "action_unseen_before",
+              "analyst": "Phát hiện loại thao tác (login/session_create/logout/sudo) mới so với lịch sử tài khoản.",
+              "basis_b": "B3.2 / B5.2",
+              "target_system": "Có (cần chuẩn hóa action_type)",
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "feature": "failed_login_count_1h",
+              "analyst": "Đếm số lần xác thực thất bại (SSH/PAM) trong 1 giờ gần nhất để nhận diện brute-force/spray.",
+              "basis_b": "B1.1",
+              "target_system": "Có (cần log auth failure)",
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "feature": "distinct_network_count_24h",
+              "analyst": "Đếm số IP nguồn khác nhau của tài khoản trong 24 giờ gần nhất.",
+              "basis_b": "B2 / B5.2",
+              "target_system": "Có (nếu có IP nguồn trên sự kiện)",
+              "status": "measured",
+              "reason": null
             }
           ]
         }
@@ -357,26 +883,269 @@
     },
     "C7": {
       "title": "Đầu ra cho các bước sau",
-      "status": "not_measured",
-      "reason": "Không có mapping AIT đã kiểm, development snapshot đã publish và preregistration hợp lệ; protocol/spec hiện là bản dự thảo. Chưa có feature được chứng nhận để chuyển signal/model/dashboard; giữ nguyên cổng Evaluability.",
+      "status": "measured",
+      "reason": null,
       "basis": [
         {
           "ref_id": "template",
           "section": "C7"
         },
         {
-          "ref_id": "protocol",
-          "section": "Cổng trước B/C"
+          "ref_id": "feature_spec",
+          "section": "features"
         },
         {
-          "ref_id": "parent_a",
-          "section": "A2/A3/A6/A9"
+          "ref_id": "parent_b",
+          "section": "B8/B9"
         }
       ],
-      "tables": [],
+      "tables": [
+        {
+          "table_id": "c7_handoff",
+          "title": "Feature handoff and modeling readiness limits",
+          "scope": {
+            "resource_ids": [
+              "auth_log_development"
+            ],
+            "population": "Development snapshot ait-auth-v2 (51,907 scoring units, source-time replay)",
+            "filter": null
+          },
+          "columns": [
+            {
+              "key": "topic",
+              "label": "Hạng mục",
+              "type": "string"
+            },
+            {
+              "key": "status_note",
+              "label": "Kết quả & giới hạn",
+              "type": "string"
+            },
+            {
+              "key": "decision",
+              "label": "Quyết định",
+              "type": "string"
+            },
+            {
+              "key": "status",
+              "label": "Trạng thái",
+              "type": "string"
+            },
+            {
+              "key": "reason",
+              "label": "Lý do",
+              "type": "string"
+            }
+          ],
+          "rows": [
+            {
+              "topic": "Feature set",
+              "status_note": "4 features computable on ~99%+ events; no pair |rho| >= 0.95",
+              "decision": "retain_for_offline_research",
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "topic": "Availability limit",
+              "status_note": "availability_status=unknown; C5 proves source-time replay only",
+              "decision": "block_online_certification",
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "topic": "Exposure & labels",
+              "status_note": "All 8 scenarios previously inspected; no model training or holdout tuning performed",
+              "decision": "conditional_only",
+              "status": "measured",
+              "reason": null
+            }
+          ]
+        }
+      ],
       "artifact_ids": []
     }
   },
-  "artifacts": [],
+  "artifacts": [
+    {
+      "artifact_id": "fig_C1_c1_coverage",
+      "kind": "figure",
+      "path": "reports/eda/ait_lds/figures/ait_lds-C-20261201T181015Z-18381a9f1d84/C1_c1_coverage.png",
+      "item_ids": [
+        "C1"
+      ],
+      "contains_source_data": false,
+      "role": "coverage",
+      "table_refs": [
+        {
+          "item_id": "C1",
+          "table_id": "c1_coverage"
+        }
+      ],
+      "scope": {
+        "resource_ids": [
+          "auth_log_development"
+        ],
+        "population": "Development snapshot ait-auth-v2 (51,907 scoring units, source-time replay)",
+        "filter": null
+      },
+      "series": {}
+    },
+    {
+      "artifact_id": "fig_C2_c2_prior_event_count_1h",
+      "kind": "figure",
+      "path": "reports/eda/ait_lds/figures/ait_lds-C-20261201T181015Z-18381a9f1d84/C2_c2_prior_event_count_1h.png",
+      "item_ids": [
+        "C2"
+      ],
+      "contains_source_data": false,
+      "role": "numeric_distribution",
+      "table_refs": [
+        {
+          "item_id": "C2",
+          "table_id": "feature_distributions"
+        }
+      ],
+      "scope": {
+        "resource_ids": [
+          "auth_log_development"
+        ],
+        "population": "Development snapshot ait-auth-v2 (51,907 scoring units, source-time replay)",
+        "filter": null
+      },
+      "series": {
+        "feature": "prior_event_count_1h",
+        "segment": "all"
+      }
+    },
+    {
+      "artifact_id": "fig_C2_c2_action_unseen_before",
+      "kind": "figure",
+      "path": "reports/eda/ait_lds/figures/ait_lds-C-20261201T181015Z-18381a9f1d84/C2_c2_action_unseen_before.png",
+      "item_ids": [
+        "C2"
+      ],
+      "contains_source_data": false,
+      "role": "numeric_distribution",
+      "table_refs": [
+        {
+          "item_id": "C2",
+          "table_id": "feature_distributions"
+        }
+      ],
+      "scope": {
+        "resource_ids": [
+          "auth_log_development"
+        ],
+        "population": "Development snapshot ait-auth-v2 (51,907 scoring units, source-time replay)",
+        "filter": null
+      },
+      "series": {
+        "feature": "action_unseen_before",
+        "segment": "all"
+      }
+    },
+    {
+      "artifact_id": "fig_C2_c2_failed_login_count_1h",
+      "kind": "figure",
+      "path": "reports/eda/ait_lds/figures/ait_lds-C-20261201T181015Z-18381a9f1d84/C2_c2_failed_login_count_1h.png",
+      "item_ids": [
+        "C2"
+      ],
+      "contains_source_data": false,
+      "role": "numeric_distribution",
+      "table_refs": [
+        {
+          "item_id": "C2",
+          "table_id": "feature_distributions"
+        }
+      ],
+      "scope": {
+        "resource_ids": [
+          "auth_log_development"
+        ],
+        "population": "Development snapshot ait-auth-v2 (51,907 scoring units, source-time replay)",
+        "filter": null
+      },
+      "series": {
+        "feature": "failed_login_count_1h",
+        "segment": "all"
+      }
+    },
+    {
+      "artifact_id": "fig_C2_c2_distinct_network_count_24h",
+      "kind": "figure",
+      "path": "reports/eda/ait_lds/figures/ait_lds-C-20261201T181015Z-18381a9f1d84/C2_c2_distinct_network_count_24h.png",
+      "item_ids": [
+        "C2"
+      ],
+      "contains_source_data": false,
+      "role": "numeric_distribution",
+      "table_refs": [
+        {
+          "item_id": "C2",
+          "table_id": "feature_distributions"
+        }
+      ],
+      "scope": {
+        "resource_ids": [
+          "auth_log_development"
+        ],
+        "population": "Development snapshot ait-auth-v2 (51,907 scoring units, source-time replay)",
+        "filter": null
+      },
+      "series": {
+        "feature": "distinct_network_count_24h",
+        "segment": "all"
+      }
+    },
+    {
+      "artifact_id": "fig_C3_c3_feature_corr",
+      "kind": "figure",
+      "path": "reports/eda/ait_lds/figures/ait_lds-C-20261201T181015Z-18381a9f1d84/C3_c3_feature_corr.png",
+      "item_ids": [
+        "C3"
+      ],
+      "contains_source_data": false,
+      "role": "feature_correlation",
+      "table_refs": [
+        {
+          "item_id": "C3",
+          "table_id": "c3_correlation"
+        }
+      ],
+      "scope": {
+        "resource_ids": [
+          "auth_log_development"
+        ],
+        "population": "Development snapshot ait-auth-v2 (51,907 scoring units, source-time replay)",
+        "filter": null
+      },
+      "series": {}
+    },
+    {
+      "artifact_id": "fig_C4_c4_feature_stability",
+      "kind": "figure",
+      "path": "reports/eda/ait_lds/figures/ait_lds-C-20261201T181015Z-18381a9f1d84/C4_c4_feature_stability.png",
+      "item_ids": [
+        "C4"
+      ],
+      "contains_source_data": false,
+      "role": "feature_stability",
+      "table_refs": [
+        {
+          "item_id": "C4",
+          "table_id": "c4_psi"
+        }
+      ],
+      "scope": {
+        "resource_ids": [
+          "auth_log_development"
+        ],
+        "population": "Development snapshot ait-auth-v2 (51,907 scoring units, source-time replay)",
+        "filter": null
+      },
+      "series": {}
+    }
+  ],
   "flags": []
 }

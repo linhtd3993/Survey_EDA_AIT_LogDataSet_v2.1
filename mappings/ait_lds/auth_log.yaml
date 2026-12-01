@@ -1,0 +1,63 @@
+schema_version: "0.2.0"
+source: ait_lds
+source_release: "2.1"
+resource: auth_log
+mapping_version: "0.2.0"
+contract_target: account_events
+contract_version: "0.6.1"
+format: syslog_text
+description: >
+  Chuan hoa cac dong auth.log co ngu nghia xac thuc/phien/sudo ro rang thanh
+  account_events. Dong khac giu ngoai mapping va ghi nhan trong adapter_audit.
+
+identity_protection:
+  algorithm: hmac_sha256
+  key_env_or_local: outputs/private/ait_hmac.key
+  namespaces:
+    account_key: "ait_lds.2.1.{scenario}.{host}"
+    target_account_key: "ait_lds.2.1.{scenario}.{host}"
+    network_key: "ait_lds.2.1.{scenario}.{host}"
+    target_device_key: "ait_lds.2.1.{scenario}"
+
+time_handling:
+  source_event_time: "dataset.yaml[start].year + syslog_stamp (local clock)"
+  event_time_status: unknown
+  observed_at_status: unknown
+  availability_status: unknown
+
+accepted_patterns:
+  - name: ssh_accepted
+    event_class: authentication
+    action_type: login
+    stage: attempted
+    outcome: success
+  - name: ssh_failed
+    event_class: authentication
+    action_type: login
+    stage: attempted
+    outcome: failure
+  - name: dovecot_pam_failure
+    event_class: authentication
+    action_type: login
+    stage: attempted
+    outcome: failure
+  - name: pam_session_opened
+    event_class: session_activity
+    action_type: session_create
+    stage: completed
+    outcome: success
+  - name: pam_session_closed
+    event_class: session_activity
+    action_type: logout
+    stage: observed
+    outcome: unknown
+  - name: sudo_command
+    event_class: account_change
+    action_type: user_impersonate
+    stage: attempted
+    outcome: unknown
+
+limitations:
+  - "Khong noi account_key xuyen host hoac xuyen scenario khi thieu bang chung identity."
+  - "Khong co native available_at; moi phan tich B/C dung source-time replay voi gia dinh duoc dang ky."
+  - "Khong tu suy nhan benign cho cac dong khong co annotation."

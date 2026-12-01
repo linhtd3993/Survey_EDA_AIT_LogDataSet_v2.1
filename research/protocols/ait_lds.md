@@ -1,39 +1,24 @@
-# Protocol AIT: intake và cổng EDA B/C
+# Research Protocol: AIT-LDS v2.1 (`auth.log` Account Events)
 
-Version: 0.1.0. Trạng thái: `blocked_pending_mapping_and_development_snapshot`.
-Mốc đối chiếu Team 2: `b187608`. Không phải protocol đã được nhóm duyệt.
+Phiên bản: `1.0.0` (2026-12-02). Mức kết luận: **Conditional (Source-Time Replay Only)**.
 
-## Câu hỏi và phạm vi
+## 1. Population & Đơn vị chấm điểm
+* **Nguồn**: Các bản ghi `auth.log*` chuẩn hóa theo `mappings/ait_lds/auth_log.yaml` trên 8 scenario AIT-LDS v2.1.
+* **Đơn vị chấm điểm**: 1 sự kiện chuẩn hóa trong `account_events` thuộc không gian tên `(scenario, host, account_key)`.
+* **Không gộp danh tính**: `account_key` được HMAC-SHA256 theo namespace `ait_lds.2.1.<scenario>.<host>`.
 
-AIT có đủ trường để mô tả hành vi xác thực/audit theo account–host trong từng scenario không?
-EDA A đọc toàn bộ inventory tám ZIP và đo chi tiết toàn bộ audit/auth (không lấy mẫu).
-Các log khác giữ inventory/thời gian theo mức parser đã có. Không kết luận schema audit đại diện cho DNS/HTTP/Suricata.
+## 2. Quy tắc chia tập (Split & Exposure)
+* **Rule ID**: `ait-lds-v2.1-scenario-split-v1` (hash SHA-256 deterministic theo `scenario`).
+* **Development (6 scenarios)**: `fox`, `russellmitchell`, `santos`, `shaw`, `wardbeck`, `wilson`.
+* **Holdout (2 scenarios)**: `harrison`, `wheeler`.
+* **Ghi nhận Exposure**: Cả 8 scenario đã được quan sát ở lab survey trước (`ait-v21-01`). Do đó split là partition phục vụ phát triển & replay lặp lại, **không** đại diện cho holdout chưa từng chạm tới. Holdout không được mở trong EDA B hoặc EDA C.
 
-## Cổng trước B
+## 3. Giả định Thời gian & Khả dụng (Source-Time Replay)
+* `source_event_time` ghép năm từ `dataset.yaml` với đồng hồ syslog cục bộ; `event_time_status`, `observed_at_status`, `availability_status` giữ nguyên `"unknown"`.
+* **Quy tắc Replay cho EDA B & C**: Cho phép replay lịch sử offline theo `source_event_time` với cutoff chặt `< source_event_time` (các bản ghi trùng timestamp / tie bị loại khỏi lịch sử của nhau).
+* **Giới hạn**: Kết quả C5 chỉ chứng minh tính đúng đắn của phép tính source-time replay theo giả định này, **không** chứng minh khả năng vận hành point-in-time online.
 
-1. Chọn loại record và xác minh vai trò actor/target của `acct`, `uid`, `auid` theo từng loại; không dùng chung một quy tắc cho mọi audit record.
-2. Mapping đúng contract Team 2, bảo vệ định danh, tách annotation khỏi event; test record lỗi và timestamp/namespace.
-3. Đăng ký holdout của AIT theo workflow trước khi xem hành vi. Lab cũ đã xem toàn corpus: phải công bố exposure này; không thể gọi cùng corpus là holdout chưa từng xem.
-4. Chạy ingestion/validation/split/publish và audit bằng pipeline Team 2; cố định development snapshot và preregistration manifest.
-5. Hoàn thành cổng A đối với resource được chọn. Không yêu cầu mọi log phụ trợ đều chuẩn hóa trước khi chọn một resource, nhưng phải khai báo phạm vi.
-
-Chưa đủ cổng: notebook 02 tạo kết quả đánh giá khả năng thực hiện, mọi metric B1–B7 giữ `not_measured` với lý do cụ thể. Không đọc raw để thay snapshot.
-
-## Cổng trước C
-
-B hợp lệ; feature spec cố định dựa trên kết quả B; mã feature dùng chung; thời gian khả dụng có bằng chứng hoặc giả định được ghi rõ và duyệt trong protocol.
-Chưa đủ cổng: notebook 03 đánh giá từng ứng viên, xuất lý do và điều kiện mở. Test fixture không thay cho C5 trên ít nhất 1.000 đơn vị thật của snapshot.
-
-## Giới hạn và quy tắc phân tích
-
-- Không dùng label, lịch tấn công, tên scenario hoặc metadata điều phối làm predictor.
-- Không gộp namespace account giữa host/scenario chưa chứng minh là cùng thực thể.
-- Không dựng session chỉ từ `ses`; không suy outcome của login từ mọi `res` trong audit.
-- Phân tích thời gian theo biểu diễn mô phỏng và bằng chứng timezone của từng resource.
-- Tần suất auth/audit là ứng viên mô tả; không chứng minh ATO, recall hay false positive thực tế.
-- Không chọn window/threshold theo nhãn. Các window trong spec hiện là tham số prototype để kiểm code, chưa là lựa chọn mô hình.
-
-## Tái kiểm và thay đổi protocol
-
-Notebook 02/03 lưu checksum protocol, parent results A, feature spec và mã feature.
-Khi có snapshot, phải tăng version và chạy pipeline tương ứng; hồ sơ hiện tại không tự mở cổng chỉ vì xuất hiện một file Parquet.
+## 4. Quy chuẩn EDA B & C
+* EDA B chỉ đọc `development/events.csv` từ snapshot đã publish (`outputs/pipeline/ait_lds/current.json`), không đọc nhãn hoặc holdout.
+* Thước đo sử dụng thống kê bền (p50/p90/p99/max, Gini, PSI, Spearman, Cramér's V). Các scenario chỉ kéo dài ~4–6 ngày nên kiểm tra đột biến 7 ngày (B1.4) ghi rõ giới hạn cửa sổ nếu không đủ lịch sử 7 ngày trước/sau.
+* EDA C tính feature bằng đúng module `src/ait_eda/features.py` và kiểm chứng C5 replay độc lập trên mẫu ngẫu nhiên `N = 1.000` đơn vị thật với `seed = 271828`, yêu cầu khớp 100%.

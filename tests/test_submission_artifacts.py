@@ -3,6 +3,7 @@ import base64
 import hashlib
 import json
 from pathlib import Path
+import subprocess
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -39,18 +40,33 @@ class SubmissionArtifactsTests(unittest.TestCase):
         for stage,name in NOTEBOOKS.items():
             result = self.result(stage)
             for key,ref in result['references'].items():
-                self.assertEqual(hashlib.sha256((ROOT/ref['path']).read_bytes()).hexdigest(),ref['sha256'],(stage,key))
+                actual = (ROOT/ref['path']).read_bytes()
+                if ref['sha256'] is not None:
+                    self.assertEqual(hashlib.sha256(actual).hexdigest(),ref['sha256'],(stage,key))
+                else:
+                    self.assertFalse(result['run']['git_dirty'],(stage,key))
+                    committed = subprocess.check_output(
+                        ['git','show',f"{result['run']['git_commit']}:{ref['path']}"],
+                        cwd=ROOT,
+                    )
+                    self.assertEqual(actual,committed,(stage,key))
             original = json.loads((ROOT/result['references']['notebook']['path']).read_text(encoding='utf-8'))
             executed = json.loads((ROOT/'notebooks/eda/ait_lds'/name).read_text(encoding='utf-8'))
             self.assertEqual([c['source'] for c in original['cells']],[c['source'] for c in executed['cells']])
 
-    def test_bc_do_not_claim_snapshot_metrics_without_snapshot(self):
-        for stage,expected_items in [('B',23),('C',7)]:
-            result = self.result(stage)
-            self.assertEqual(len(result['items']),expected_items)
-            self.assertIsNone(result['scope']['snapshot_id'])
-            self.assertFalse(any(i['status']=='measured' for i in result['items'].values()))
-            self.assertTrue(all(i['reason'] for i in result['items'].values()))
+    def test_bc_measured_against_published_snapshot(self):
+        b = self.result('B')
+        c = self.result('C')
+        self.assertEqual(len(b['items']), 23)
+        self.assertEqual(len(c['items']), 7)
+        self.assertIn('snapshot_manifest', b['references'])
+        self.assertIn('snapshot_manifest', c['references'])
+        self.assertGreater(sum(i['status'] == 'measured' for i in b['items'].values()), 0)
+        self.assertEqual(sum(i['status'] == 'not_measured' for i in b['items'].values()), 0)
+        self.assertEqual(sum(i['status'] == 'measured' for i in c['items'].values()), 7)
+        c5_rows = c['items']['C5']['tables'][0]['rows']
+        self.assertGreaterEqual(c5_rows[0]['sample_size'], 1000)
+        self.assertEqual(c5_rows[0]['mismatches'], 0)
 
     def test_audit_auth_intake_conserves_counts_and_hides_identifiers(self):
         evidence = json.loads((REPORT/'intake_quality.json').read_text(encoding='utf-8'))

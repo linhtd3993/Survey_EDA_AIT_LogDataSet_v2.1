@@ -2,7 +2,7 @@
 
 Kiểm chất lượng input và khả năng quan sát trường theo loại log. Đã đo thêm toàn bộ audit/auth; các family khác còn thiếu parser/schema. Số not_measured không giảm vì không nâng kết quả tập con thành kết quả toàn nguồn.
 
-Run: `ait_lds-A-20261201T153517Z-6b99a8107920`. Schema: `1.1.0`.
+Run: `ait_lds-A-20261201T163700Z-3362cf9aa801`. Schema: `1.1.0`.
 
 | Mục | Câu hỏi | Trạng thái | Số bảng | Lý do / bằng chứng |
 | --- | --- | --- | --- | --- |
@@ -69,10 +69,10 @@ Run: `ait_lds-A-20261201T153517Z-6b99a8107920`. Schema: `1.1.0`.
 
 Toàn bộ file audit/auth của tám scenario đã được đọc; không lấy first-N sample. 0 lỗi UTF-8 và 0 cặp timestamp giảm chỉ áp dụng cho tập con này. Timestamp tie có thể do nhiều record của cùng một thao tác; không là bằng chứng của nhiều login độc lập. Dòng trùng được giữ để phân tích nguyên nhân, không tự xóa.
 
-![Hình EDA A](figures/ait_lds-A-20261201T153517Z-6b99a8107920/A2.3_profile.png)
+![Hình EDA A](figures/ait_lds-A-20261201T163700Z-3362cf9aa801/A2.3_profile.png)
 
-![Hình EDA A](figures/ait_lds-A-20261201T153517Z-6b99a8107920/A4.1_profile.png)
+![Hình EDA A](figures/ait_lds-A-20261201T163700Z-3362cf9aa801/A4.1_profile.png)
 
-![Hình EDA A](figures/ait_lds-A-20261201T153517Z-6b99a8107920/A4.2_profile.png)
+![Hình EDA A](figures/ait_lds-A-20261201T163700Z-3362cf9aa801/A4.2_profile.png)
 
-![Hình EDA A](figures/ait_lds-A-20261201T153517Z-6b99a8107920/A7.1_daily.png)
+![Hình EDA A](figures/ait_lds-A-20261201T163700Z-3362cf9aa801/A7.1_daily.png)

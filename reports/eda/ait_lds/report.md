@@ -16,9 +16,9 @@ Tám archive no-pcaps, inventory intake `ait-v21-hkdn-a-01`. Đơn vị toàn ng
 
 | Phần | Run | Số mục | Trạng thái | Số hình |
 | --- | --- | --- | --- | --- |
-| A | ait_lds-A-20261201T153517Z-6b99a8107920 | 44 | {'pass': 6, 'not_measured': 31, 'not_applicable': 5, 'deviation': 2} | 4 |
-| B | ait_lds-B-20261201T153535Z-5d23dea9f68c | 23 | {'not_measured': 23} | 0 |
-| C | ait_lds-C-20261201T153537Z-fa9c1ab5e901 | 7 | {'not_measured': 7} | 0 |
+| A | ait_lds-A-20261201T163700Z-3362cf9aa801 | 44 | {'pass': 6, 'not_measured': 31, 'not_applicable': 5, 'deviation': 2} | 4 |
+| B | ait_lds-B-20261201T163746Z-ef79f5272915 | 23 | {'not_measured': 23} | 0 |
+| C | ait_lds-C-20261201T163748Z-b2ffa73c88c4 | 7 | {'not_measured': 7} | 0 |
 
 `completed` xác nhận đã xử lý các mục; không chứng nhận mọi phép đo đã thực hiện. Xem [A_PROGRESS](A_PROGRESS.md), [B_PROGRESS](B_PROGRESS.md), [C_PROGRESS](C_PROGRESS.md).
 

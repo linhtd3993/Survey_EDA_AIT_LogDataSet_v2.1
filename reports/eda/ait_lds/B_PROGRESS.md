@@ -2,7 +2,7 @@
 
 Đánh giá đủ 23 mục và giải thích khả năng ứng dụng theo AIT. Chưa thực hiện phép đo hành vi trên development: thiếu mapping, holdout, snapshot publish và preregistration. File chạy hoàn tất là hồ sơ đánh giá cổng; phần thực nghiệm B chưa hoàn thành.
 
-Run: `ait_lds-B-20261201T153535Z-5d23dea9f68c`. Schema: `1.1.0`.
+Run: `ait_lds-B-20261201T163746Z-ef79f5272915`. Schema: `1.1.0`.
 
 | Mục | Câu hỏi | Trạng thái | Số bảng | Lý do / bằng chứng |
 | --- | --- | --- | --- | --- |
