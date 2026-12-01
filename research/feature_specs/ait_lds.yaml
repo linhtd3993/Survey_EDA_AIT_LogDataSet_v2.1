@@ -1,0 +1,35 @@
+source_id: ait_lds
+version: 0.1.0
+status: prototype_pending_valid_B_and_snapshot
+protocol: research/protocols/ait_lds.md
+namespace: scenario_host_verified_account
+scoring_grain: mapped_account_event
+availability: require_verified_available_at
+history: event_time_lt_cutoff_and_available_at_lt_cutoff
+same_timestamp: exclude_all_events_equal_to_cutoff
+features:
+  - name: prior_event_count_1h
+    inputs: [account_key, host_key, scenario_key, event_time, available_at]
+    formula: count(prior_events_in_[cutoff_minus_3600_seconds,cutoff))
+    warmup: 1_prior_event_in_window
+    missing_policy: missing_input_or_insufficient_history
+    evidence: A4.1_A6_B1_pending
+    analyst_meaning: Số thao tác tài khoản quan sát được trước thao tác đang chấm trong một giờ
+  - name: action_unseen_before
+    inputs: [account_key, host_key, scenario_key, action_type, event_time, available_at]
+    formula: current_action_not_in_actions_of_strictly_prior_available_events
+    warmup: 1_prior_event
+    missing_policy: missing_input_or_insufficient_history
+    evidence: A2.3_B2_B5.2_pending
+    analyst_meaning: Loại thao tác hiện tại chưa xuất hiện trong lịch sử quan sát trước đó
+excluded:
+  - feature: geoip_asn_impossible_travel
+    reason: No_verified_public_geolocation_and_ASN_source_in_current_testbed_scope
+  - feature: mfa_failure
+    reason: No_MFA_event_source_in_manifest_and_survey
+  - feature: audit_ses_as_user_session
+    reason: Session_boundaries_and_reuse_not_verified
+  - feature: dns_http_volume_as_account_feature
+    reason: Account_join_key_not_verified_host_level_context_only
+  - feature: attack_annotation_or_schedule
+    reason: Retrospective_target_information_not_scoring_input

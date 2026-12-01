@@ -1,4 +1,7 @@
-"""Build and validate the 44-item Team 2 EDA-A result from the accepted AIT intake run."""
+"""Run primary notebook A. The legacy body is retained as migration-authoring input.
+
+The CLI now executes the notebook so tables, figures and JSON share one real run.
+"""
 
 from __future__ import annotations
 
@@ -403,4 +406,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    from run_submission import main as execute_notebook
+
+    sys.argv.extend(["--stages", "A"])
+    execute_notebook()

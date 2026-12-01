@@ -1,0 +1,9 @@
+# Preserve exact bytes of fingerprinted evidence on Windows and Linux.
+/reports/eda/ait_lds/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/notebooks/eda/ait_lds/*.ipynb -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/data/sources/ait_lds.yaml -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/research/datasets/datasheets/ait_lds.md -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/research/protocols/ait_lds.md -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/research/feature_specs/ait_lds.yaml -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/src/ait_eda/*.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/scripts/prepare_submission_notebooks.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
