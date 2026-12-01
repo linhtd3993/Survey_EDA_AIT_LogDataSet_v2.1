@@ -1,0 +1,2301 @@
+{
+  "schema_version": "1.1.0",
+  "source_id": "ait_lds",
+  "stage": "A",
+  "run": {
+    "run_id": "ait_lds-A-20261201T145640Z-bdc3a23cf76f",
+    "mode": "full",
+    "execution_status": "completed",
+    "started_at": "2026-12-01T14:56:40Z",
+    "finished_at": "2026-12-01T14:56:40Z",
+    "git_commit": "bf9ac52aa799a97d8e3ce9ec4616532540490524",
+    "git_dirty": true,
+    "environment": {
+      "python": "3.12.10",
+      "libraries": {
+        "PyYAML": "6.0.4"
+      }
+    },
+    "sample": null,
+    "requested_items": [
+      "A1.1",
+      "A1.2",
+      "A1.3",
+      "A1.4",
+      "A1.5",
+      "A2.1",
+      "A2.2",
+      "A2.3",
+      "A2.4",
+      "A2.5",
+      "A2.6",
+      "A3.1",
+      "A3.2",
+      "A3.3",
+      "A3.4",
+      "A3.5",
+      "A3.6",
+      "A4.1",
+      "A4.2",
+      "A4.3",
+      "A5.1",
+      "A5.2",
+      "A5.3",
+      "A5.4",
+      "A5.5",
+      "A5.6",
+      "A6.1",
+      "A6.2",
+      "A6.3",
+      "A6.4",
+      "A6.5",
+      "A6.6",
+      "A6.7",
+      "A6.8",
+      "A6.9",
+      "A6.10",
+      "A7.1",
+      "A7.2",
+      "A7.3",
+      "A7.4",
+      "A7.5",
+      "A7.6",
+      "A8",
+      "A9"
+    ],
+    "error": null,
+    "requirements": {
+      "A2.3": {
+        "figures_if_table": [
+          {
+            "table": "category_tokens",
+            "role": "categorical_frequency"
+          }
+        ]
+      },
+      "A2.6": {
+        "figures_if_table": [
+          {
+            "table": "numeric_profile_*",
+            "role": "numeric_distribution"
+          }
+        ]
+      },
+      "A3.6": {
+        "figures_if_table": [
+          {
+            "table": "records_per_account_frequency",
+            "role": "account_volume"
+          }
+        ]
+      },
+      "A4.1": {
+        "figures_if_table": [
+          {
+            "table": "missing_by_field",
+            "positive_column": "missing_count",
+            "role": "missingness"
+          }
+        ]
+      },
+      "A4.2": {
+        "figures_if_table": [
+          {
+            "table": "missing_field_count_distribution",
+            "role": "missing_patterns"
+          }
+        ]
+      },
+      "A7.1": {
+        "figures_if_table": [
+          {
+            "table": "daily_volume",
+            "role": "daily_volume"
+          }
+        ]
+      },
+      "A7.3": {
+        "figures_if_table": [
+          {
+            "table": "monthly_missingness",
+            "role": "monthly_missingness"
+          }
+        ]
+      },
+      "A7.6": {
+        "figures_if_table": [
+          {
+            "table": "token_psi",
+            "role": "token_stability"
+          }
+        ]
+      }
+    }
+  },
+  "scope": {
+    "population": "Toàn bộ tám archive AIT-LDS v2.1 no-pcaps; đơn vị intake là file và dòng vật lý",
+    "resource_ids": [
+      "fox_archive",
+      "harrison_archive",
+      "shaw_archive",
+      "wardbeck_archive",
+      "wheeler_archive",
+      "wilson_archive",
+      "russellmitchell_archive",
+      "santos_archive"
+    ],
+    "snapshot_id": null,
+    "evaluation_protocol_ref": null
+  },
+  "references": {
+    "template": {
+      "path": "reports/eda/ait_lds/runs/ait_lds-A-20261201T145640Z-bdc3a23cf76f/inputs/template.md",
+      "sha256": "525d1ceaa6cd5d8febf202d1102b3451e80b96809dfafe641dfdac0bf0f48bf4"
+    },
+    "datasheet": {
+      "path": "research/datasets/datasheets/ait_lds.md",
+      "sha256": "bda4e8786098ee114210fb03742870fe6e2d331285e7039cd385822153924da1"
+    },
+    "manifest": {
+      "path": "data/sources/ait_lds.yaml",
+      "sha256": "56ebffa78c65a61acc53a33fd5cfa57b96dc3edff56d8309fbf959077dc6c884"
+    },
+    "holdout": {
+      "path": "reports/eda/ait_lds/runs/ait_lds-A-20261201T145640Z-bdc3a23cf76f/inputs/holdout.md",
+      "sha256": "2e2728aac2ff69bf5065cbe3cfe3c7388ef8496d848f1f788f5b58d293497e37"
+    },
+    "notebook": {
+      "path": "notebooks/eda/ait_lds/01_structure_quality.ipynb",
+      "sha256": "b7e012ea2d3bbdd7ac97390130400152e0fe1f978b2d1f80fc59ed528d4db4e9"
+    },
+    "lab_result": {
+      "path": "reports/eda/ait_lds/results_a.recheck.json",
+      "sha256": "1eede972c2c7b488e472f7c452b45705c2041d8d980c07f1bb7314b8f9edfedb"
+    },
+    "generator": {
+      "path": "scripts/build_results_a.py",
+      "sha256": "ca6463a754575c9c8fe1f00ca280447c32ad1c585722503f6c9934417d42833d"
+    }
+  },
+  "resources": [
+    {
+      "resource_id": "fox_archive",
+      "role": "source_log",
+      "path": "landing/ait_lds/fox_no-pcaps.zip",
+      "path_base": "input_root",
+      "size_bytes": 688586900,
+      "sha256_expected": "8d71d31a31df469d836c80bdbfdc35da566e90322cf9ae490233e176a0c88d49",
+      "sha256_measured": "8d71d31a31df469d836c80bdbfdc35da566e90322cf9ae490233e176a0c88d49",
+      "hash_reason": null
+    },
+    {
+      "resource_id": "harrison_archive",
+      "role": "source_log",
+      "path": "landing/ait_lds/harrison_no-pcaps.zip",
+      "path_base": "input_root",
+      "size_bytes": 667985140,
+      "sha256_expected": "03aeaf16acc79c8e89bb4ac147d3273bfcef4134d301aa62cb6cdd79e77084f1",
+      "sha256_measured": "03aeaf16acc79c8e89bb4ac147d3273bfcef4134d301aa62cb6cdd79e77084f1",
+      "hash_reason": null
+    },
+    {
+      "resource_id": "shaw_archive",
+      "role": "source_log",
+      "path": "landing/ait_lds/shaw_no-pcaps.zip",
+      "path_base": "input_root",
+      "size_bytes": 1319137852,
+      "sha256_expected": "825ef8ac66cffeb9f799df18621ce7f35a4b3225350d10768ae80305310b8e0b",
+      "sha256_measured": "825ef8ac66cffeb9f799df18621ce7f35a4b3225350d10768ae80305310b8e0b",
+      "hash_reason": null
+    },
+    {
+      "resource_id": "wardbeck_archive",
+      "role": "source_log",
+      "path": "landing/ait_lds/wardbeck_no-pcaps.zip",
+      "path_base": "input_root",
+      "size_bytes": 818462147,
+      "sha256_expected": "07fe8955e39d2c3531b31903cab3200d19db5d291159ba1485ac30a0a937cb58",
+      "sha256_measured": "07fe8955e39d2c3531b31903cab3200d19db5d291159ba1485ac30a0a937cb58",
+      "hash_reason": null
+    },
+    {
+      "resource_id": "wheeler_archive",
+      "role": "source_log",
+      "path": "landing/ait_lds/wheeler_no-pcaps.zip",
+      "path_base": "input_root",
+      "size_bytes": 767673839,
+      "sha256_expected": "01f49e8c66b453fca8d3ebb3e4b35788acef150c8bbfc412085f53e0308aea0d",
+      "sha256_measured": "01f49e8c66b453fca8d3ebb3e4b35788acef150c8bbfc412085f53e0308aea0d",
+      "hash_reason": null
+    },
+    {
+      "resource_id": "wilson_archive",
+      "role": "source_log",
+      "path": "landing/ait_lds/wilson_no-pcaps.zip",
+      "path_base": "input_root",
+      "size_bytes": 1083526183,
+      "sha256_expected": "e7a6e0d3d7ac3cde9354ada2e593dd0e3d9c50007adae426f9f5979e2d697c20",
+      "sha256_measured": "e7a6e0d3d7ac3cde9354ada2e593dd0e3d9c50007adae426f9f5979e2d697c20",
+      "hash_reason": null
+    },
+    {
+      "resource_id": "russellmitchell_archive",
+      "role": "source_log",
+      "path": "landing/ait_lds/russellmitchell_no-pcaps.zip",
+      "path_base": "input_root",
+      "size_bytes": 522084364,
+      "sha256_expected": "51a03f51daea0fbbdcfe9b8abe0dbbe10633716f4f98074f861204a162ee1978",
+      "sha256_measured": "51a03f51daea0fbbdcfe9b8abe0dbbe10633716f4f98074f861204a162ee1978",
+      "hash_reason": null
+    },
+    {
+      "resource_id": "santos_archive",
+      "role": "source_log",
+      "path": "landing/ait_lds/santos_no-pcaps.zip",
+      "path_base": "input_root",
+      "size_bytes": 576734274,
+      "sha256_expected": "af69973fbf4edeb6a26f1e4ebeae97b577f0263cec15bda0d987cc470425be5d",
+      "sha256_measured": "af69973fbf4edeb6a26f1e4ebeae97b577f0263cec15bda0d987cc470425be5d",
+      "hash_reason": null
+    }
+  ],
+  "items": {
+    "A1.1": {
+      "title": "Danh mục file",
+      "status": "pass",
+      "reason": null,
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "A1.1"
+        },
+        {
+          "ref_id": "datasheet",
+          "section": "Mục 7–11"
+        },
+        {
+          "ref_id": "manifest",
+          "section": "resources"
+        },
+        {
+          "ref_id": "generator",
+          "section": "A1.1"
+        }
+      ],
+      "tables": [
+        {
+          "table_id": "archive_inventory",
+          "title": "Tám archive no-pcaps đã đăng ký",
+          "scope": {
+            "resource_ids": [
+              "fox_archive",
+              "harrison_archive",
+              "shaw_archive",
+              "wardbeck_archive",
+              "wheeler_archive",
+              "wilson_archive",
+              "russellmitchell_archive",
+              "santos_archive"
+            ],
+            "population": "Toàn bộ tám archive AIT-LDS v2.1 no-pcaps; đơn vị intake là file và dòng vật lý",
+            "filter": null
+          },
+          "columns": [
+            {
+              "key": "resource_id",
+              "label": "Resource",
+              "type": "string"
+            },
+            {
+              "key": "path",
+              "label": "Đường dẫn theo manifest",
+              "type": "string"
+            },
+            {
+              "key": "role",
+              "label": "Vai trò",
+              "type": "string"
+            },
+            {
+              "key": "size_bytes",
+              "label": "Kích thước",
+              "type": "integer",
+              "unit": "byte",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "member_count",
+              "label": "Thành viên ZIP",
+              "type": "integer",
+              "unit": "file",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "status",
+              "label": "Trạng thái",
+              "type": "string"
+            },
+            {
+              "key": "reason",
+              "label": "Lý do",
+              "type": "string"
+            }
+          ],
+          "rows": [
+            {
+              "resource_id": "fox_archive",
+              "path": "landing/ait_lds/fox_no-pcaps.zip",
+              "role": "source_log",
+              "size_bytes": 688586900,
+              "member_count": 16094,
+              "status": "pass",
+              "reason": null
+            },
+            {
+              "resource_id": "harrison_archive",
+              "path": "landing/ait_lds/harrison_no-pcaps.zip",
+              "role": "source_log",
+              "size_bytes": 667985140,
+              "member_count": 15057,
+              "status": "pass",
+              "reason": null
+            },
+            {
+              "resource_id": "shaw_archive",
+              "path": "landing/ait_lds/shaw_no-pcaps.zip",
+              "role": "source_log",
+              "size_bytes": 1319137852,
+              "member_count": 15980,
+              "status": "pass",
+              "reason": null
+            },
+            {
+              "resource_id": "wardbeck_archive",
+              "path": "landing/ait_lds/wardbeck_no-pcaps.zip",
+              "role": "source_log",
+              "size_bytes": 818462147,
+              "member_count": 15689,
+              "status": "pass",
+              "reason": null
+            },
+            {
+              "resource_id": "wheeler_archive",
+              "path": "landing/ait_lds/wheeler_no-pcaps.zip",
+              "role": "source_log",
+              "size_bytes": 767673839,
+              "member_count": 16175,
+              "status": "pass",
+              "reason": null
+            },
+            {
+              "resource_id": "wilson_archive",
+              "path": "landing/ait_lds/wilson_no-pcaps.zip",
+              "role": "source_log",
+              "size_bytes": 1083526183,
+              "member_count": 15330,
+              "status": "pass",
+              "reason": null
+            },
+            {
+              "resource_id": "russellmitchell_archive",
+              "path": "landing/ait_lds/russellmitchell_no-pcaps.zip",
+              "role": "source_log",
+              "size_bytes": 522084364,
+              "member_count": 14898,
+              "status": "pass",
+              "reason": null
+            },
+            {
+              "resource_id": "santos_archive",
+              "path": "landing/ait_lds/santos_no-pcaps.zip",
+              "role": "source_log",
+              "size_bytes": 576734274,
+              "member_count": 14893,
+              "status": "pass",
+              "reason": null
+            }
+          ]
+        }
+      ],
+      "artifact_ids": []
+    },
+    "A1.2": {
+      "title": "Checksum",
+      "status": "pass",
+      "reason": null,
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "A1.2"
+        },
+        {
+          "ref_id": "datasheet",
+          "section": "Mục 7–11"
+        },
+        {
+          "ref_id": "manifest",
+          "section": "resources"
+        },
+        {
+          "ref_id": "generator",
+          "section": "A1.2"
+        }
+      ],
+      "tables": [
+        {
+          "table_id": "archive_checksums",
+          "title": "SHA-256 archive đo lại",
+          "scope": {
+            "resource_ids": [
+              "fox_archive",
+              "harrison_archive",
+              "shaw_archive",
+              "wardbeck_archive",
+              "wheeler_archive",
+              "wilson_archive",
+              "russellmitchell_archive",
+              "santos_archive"
+            ],
+            "population": "Toàn bộ tám archive AIT-LDS v2.1 no-pcaps; đơn vị intake là file và dòng vật lý",
+            "filter": null
+          },
+          "columns": [
+            {
+              "key": "resource_id",
+              "label": "Resource",
+              "type": "string"
+            },
+            {
+              "key": "expected",
+              "label": "SHA-256 manifest",
+              "type": "string"
+            },
+            {
+              "key": "measured",
+              "label": "SHA-256 đo lại",
+              "type": "string"
+            },
+            {
+              "key": "status",
+              "label": "Trạng thái",
+              "type": "string"
+            },
+            {
+              "key": "reason",
+              "label": "Lý do",
+              "type": "string"
+            }
+          ],
+          "rows": [
+            {
+              "resource_id": "fox_archive",
+              "expected": "8d71d31a31df469d836c80bdbfdc35da566e90322cf9ae490233e176a0c88d49",
+              "measured": "8d71d31a31df469d836c80bdbfdc35da566e90322cf9ae490233e176a0c88d49",
+              "status": "pass",
+              "reason": null
+            },
+            {
+              "resource_id": "harrison_archive",
+              "expected": "03aeaf16acc79c8e89bb4ac147d3273bfcef4134d301aa62cb6cdd79e77084f1",
+              "measured": "03aeaf16acc79c8e89bb4ac147d3273bfcef4134d301aa62cb6cdd79e77084f1",
+              "status": "pass",
+              "reason": null
+            },
+            {
+              "resource_id": "shaw_archive",
+              "expected": "825ef8ac66cffeb9f799df18621ce7f35a4b3225350d10768ae80305310b8e0b",
+              "measured": "825ef8ac66cffeb9f799df18621ce7f35a4b3225350d10768ae80305310b8e0b",
+              "status": "pass",
+              "reason": null
+            },
+            {
+              "resource_id": "wardbeck_archive",
+              "expected": "07fe8955e39d2c3531b31903cab3200d19db5d291159ba1485ac30a0a937cb58",
+              "measured": "07fe8955e39d2c3531b31903cab3200d19db5d291159ba1485ac30a0a937cb58",
+              "status": "pass",
+              "reason": null
+            },
+            {
+              "resource_id": "wheeler_archive",
+              "expected": "01f49e8c66b453fca8d3ebb3e4b35788acef150c8bbfc412085f53e0308aea0d",
+              "measured": "01f49e8c66b453fca8d3ebb3e4b35788acef150c8bbfc412085f53e0308aea0d",
+              "status": "pass",
+              "reason": null
+            },
+            {
+              "resource_id": "wilson_archive",
+              "expected": "e7a6e0d3d7ac3cde9354ada2e593dd0e3d9c50007adae426f9f5979e2d697c20",
+              "measured": "e7a6e0d3d7ac3cde9354ada2e593dd0e3d9c50007adae426f9f5979e2d697c20",
+              "status": "pass",
+              "reason": null
+            },
+            {
+              "resource_id": "russellmitchell_archive",
+              "expected": "51a03f51daea0fbbdcfe9b8abe0dbbe10633716f4f98074f861204a162ee1978",
+              "measured": "51a03f51daea0fbbdcfe9b8abe0dbbe10633716f4f98074f861204a162ee1978",
+              "status": "pass",
+              "reason": null
+            },
+            {
+              "resource_id": "santos_archive",
+              "expected": "af69973fbf4edeb6a26f1e4ebeae97b577f0263cec15bda0d987cc470425be5d",
+              "measured": "af69973fbf4edeb6a26f1e4ebeae97b577f0263cec15bda0d987cc470425be5d",
+              "status": "pass",
+              "reason": null
+            }
+          ]
+        }
+      ],
+      "artifact_ids": []
+    },
+    "A1.3": {
+      "title": "Định dạng và kết quả đọc",
+      "status": "not_measured",
+      "reason": "Run intake phân loại text/binary và đếm dòng nhưng chưa kiểm UTF-8 nghiêm ngặt, header, delimiter, số cột và dòng lỗi cho từng file dị thể.",
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "A1.3"
+        },
+        {
+          "ref_id": "datasheet",
+          "section": "Mục 7–11"
+        },
+        {
+          "ref_id": "manifest",
+          "section": "resources"
+        },
+        {
+          "ref_id": "generator",
+          "section": "A1.3"
+        }
+      ],
+      "tables": [],
+      "artifact_ids": []
+    },
+    "A1.4": {
+      "title": "Đối chiếu số bản ghi với tài liệu",
+      "status": "pass",
+      "reason": null,
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "A1.4"
+        },
+        {
+          "ref_id": "datasheet",
+          "section": "Mục 7–11"
+        },
+        {
+          "ref_id": "manifest",
+          "section": "resources"
+        },
+        {
+          "ref_id": "generator",
+          "section": "A1.4"
+        }
+      ],
+      "tables": [
+        {
+          "table_id": "published_scale",
+          "title": "Quy mô đối chiếu datasheet",
+          "scope": {
+            "resource_ids": [
+              "fox_archive",
+              "harrison_archive",
+              "shaw_archive",
+              "wardbeck_archive",
+              "wheeler_archive",
+              "wilson_archive",
+              "russellmitchell_archive",
+              "santos_archive"
+            ],
+            "population": "Toàn bộ tám archive AIT-LDS v2.1 no-pcaps; đơn vị intake là file và dòng vật lý",
+            "filter": null
+          },
+          "columns": [
+            {
+              "key": "claim",
+              "label": "Công bố",
+              "type": "string"
+            },
+            {
+              "key": "documented",
+              "label": "Giá trị công bố",
+              "type": "integer",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "measured",
+              "label": "Giá trị đo",
+              "type": "integer",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "status",
+              "label": "Trạng thái",
+              "type": "string"
+            },
+            {
+              "key": "reason",
+              "label": "Lý do",
+              "type": "string"
+            }
+          ],
+          "rows": [
+            {
+              "claim": "Số archive no-pcaps",
+              "documented": 8,
+              "measured": 8,
+              "status": "pass",
+              "reason": null
+            },
+            {
+              "claim": "Dung lượng nén làm tròn MB (datasheet công bố khoảng 6,44 GB)",
+              "documented": 6440,
+              "measured": 6444,
+              "status": "pass",
+              "reason": null
+            }
+          ]
+        }
+      ],
+      "artifact_ids": []
+    },
+    "A1.5": {
+      "title": "Bản cache",
+      "status": "not_measured",
+      "reason": "Chưa có cache Parquet canonical trong data/cache/ait_lds và chưa có đối soát một-một giữa dòng nguồn với cache.",
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "A1.5"
+        },
+        {
+          "ref_id": "datasheet",
+          "section": "Mục 7–11"
+        },
+        {
+          "ref_id": "manifest",
+          "section": "resources"
+        },
+        {
+          "ref_id": "generator",
+          "section": "A1.5"
+        }
+      ],
+      "tables": [],
+      "artifact_ids": []
+    },
+    "A2.1": {
+      "title": "Đối chiếu tên trường",
+      "status": "not_measured",
+      "reason": "AIT gồm nhiều định dạng log; run hiện tại chưa xuất schema/field profile cho từng resource theo datasheet. Không suy schema event chuẩn hóa từ dòng vật lý.",
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "A2.1"
+        },
+        {
+          "ref_id": "datasheet",
+          "section": "Mục 7–11"
+        },
+        {
+          "ref_id": "generator",
+          "section": "A2.1"
+        }
+      ],
+      "tables": [],
+      "artifact_ids": []
+    },
+    "A2.2": {
+      "title": "Kiểu thực tế",
+      "status": "not_measured",
+      "reason": "AIT gồm nhiều định dạng log; run hiện tại chưa xuất schema/field profile cho từng resource theo datasheet. Không suy schema event chuẩn hóa từ dòng vật lý.",
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "A2.2"
+        },
+        {
+          "ref_id": "datasheet",
+          "section": "Mục 7–11"
+        },
+        {
+          "ref_id": "generator",
+          "section": "A2.2"
+        }
+      ],
+      "tables": [],
+      "artifact_ids": []
+    },
+    "A2.3": {
+      "title": "Token của trường không phải định danh",
+      "status": "not_measured",
+      "reason": "AIT gồm nhiều định dạng log; run hiện tại chưa xuất schema/field profile cho từng resource theo datasheet. Không suy schema event chuẩn hóa từ dòng vật lý.",
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "A2.3"
+        },
+        {
+          "ref_id": "datasheet",
+          "section": "Mục 7–11"
+        },
+        {
+          "ref_id": "generator",
+          "section": "A2.3"
+        }
+      ],
+      "tables": [],
+      "artifact_ids": []
+    },
+    "A2.4": {
+      "title": "Hồ sơ trường định danh",
+      "status": "not_measured",
+      "reason": "AIT gồm nhiều định dạng log; run hiện tại chưa xuất schema/field profile cho từng resource theo datasheet. Không suy schema event chuẩn hóa từ dòng vật lý.",
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "A2.4"
+        },
+        {
+          "ref_id": "datasheet",
+          "section": "Mục 7–11"
+        },
+        {
+          "ref_id": "generator",
+          "section": "A2.4"
+        }
+      ],
+      "tables": [],
+      "artifact_ids": []
+    },
+    "A2.5": {
+      "title": "Token rỗng theo quy ước",
+      "status": "not_measured",
+      "reason": "AIT gồm nhiều định dạng log; run hiện tại chưa xuất schema/field profile cho từng resource theo datasheet. Không suy schema event chuẩn hóa từ dòng vật lý.",
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "A2.5"
+        },
+        {
+          "ref_id": "datasheet",
+          "section": "Mục 7–11"
+        },
+        {
+          "ref_id": "generator",
+          "section": "A2.5"
+        }
+      ],
+      "tables": [],
+      "artifact_ids": []
+    },
+    "A2.6": {
+      "title": "Hồ sơ phân phối của trường số",
+      "status": "not_measured",
+      "reason": "AIT gồm nhiều định dạng log; run hiện tại chưa xuất schema/field profile cho từng resource theo datasheet. Không suy schema event chuẩn hóa từ dòng vật lý.",
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "A2.6"
+        },
+        {
+          "ref_id": "datasheet",
+          "section": "Mục 7–11"
+        },
+        {
+          "ref_id": "generator",
+          "section": "A2.6"
+        }
+      ],
+      "tables": [],
+      "artifact_ids": []
+    },
+    "A3.1": {
+      "title": "Thực thể",
+      "status": "not_measured",
+      "reason": "Đã đếm host và nhóm scenario-host-acct, nhưng A2.4 chưa xác nhận đầy đủ trường định danh và namespace trên mọi resource.",
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "A3.1"
+        },
+        {
+          "ref_id": "datasheet",
+          "section": "Mục 7–11"
+        },
+        {
+          "ref_id": "generator",
+          "section": "A3.1"
+        }
+      ],
+      "tables": [],
+      "artifact_ids": []
+    },
+    "A3.2": {
+      "title": "Loại tài khoản",
+      "status": "not_applicable",
+      "reason": "Datasheet không định nghĩa loại tài khoản production có thể suy trực tiếp từ event; context.yml là metadata mô phỏng, không phải rule account type tại thời điểm chấm.",
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "A3.2"
+        },
+        {
+          "ref_id": "datasheet",
+          "section": "Mục 7–11"
+        },
+        {
+          "ref_id": "generator",
+          "section": "A3.2"
+        }
+      ],
+      "tables": [],
+      "artifact_ids": []
+    },
+    "A3.3": {
+      "title": "Khóa bản ghi",
+      "status": "not_applicable",
+      "reason": "Log nguồn không có khóa bản ghi chung; định danh intake là scenario + đường dẫn nguồn + số dòng vật lý (file_record).",
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "A3.3"
+        },
+        {
+          "ref_id": "datasheet",
+          "section": "Mục 7–11"
+        },
+        {
+          "ref_id": "generator",
+          "section": "A3.3"
+        }
+      ],
+      "tables": [],
+      "artifact_ids": []
+    },
+    "A3.4": {
+      "title": "Liên kết giữa các file",
+      "status": "not_measured",
+      "reason": "Có nhiều file nhưng chưa có mapping chứng minh trường định danh cùng nghĩa và quan hệ cha-con giữa các resource.",
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "A3.4"
+        },
+        {
+          "ref_id": "datasheet",
+          "section": "Mục 7–11"
+        },
+        {
+          "ref_id": "generator",
+          "section": "A3.4"
+        }
+      ],
+      "tables": [],
+      "artifact_ids": []
+    },
+    "A3.5": {
+      "title": "Liên kết nhãn với dữ liệu",
+      "status": "pass",
+      "reason": null,
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "A3.5"
+        },
+        {
+          "ref_id": "datasheet",
+          "section": "Mục 7–11"
+        },
+        {
+          "ref_id": "manifest",
+          "section": "resources"
+        },
+        {
+          "ref_id": "generator",
+          "section": "A3.5"
+        }
+      ],
+      "tables": [
+        {
+          "table_id": "label_line_join",
+          "title": "Ghép annotation tới file và số dòng nguồn",
+          "scope": {
+            "resource_ids": [
+              "fox_archive",
+              "harrison_archive",
+              "shaw_archive",
+              "wardbeck_archive",
+              "wheeler_archive",
+              "wilson_archive",
+              "russellmitchell_archive",
+              "santos_archive"
+            ],
+            "population": "Toàn bộ tám archive AIT-LDS v2.1 no-pcaps; đơn vị intake là file và dòng vật lý",
+            "filter": null
+          },
+          "columns": [
+            {
+              "key": "dataset",
+              "label": "Kịch bản",
+              "type": "string"
+            },
+            {
+              "key": "annotation_rows",
+              "label": "Annotation",
+              "type": "integer",
+              "unit": "annotation",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "matched",
+              "label": "Tìm thấy",
+              "type": "integer",
+              "unit": "annotation",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "not_found",
+              "label": "Không tìm thấy",
+              "type": "integer",
+              "unit": "annotation",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "assignments",
+              "label": "Lượt gán nhãn",
+              "type": "integer",
+              "unit": "label_assignment",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "status",
+              "label": "Trạng thái",
+              "type": "string"
+            },
+            {
+              "key": "reason",
+              "label": "Lý do",
+              "type": "string"
+            }
+          ],
+          "rows": [
+            {
+              "dataset": "fox",
+              "annotation_rows": 456884,
+              "matched": 456884,
+              "not_found": 0,
+              "assignments": 1369978,
+              "status": "pass",
+              "reason": null
+            },
+            {
+              "dataset": "harrison",
+              "annotation_rows": 488171,
+              "matched": 488171,
+              "not_found": 0,
+              "assignments": 1463868,
+              "status": "pass",
+              "reason": null
+            },
+            {
+              "dataset": "shaw",
+              "annotation_rows": 5876,
+              "matched": 5876,
+              "not_found": 0,
+              "assignments": 17034,
+              "status": "pass",
+              "reason": null
+            },
+            {
+              "dataset": "wardbeck",
+              "annotation_rows": 51525,
+              "matched": 51525,
+              "not_found": 0,
+              "assignments": 153656,
+              "status": "pass",
+              "reason": null
+            },
+            {
+              "dataset": "wheeler",
+              "annotation_rows": 491082,
+              "matched": 491082,
+              "not_found": 0,
+              "assignments": 1472635,
+              "status": "pass",
+              "reason": null
+            },
+            {
+              "dataset": "wilson",
+              "annotation_rows": 494125,
+              "matched": 494125,
+              "not_found": 0,
+              "assignments": 1481414,
+              "status": "pass",
+              "reason": null
+            },
+            {
+              "dataset": "russellmitchell",
+              "annotation_rows": 61862,
+              "matched": 61862,
+              "not_found": 0,
+              "assignments": 184517,
+              "status": "pass",
+              "reason": null
+            },
+            {
+              "dataset": "santos",
+              "annotation_rows": 47367,
+              "matched": 47367,
+              "not_found": 0,
+              "assignments": 141150,
+              "status": "pass",
+              "reason": null
+            }
+          ]
+        }
+      ],
+      "artifact_ids": []
+    },
+    "A3.6": {
+      "title": "Kiểm tra quy tắc holdout",
+      "status": "not_measured",
+      "reason": "Chưa có quy tắc holdout AIT được đăng ký; annotation theo dòng và tám scenario chưa chứng minh là các ca ATO độc lập để tính độ đủ mẫu.",
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "A3.6"
+        },
+        {
+          "ref_id": "datasheet",
+          "section": "Mục 7–11"
+        },
+        {
+          "ref_id": "holdout",
+          "section": "Quy tắc theo nguồn"
+        },
+        {
+          "ref_id": "generator",
+          "section": "A3.6"
+        }
+      ],
+      "tables": [],
+      "artifact_ids": []
+    },
+    "A4.1": {
+      "title": "Tỷ lệ thiếu theo trường",
+      "status": "not_measured",
+      "reason": "Chưa có schema theo resource và token thiếu theo trường; không thể tính mẫu số missingness đúng cho log dị thể.",
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "A4.1"
+        },
+        {
+          "ref_id": "datasheet",
+          "section": "Mục 7–11"
+        },
+        {
+          "ref_id": "generator",
+          "section": "A4.1"
+        }
+      ],
+      "tables": [],
+      "artifact_ids": []
+    },
+    "A4.2": {
+      "title": "Mẫu thiếu đồng thời",
+      "status": "not_measured",
+      "reason": "Chưa parse record/field canonical nên chưa thể đo tổ hợp trường thiếu trên một bản ghi.",
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "A4.2"
+        },
+        {
+          "ref_id": "datasheet",
+          "section": "Mục 7–11"
+        },
+        {
+          "ref_id": "generator",
+          "section": "A4.2"
+        }
+      ],
+      "tables": [],
+      "artifact_ids": []
+    },
+    "A4.3": {
+      "title": "Cơ chế thiếu",
+      "status": "not_measured",
+      "reason": "Cơ chế thiếu được đánh giá ở B7 sau khi có development snapshot và nhóm so sánh hợp lệ.",
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "A4.3"
+        },
+        {
+          "ref_id": "datasheet",
+          "section": "Mục 7–11"
+        },
+        {
+          "ref_id": "generator",
+          "section": "A4.3"
+        }
+      ],
+      "tables": [],
+      "artifact_ids": []
+    },
+    "A5.1": {
+      "title": "Miền giá trị",
+      "status": "not_measured",
+      "reason": "Chưa có parser và miền giá trị theo từng trường/resource để kiểm toàn corpus.",
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "A5.1"
+        },
+        {
+          "ref_id": "datasheet",
+          "section": "Mục 7–11"
+        },
+        {
+          "ref_id": "generator",
+          "section": "A5.1"
+        }
+      ],
+      "tables": [],
+      "artifact_ids": []
+    },
+    "A5.2": {
+      "title": "Định dạng định danh",
+      "status": "not_measured",
+      "reason": "Chưa profile trường IP/email theo schema đã xác nhận và không xuất định danh gốc ở intake.",
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "A5.2"
+        },
+        {
+          "ref_id": "datasheet",
+          "section": "Mục 7–11"
+        },
+        {
+          "ref_id": "generator",
+          "section": "A5.2"
+        }
+      ],
+      "tables": [],
+      "artifact_ids": []
+    },
+    "A5.3": {
+      "title": "Quy tắc nhất quán",
+      "status": "not_applicable",
+      "reason": "Datasheet chưa công bố quy tắc nhất quán giữa các trường/event đủ cụ thể để thực thi.",
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "A5.3"
+        },
+        {
+          "ref_id": "datasheet",
+          "section": "Mục 7–11"
+        },
+        {
+          "ref_id": "generator",
+          "section": "A5.3"
+        }
+      ],
+      "tables": [],
+      "artifact_ids": []
+    },
+    "A5.4": {
+      "title": "Trùng lặp",
+      "status": "not_measured",
+      "reason": "Run chưa tính trùng nội dung toàn record cho từng định dạng; trùng file_record không thay thế trùng ngữ nghĩa.",
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "A5.4"
+        },
+        {
+          "ref_id": "datasheet",
+          "section": "Mục 7–11"
+        },
+        {
+          "ref_id": "generator",
+          "section": "A5.4"
+        }
+      ],
+      "tables": [],
+      "artifact_ids": []
+    },
+    "A5.5": {
+      "title": "Artifact tổng hợp đã công bố",
+      "status": "not_measured",
+      "reason": "Datasheet mô tả môi trường tổng hợp nhưng chưa định nghĩa danh mục artifact và rule máy đọc để đếm theo record.",
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "A5.5"
+        },
+        {
+          "ref_id": "datasheet",
+          "section": "Mục 7–11"
+        },
+        {
+          "ref_id": "generator",
+          "section": "A5.5"
+        }
+      ],
+      "tables": [],
+      "artifact_ids": []
+    },
+    "A5.6": {
+      "title": "Trùng ngữ nghĩa",
+      "status": "not_applicable",
+      "reason": "Datasheet chưa định nghĩa tổ hợp trường biểu diễn cùng một sự việc tại nhiều điểm thu.",
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "A5.6"
+        },
+        {
+          "ref_id": "datasheet",
+          "section": "Mục 7–11"
+        },
+        {
+          "ref_id": "generator",
+          "section": "A5.6"
+        }
+      ],
+      "tables": [],
+      "artifact_ids": []
+    },
+    "A6.1": {
+      "title": "Đọc timestamp",
+      "status": "deviation",
+      "reason": "Một phần dòng trong năm nhóm đã xét không đọc được timestamp.",
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "A6.1"
+        },
+        {
+          "ref_id": "datasheet",
+          "section": "Mục 7–11"
+        },
+        {
+          "ref_id": "generator",
+          "section": "A6.1"
+        }
+      ],
+      "tables": [
+        {
+          "table_id": "timestamp_parse",
+          "title": "Khả năng đọc timestamp trong năm nhóm nguồn",
+          "scope": {
+            "resource_ids": [
+              "fox_archive",
+              "harrison_archive",
+              "shaw_archive",
+              "wardbeck_archive",
+              "wheeler_archive",
+              "wilson_archive",
+              "russellmitchell_archive",
+              "santos_archive"
+            ],
+            "population": "Dòng thuộc năm nhóm audit/auth/Suricata EVE/Suricata stats/Logstash",
+            "filter": null
+          },
+          "columns": [
+            {
+              "key": "dataset",
+              "label": "Kịch bản",
+              "type": "string"
+            },
+            {
+              "key": "parser_scope",
+              "label": "Phạm vi parser",
+              "type": "string"
+            },
+            {
+              "key": "parsed_count",
+              "label": "Đọc được",
+              "type": "integer",
+              "unit": "record",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "violation_count",
+              "label": "Không đọc được",
+              "type": "integer",
+              "unit": "record",
+              "denominator_key": "evaluated_count"
+            },
+            {
+              "key": "evaluated_count",
+              "label": "Mẫu số",
+              "type": "integer",
+              "unit": "record",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "rule_id",
+              "label": "Quy tắc",
+              "type": "string"
+            },
+            {
+              "key": "status",
+              "label": "Trạng thái",
+              "type": "string"
+            },
+            {
+              "key": "reason",
+              "label": "Lý do",
+              "type": "string"
+            }
+          ],
+          "rows": [
+            {
+              "dataset": "fox",
+              "parser_scope": "audit, auth, Suricata EVE/stats, Logstash",
+              "parsed_count": 28937671,
+              "violation_count": 385767,
+              "evaluated_count": 29323438,
+              "rule_id": "timestamp_parse_fox",
+              "status": "deviation",
+              "reason": "Một phần dòng trong năm nhóm đã xét không đọc được timestamp."
+            },
+            {
+              "dataset": "harrison",
+              "parser_scope": "audit, auth, Suricata EVE/stats, Logstash",
+              "parsed_count": 28461492,
+              "violation_count": 393547,
+              "evaluated_count": 28855039,
+              "rule_id": "timestamp_parse_harrison",
+              "status": "deviation",
+              "reason": "Một phần dòng trong năm nhóm đã xét không đọc được timestamp."
+            },
+            {
+              "dataset": "shaw",
+              "parser_scope": "audit, auth, Suricata EVE/stats, Logstash",
+              "parsed_count": 31733698,
+              "violation_count": 448782,
+              "evaluated_count": 32182480,
+              "rule_id": "timestamp_parse_shaw",
+              "status": "deviation",
+              "reason": "Một phần dòng trong năm nhóm đã xét không đọc được timestamp."
+            },
+            {
+              "dataset": "wardbeck",
+              "parser_scope": "audit, auth, Suricata EVE/stats, Logstash",
+              "parsed_count": 26842369,
+              "violation_count": 379994,
+              "evaluated_count": 27222363,
+              "rule_id": "timestamp_parse_wardbeck",
+              "status": "deviation",
+              "reason": "Một phần dòng trong năm nhóm đã xét không đọc được timestamp."
+            },
+            {
+              "dataset": "wheeler",
+              "parser_scope": "audit, auth, Suricata EVE/stats, Logstash",
+              "parsed_count": 27152469,
+              "violation_count": 380235,
+              "evaluated_count": 27532704,
+              "rule_id": "timestamp_parse_wheeler",
+              "status": "deviation",
+              "reason": "Một phần dòng trong năm nhóm đã xét không đọc được timestamp."
+            },
+            {
+              "dataset": "wilson",
+              "parser_scope": "audit, auth, Suricata EVE/stats, Logstash",
+              "parsed_count": 33964153,
+              "violation_count": 456020,
+              "evaluated_count": 34420173,
+              "rule_id": "timestamp_parse_wilson",
+              "status": "deviation",
+              "reason": "Một phần dòng trong năm nhóm đã xét không đọc được timestamp."
+            },
+            {
+              "dataset": "russellmitchell",
+              "parser_scope": "audit, auth, Suricata EVE/stats, Logstash",
+              "parsed_count": 22853894,
+              "violation_count": 314293,
+              "evaluated_count": 23168187,
+              "rule_id": "timestamp_parse_russellmitchell",
+              "status": "deviation",
+              "reason": "Một phần dòng trong năm nhóm đã xét không đọc được timestamp."
+            },
+            {
+              "dataset": "santos",
+              "parser_scope": "audit, auth, Suricata EVE/stats, Logstash",
+              "parsed_count": 22180266,
+              "violation_count": 306939,
+              "evaluated_count": 22487205,
+              "rule_id": "timestamp_parse_santos",
+              "status": "deviation",
+              "reason": "Một phần dòng trong năm nhóm đã xét không đọc được timestamp."
+            }
+          ]
+        }
+      ],
+      "artifact_ids": []
+    },
+    "A6.2": {
+      "title": "Đơn vị của timestamp dạng số",
+      "status": "pass",
+      "reason": null,
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "A6.2"
+        },
+        {
+          "ref_id": "datasheet",
+          "section": "Mục 7–11"
+        },
+        {
+          "ref_id": "generator",
+          "section": "A6.2"
+        }
+      ],
+      "tables": [
+        {
+          "table_id": "timestamp_units",
+          "title": "Đơn vị timestamp theo family",
+          "scope": {
+            "resource_ids": [
+              "fox_archive",
+              "harrison_archive",
+              "shaw_archive",
+              "wardbeck_archive",
+              "wheeler_archive",
+              "wilson_archive",
+              "russellmitchell_archive",
+              "santos_archive"
+            ],
+            "population": "Toàn bộ tám archive AIT-LDS v2.1 no-pcaps; đơn vị intake là file và dòng vật lý",
+            "filter": null
+          },
+          "columns": [
+            {
+              "key": "family",
+              "label": "Nhóm nguồn",
+              "type": "string"
+            },
+            {
+              "key": "representation",
+              "label": "Biểu diễn",
+              "type": "string"
+            },
+            {
+              "key": "unit",
+              "label": "Đơn vị",
+              "type": "string"
+            },
+            {
+              "key": "status",
+              "label": "Trạng thái",
+              "type": "string"
+            },
+            {
+              "key": "reason",
+              "label": "Lý do",
+              "type": "string"
+            }
+          ],
+          "rows": [
+            {
+              "family": "audit",
+              "representation": "Unix epoch",
+              "unit": "second với phần thập phân",
+              "status": "pass",
+              "reason": null
+            },
+            {
+              "family": "auth/eve/stats/logstash",
+              "representation": "string/header",
+              "unit": "không áp dụng",
+              "status": "not_applicable",
+              "reason": "Timestamp dạng chuỗi."
+            }
+          ]
+        }
+      ],
+      "artifact_ids": []
+    },
+    "A6.3": {
+      "title": "Múi giờ",
+      "status": "not_measured",
+      "reason": "Timezone phải kiểm theo từng host/resource; run hiện chỉ lưu kết quả parser, chưa xuất bảng bằng chứng offset/config tương ứng.",
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "A6.3"
+        },
+        {
+          "ref_id": "datasheet",
+          "section": "Mục 7–11"
+        },
+        {
+          "ref_id": "generator",
+          "section": "A6.3"
+        }
+      ],
+      "tables": [],
+      "artifact_ids": []
+    },
+    "A6.4": {
+      "title": "Độ phân giải",
+      "status": "not_measured",
+      "reason": "Chưa tính tỷ lệ phần khác 0 theo mili giây/giây/phút cho từng trường thời gian.",
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "A6.4"
+        },
+        {
+          "ref_id": "datasheet",
+          "section": "Mục 7–11"
+        },
+        {
+          "ref_id": "generator",
+          "section": "A6.4"
+        }
+      ],
+      "tables": [],
+      "artifact_ids": []
+    },
+    "A6.5": {
+      "title": "Phạm vi",
+      "status": "deviation",
+      "reason": "Có log trước/sau cửa sổ mô phỏng; loại khỏi baseline trong cửa sổ. Có dòng chưa xác định được timestamp; giữ unknown.",
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "A6.5"
+        },
+        {
+          "ref_id": "datasheet",
+          "section": "Mục 7–11"
+        },
+        {
+          "ref_id": "generator",
+          "section": "A6.5"
+        }
+      ],
+      "tables": [
+        {
+          "table_id": "time_scope",
+          "title": "Phạm vi thời gian so với cửa sổ mô phỏng",
+          "scope": {
+            "resource_ids": [
+              "fox_archive",
+              "harrison_archive",
+              "shaw_archive",
+              "wardbeck_archive",
+              "wheeler_archive",
+              "wilson_archive",
+              "russellmitchell_archive",
+              "santos_archive"
+            ],
+            "population": "Dòng thuộc năm nhóm có parser thời gian",
+            "filter": null
+          },
+          "columns": [
+            {
+              "key": "issue",
+              "label": "Phép kiểm",
+              "type": "string"
+            },
+            {
+              "key": "violation_count",
+              "label": "Số dòng",
+              "type": "integer",
+              "unit": "record",
+              "denominator_key": "evaluated_count"
+            },
+            {
+              "key": "evaluated_count",
+              "label": "Mẫu số",
+              "type": "integer",
+              "unit": "record",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "rule_id",
+              "label": "Quy tắc",
+              "type": "string"
+            },
+            {
+              "key": "status",
+              "label": "Trạng thái",
+              "type": "string"
+            },
+            {
+              "key": "reason",
+              "label": "Lý do",
+              "type": "string"
+            }
+          ],
+          "rows": [
+            {
+              "issue": "Ngoài cửa sổ mô phỏng",
+              "violation_count": 28077729,
+              "evaluated_count": 225191589,
+              "rule_id": "outside_simulation",
+              "status": "deviation",
+              "reason": "Có log trước/sau cửa sổ mô phỏng; loại khỏi baseline trong cửa sổ."
+            },
+            {
+              "issue": "Không xác định thời gian",
+              "violation_count": 3065577,
+              "evaluated_count": 225191589,
+              "rule_id": "unknown_time",
+              "status": "deviation",
+              "reason": "Có dòng chưa xác định được timestamp; giữ unknown."
+            }
+          ]
+        }
+      ],
+      "artifact_ids": []
+    },
+    "A6.6": {
+      "title": "Thứ tự",
+      "status": "not_measured",
+      "reason": "Chưa đếm timestamp giảm trên mọi cặp dòng liền kề theo từng file nguồn.",
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "A6.6"
+        },
+        {
+          "ref_id": "datasheet",
+          "section": "Mục 7–11"
+        },
+        {
+          "ref_id": "generator",
+          "section": "A6.6"
+        }
+      ],
+      "tables": [],
+      "artifact_ids": []
+    },
+    "A6.7": {
+      "title": "Trùng thời điểm",
+      "status": "not_measured",
+      "reason": "Lab có đếm cặp audit cùng timestamp nhưng chưa có mẫu số và đơn vị A3.6 đã đăng ký theo template.",
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "A6.7"
+        },
+        {
+          "ref_id": "datasheet",
+          "section": "Mục 7–11"
+        },
+        {
+          "ref_id": "generator",
+          "section": "A6.7"
+        }
+      ],
+      "tables": [],
+      "artifact_ids": []
+    },
+    "A6.8": {
+      "title": "Các mốc thời gian có trong dữ liệu",
+      "status": "not_measured",
+      "reason": "Có event_time ở một số nguồn nhưng observed_at, available_at và label_available_at chưa được nguồn/mapping xác định.",
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "A6.8"
+        },
+        {
+          "ref_id": "datasheet",
+          "section": "Mục 7–11"
+        },
+        {
+          "ref_id": "generator",
+          "section": "A6.8"
+        }
+      ],
+      "tables": [],
+      "artifact_ids": []
+    },
+    "A6.9": {
+      "title": "Phân tích thời gian được phép ở giai đoạn B",
+      "status": "pass",
+      "reason": null,
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "A6.9"
+        },
+        {
+          "ref_id": "datasheet",
+          "section": "Mục 7–11"
+        },
+        {
+          "ref_id": "generator",
+          "section": "A6.9"
+        }
+      ],
+      "tables": [
+        {
+          "table_id": "allowed_time_analysis",
+          "title": "Phân tích thời gian được phép",
+          "scope": {
+            "resource_ids": [
+              "fox_archive",
+              "harrison_archive",
+              "shaw_archive",
+              "wardbeck_archive",
+              "wheeler_archive",
+              "wilson_archive",
+              "russellmitchell_archive",
+              "santos_archive"
+            ],
+            "population": "Toàn bộ tám archive AIT-LDS v2.1 no-pcaps; đơn vị intake là file và dòng vật lý",
+            "filter": null
+          },
+          "columns": [
+            {
+              "key": "representation",
+              "label": "Time Representation",
+              "type": "string"
+            },
+            {
+              "key": "allowed",
+              "label": "Được phép",
+              "type": "string"
+            },
+            {
+              "key": "limit",
+              "label": "Giới hạn",
+              "type": "string"
+            },
+            {
+              "key": "status",
+              "label": "Trạng thái",
+              "type": "string"
+            },
+            {
+              "key": "reason",
+              "label": "Lý do",
+              "type": "string"
+            }
+          ],
+          "rows": [
+            {
+              "representation": "Giờ mô phỏng; timezone theo resource",
+              "allowed": "Thứ tự, khoảng cách, xu hướng trong từng testbed khi parser có bằng chứng",
+              "limit": "Diễn giải là hành vi mô phỏng; không căn chỉnh nguồn thiếu timezone và không gộp testbed",
+              "status": "pass",
+              "reason": null
+            }
+          ]
+        }
+      ],
+      "artifact_ids": []
+    },
+    "A6.10": {
+      "title": "Nhất quán thời gian giữa các file",
+      "status": "not_applicable",
+      "reason": "Datasheet chưa công bố quan hệ thứ tự bắt buộc giữa các file để kiểm vi phạm liên nguồn.",
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "A6.10"
+        },
+        {
+          "ref_id": "datasheet",
+          "section": "Mục 7–11"
+        },
+        {
+          "ref_id": "generator",
+          "section": "A6.10"
+        }
+      ],
+      "tables": [],
+      "artifact_ids": []
+    },
+    "A7.1": {
+      "title": "Khối lượng theo ngày",
+      "status": "not_measured",
+      "reason": "Chưa tổng hợp daily_volume theo từng file cho toàn bộ resource; timeline lab chỉ phủ năm nhóm nguồn.",
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "A7.1"
+        },
+        {
+          "ref_id": "datasheet",
+          "section": "Mục 7–11"
+        },
+        {
+          "ref_id": "generator",
+          "section": "A7.1"
+        }
+      ],
+      "tables": [],
+      "artifact_ids": []
+    },
+    "A7.2": {
+      "title": "Khoảng thời gian của từng file",
+      "status": "not_measured",
+      "reason": "Run lưu min/max cho một số file có parser nhưng chưa có bảng phạm vi an toàn cho mọi file dữ liệu.",
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "A7.2"
+        },
+        {
+          "ref_id": "datasheet",
+          "section": "Mục 7–11"
+        },
+        {
+          "ref_id": "generator",
+          "section": "A7.2"
+        }
+      ],
+      "tables": [],
+      "artifact_ids": []
+    },
+    "A7.3": {
+      "title": "Tỷ lệ thiếu theo tháng",
+      "status": "not_measured",
+      "reason": "A4.1 chưa hoàn thành nên không có trường thiếu hợp lệ để phân tích theo tháng.",
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "A7.3"
+        },
+        {
+          "ref_id": "datasheet",
+          "section": "Mục 7–11"
+        },
+        {
+          "ref_id": "generator",
+          "section": "A7.3"
+        }
+      ],
+      "tables": [],
+      "artifact_ids": []
+    },
+    "A7.4": {
+      "title": "Thực thể theo file",
+      "status": "not_measured",
+      "reason": "A2.4 chưa xác nhận namespace thực thể nên chưa thể đếm thực thể riêng/chung theo file.",
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "A7.4"
+        },
+        {
+          "ref_id": "datasheet",
+          "section": "Mục 7–11"
+        },
+        {
+          "ref_id": "generator",
+          "section": "A7.4"
+        }
+      ],
+      "tables": [],
+      "artifact_ids": []
+    },
+    "A7.5": {
+      "title": "Đối chiếu phạm vi dữ liệu với datasheet mục 8.2",
+      "status": "not_measured",
+      "reason": "Các phần bị loại trong datasheet gồm PCAP và tín hiệu không thu thập; chưa có rule record-level để kiểm mọi dòng.",
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "A7.5"
+        },
+        {
+          "ref_id": "datasheet",
+          "section": "Mục 7–11"
+        },
+        {
+          "ref_id": "generator",
+          "section": "A7.5"
+        }
+      ],
+      "tables": [],
+      "artifact_ids": []
+    },
+    "A7.6": {
+      "title": "Ổn định cấu trúc theo thời gian",
+      "status": "not_measured",
+      "reason": "Chưa có schema/token/numeric profile theo khối thời gian; không tính PSI tượng trưng trên dòng vật lý dị thể.",
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "A7.6"
+        },
+        {
+          "ref_id": "datasheet",
+          "section": "Mục 7–11"
+        },
+        {
+          "ref_id": "generator",
+          "section": "A7.6"
+        }
+      ],
+      "tables": [],
+      "artifact_ids": []
+    },
+    "A8": {
+      "title": "Đối chiếu với datasheet",
+      "status": "not_measured",
+      "reason": "Timezone chưa có bảng bằng chứng theo từng resource. Actor/target và tập âm tính độc lập chưa được xác minh.",
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "A8"
+        },
+        {
+          "ref_id": "datasheet",
+          "section": "Mục 7–11"
+        },
+        {
+          "ref_id": "generator",
+          "section": "A8"
+        }
+      ],
+      "tables": [
+        {
+          "table_id": "survey_checks",
+          "title": "Điểm Survey cần EDA kiểm chứng",
+          "scope": {
+            "resource_ids": [
+              "fox_archive",
+              "harrison_archive",
+              "shaw_archive",
+              "wardbeck_archive",
+              "wheeler_archive",
+              "wilson_archive",
+              "russellmitchell_archive",
+              "santos_archive"
+            ],
+            "population": "Toàn bộ tám archive AIT-LDS v2.1 no-pcaps; đơn vị intake là file và dòng vật lý",
+            "filter": null
+          },
+          "columns": [
+            {
+              "key": "claim",
+              "label": "Điểm cần kiểm",
+              "type": "string"
+            },
+            {
+              "key": "evidence",
+              "label": "Bằng chứng",
+              "type": "string"
+            },
+            {
+              "key": "status",
+              "label": "Trạng thái",
+              "type": "string"
+            },
+            {
+              "key": "reason",
+              "label": "Lý do",
+              "type": "string"
+            }
+          ],
+          "rows": [
+            {
+              "claim": "Tám archive no-pcaps đúng bản phát hành",
+              "evidence": "A1.1–A1.2: kích thước, MD5 và SHA-256 khớp",
+              "status": "pass",
+              "reason": null
+            },
+            {
+              "claim": "Annotation tham chiếu file/dòng",
+              "evidence": "A3.5: 2.096.892/2.096.892 tìm thấy",
+              "status": "pass",
+              "reason": null
+            },
+            {
+              "claim": "Mọi timestamp có thể quy về UTC",
+              "evidence": "A6.3 chưa hoàn thành",
+              "status": "not_measured",
+              "reason": "Timezone chưa có bảng bằng chứng theo từng resource."
+            },
+            {
+              "claim": "AIT sẵn sàng cho account feature/model",
+              "evidence": "A2/A3.1/A3.6 chưa hoàn thành",
+              "status": "not_measured",
+              "reason": "Actor/target và tập âm tính độc lập chưa được xác minh."
+            }
+          ]
+        }
+      ],
+      "artifact_ids": []
+    },
+    "A9": {
+      "title": "Đầu ra cho các bước sau",
+      "status": "not_measured",
+      "reason": "A2 chưa hoàn thành. Chưa có resource account đủ ngữ nghĩa. Chưa có quy tắc AIT được đăng ký.",
+      "basis": [
+        {
+          "ref_id": "template",
+          "section": "A9"
+        },
+        {
+          "ref_id": "datasheet",
+          "section": "Mục 7–11"
+        },
+        {
+          "ref_id": "holdout",
+          "section": "Quy tắc theo nguồn"
+        },
+        {
+          "ref_id": "generator",
+          "section": "A9"
+        }
+      ],
+      "tables": [
+        {
+          "table_id": "downstream_readiness",
+          "title": "Đầu ra cho các bước sau",
+          "scope": {
+            "resource_ids": [
+              "fox_archive",
+              "harrison_archive",
+              "shaw_archive",
+              "wardbeck_archive",
+              "wheeler_archive",
+              "wilson_archive",
+              "russellmitchell_archive",
+              "santos_archive"
+            ],
+            "population": "Toàn bộ tám archive AIT-LDS v2.1 no-pcaps; đơn vị intake là file và dòng vật lý",
+            "filter": null
+          },
+          "columns": [
+            {
+              "key": "consumer",
+              "label": "Bước nhận",
+              "type": "string"
+            },
+            {
+              "key": "available",
+              "label": "Đã có",
+              "type": "string"
+            },
+            {
+              "key": "missing",
+              "label": "Còn thiếu",
+              "type": "string"
+            },
+            {
+              "key": "status",
+              "label": "Trạng thái",
+              "type": "string"
+            },
+            {
+              "key": "reason",
+              "label": "Lý do",
+              "type": "string"
+            }
+          ],
+          "rows": [
+            {
+              "consumer": "Hợp đồng dữ liệu",
+              "available": "Inventory và phạm vi resource",
+              "missing": "Schema, kiểu, đơn vị và vai trò trường",
+              "status": "not_measured",
+              "reason": "A2 chưa hoàn thành."
+            },
+            {
+              "consumer": "Mapping",
+              "available": "Khóa file_record và label join",
+              "missing": "Actor/target, token, timestamp và privacy transform",
+              "status": "not_measured",
+              "reason": "Chưa có resource account đủ ngữ nghĩa."
+            },
+            {
+              "consumer": "Holdout",
+              "available": "Tám scenario và số annotation",
+              "missing": "Đơn vị ca độc lập, split, độ đủ mẫu và leakage audit",
+              "status": "not_measured",
+              "reason": "Chưa có quy tắc AIT được đăng ký."
+            }
+          ]
+        }
+      ],
+      "artifact_ids": []
+    }
+  },
+  "artifacts": [],
+  "flags": [
+    {
+      "flag_id": "A6.1.timestamp_parse_fox",
+      "item_id": "A6.1",
+      "table_refs": [
+        {
+          "item_id": "A6.1",
+          "table_id": "timestamp_parse"
+        }
+      ],
+      "problem": "Một phần dòng trong năm nhóm đã xét không đọc được timestamp.",
+      "count": 385767,
+      "denominator": 29323438,
+      "unit": "record",
+      "reason": "Một phần dòng trong năm nhóm đã xét không đọc được timestamp."
+    },
+    {
+      "flag_id": "A6.1.timestamp_parse_harrison",
+      "item_id": "A6.1",
+      "table_refs": [
+        {
+          "item_id": "A6.1",
+          "table_id": "timestamp_parse"
+        }
+      ],
+      "problem": "Một phần dòng trong năm nhóm đã xét không đọc được timestamp.",
+      "count": 393547,
+      "denominator": 28855039,
+      "unit": "record",
+      "reason": "Một phần dòng trong năm nhóm đã xét không đọc được timestamp."
+    },
+    {
+      "flag_id": "A6.1.timestamp_parse_shaw",
+      "item_id": "A6.1",
+      "table_refs": [
+        {
+          "item_id": "A6.1",
+          "table_id": "timestamp_parse"
+        }
+      ],
+      "problem": "Một phần dòng trong năm nhóm đã xét không đọc được timestamp.",
+      "count": 448782,
+      "denominator": 32182480,
+      "unit": "record",
+      "reason": "Một phần dòng trong năm nhóm đã xét không đọc được timestamp."
+    },
+    {
+      "flag_id": "A6.1.timestamp_parse_wardbeck",
+      "item_id": "A6.1",
+      "table_refs": [
+        {
+          "item_id": "A6.1",
+          "table_id": "timestamp_parse"
+        }
+      ],
+      "problem": "Một phần dòng trong năm nhóm đã xét không đọc được timestamp.",
+      "count": 379994,
+      "denominator": 27222363,
+      "unit": "record",
+      "reason": "Một phần dòng trong năm nhóm đã xét không đọc được timestamp."
+    },
+    {
+      "flag_id": "A6.1.timestamp_parse_wheeler",
+      "item_id": "A6.1",
+      "table_refs": [
+        {
+          "item_id": "A6.1",
+          "table_id": "timestamp_parse"
+        }
+      ],
+      "problem": "Một phần dòng trong năm nhóm đã xét không đọc được timestamp.",
+      "count": 380235,
+      "denominator": 27532704,
+      "unit": "record",
+      "reason": "Một phần dòng trong năm nhóm đã xét không đọc được timestamp."
+    },
+    {
+      "flag_id": "A6.1.timestamp_parse_wilson",
+      "item_id": "A6.1",
+      "table_refs": [
+        {
+          "item_id": "A6.1",
+          "table_id": "timestamp_parse"
+        }
+      ],
+      "problem": "Một phần dòng trong năm nhóm đã xét không đọc được timestamp.",
+      "count": 456020,
+      "denominator": 34420173,
+      "unit": "record",
+      "reason": "Một phần dòng trong năm nhóm đã xét không đọc được timestamp."
+    },
+    {
+      "flag_id": "A6.1.timestamp_parse_russellmitchell",
+      "item_id": "A6.1",
+      "table_refs": [
+        {
+          "item_id": "A6.1",
+          "table_id": "timestamp_parse"
+        }
+      ],
+      "problem": "Một phần dòng trong năm nhóm đã xét không đọc được timestamp.",
+      "count": 314293,
+      "denominator": 23168187,
+      "unit": "record",
+      "reason": "Một phần dòng trong năm nhóm đã xét không đọc được timestamp."
+    },
+    {
+      "flag_id": "A6.1.timestamp_parse_santos",
+      "item_id": "A6.1",
+      "table_refs": [
+        {
+          "item_id": "A6.1",
+          "table_id": "timestamp_parse"
+        }
+      ],
+      "problem": "Một phần dòng trong năm nhóm đã xét không đọc được timestamp.",
+      "count": 306939,
+      "denominator": 22487205,
+      "unit": "record",
+      "reason": "Một phần dòng trong năm nhóm đã xét không đọc được timestamp."
+    },
+    {
+      "flag_id": "A6.5.outside_simulation",
+      "item_id": "A6.5",
+      "table_refs": [
+        {
+          "item_id": "A6.5",
+          "table_id": "time_scope"
+        }
+      ],
+      "problem": "Có log trước/sau cửa sổ mô phỏng; loại khỏi baseline trong cửa sổ.",
+      "count": 28077729,
+      "denominator": 225191589,
+      "unit": "record",
+      "reason": "Có log trước/sau cửa sổ mô phỏng; loại khỏi baseline trong cửa sổ."
+    },
+    {
+      "flag_id": "A6.5.unknown_time",
+      "item_id": "A6.5",
+      "table_refs": [
+        {
+          "item_id": "A6.5",
+          "table_id": "time_scope"
+        }
+      ],
+      "problem": "Có dòng chưa xác định được timestamp; giữ unknown.",
+      "count": 3065577,
+      "denominator": 225191589,
+      "unit": "record",
+      "reason": "Có dòng chưa xác định được timestamp; giữ unknown."
+    }
+  ]
+}
