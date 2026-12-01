@@ -10,13 +10,14 @@
 | research/protocols/ait_lds.md | Split, exposure, replay | Nộp |
 | research/adapters/ait_lds_auth_log.yaml | Đặc tả adapter | Nộp để review tích hợp |
 | research/feature_specs/ait_lds.yaml | Feature chốt từ B | Nộp |
+| research/feature_dictionaries/ait_lds.md | Ý nghĩa và giới hạn của bốn feature | Nộp |
 | src/ait_eda/*.py | Adapter, B metrics, C features | Nộp/chuyển vào package Team 2 |
 | notebooks/eda/ait_lds/01–03 | Notebook canonical đã chạy | Nộp |
 | reports/eda/ait_lds/results_*.json | Kết quả machine-readable | Nộp |
 | reports/eda/ait_lds/figures/<latest>/ | Hình latest run | Nộp |
-| reports/eda/ait_lds/*.md | Báo cáo và quality log | Nộp |
+| reports/eda/ait_lds/report.md | Báo cáo A/B/C và Data Quality Log | Nộp sau review |
 | scripts/run_submission.py | Chạy và validate | Nộp |
-| tests/test_*.py | Kiểm parser/lineage/replay | Nộp test AIT |
+| tests/test_*.py | Kiểm parser/lineage/replay | Chuyển test phù hợp sau tích hợp package |
 
 ## File sinh ra
 
@@ -29,4 +30,4 @@
 | reports/eda/ait_lds/figures/<run>/ | run_submission.py | PNG | Latest |
 | reports/eda/ait_lds/*_PROGRESS.md, report.md | write_submission_reports.py | Báo cáo | Có |
 
-Không nộp raw ZIP/log, `outputs/`, HMAC key, `configs/local_paths.json`, `.venv`, `tmp` hoặc `legacy/`.
+`research/adapters/ait_lds_auth_log.yaml` là tài liệu review, chưa phải mapping Team 2. `src/ait_eda/` và runner cần tích hợp vào package Team 2 trước khi nộp như code chính thức. B/C JSON và hình hiện có là kết quả practice, cần chạy lại sau snapshot pipeline Team 2. Không nộp `runs/`, các file `*_PROGRESS.md`, `ACTIONS.md`, `PR_DRAFT.md`, `READINESS.md`, `SUBMISSION_FILES.md`, `VERIFICATION.md`, `WORK_SUMMARY.md`, `QUALITY_LOG.md`, `intake_quality.json`, raw ZIP/log, `outputs/`, HMAC key, `configs/local_paths.json`, `.venv`, `tmp` hoặc `legacy/`.

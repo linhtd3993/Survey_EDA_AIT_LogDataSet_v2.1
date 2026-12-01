@@ -45,6 +45,29 @@ def stage_summary(stage: str, result: dict) -> list[object]:
     ]
 
 
+def detailed_stage(stage: str, result: dict) -> str:
+    sections = [f"# Phần {stage}. " + {"A": "Cấu trúc và chất lượng", "B": "Hành vi", "C": "Feature"}[stage]]
+    sections.append(f"Run `{result['run']['run_id']}`; population: {result['scope']['population']}. Mỗi trạng thái áp dụng trong phạm vi ghi tại bảng nguồn.")
+    current_group = ""
+    for item_id, item in result["items"].items():
+        group = item_id.split(".")[0]
+        if group != current_group:
+            sections.append(f"## {group}. {item['title'] if item_id == group else 'Các phép kiểm ' + group}")
+            current_group = group
+        status = item["status"]
+        explanation = item["reason"] or (
+            "Đã thực hiện phép đo trong population đã khai báo; xem bảng và notebook để diễn giải phân phối."
+            if status == "measured" else
+            "Phép kiểm đã hoàn tất trong phạm vi công bố; trạng thái đạt không khẳng định phù hợp nghiệp vụ."
+        )
+        evidence = ", ".join(t["table_id"] for t in item["tables"]) or "không có bảng vì phép kiểm không áp dụng/chưa đủ đầu vào"
+        sections.append(f"### {item_id} — {item['title']}\n\n**Trạng thái:** `{status}`. **Giải thích:** {explanation}\n\n**Bằng chứng:** bảng `{evidence}` trong `results_{stage.lower()}.json`; phép tính và output ở notebook {stage}.")
+        for artifact in result["artifacts"]:
+            if artifact["kind"] == "figure" and item_id in artifact["item_ids"]:
+                sections.append(f"![{artifact['role']} — {item_id}](../../../{artifact['path']})")
+    return "\n\n".join(sections)
+
+
 def write_progress(stage: str, result: dict, snapshot: dict, evidence: dict) -> None:
     purpose = {
         "A": "Kiểm cấu trúc, chất lượng và phạm vi kết luận; không nâng phép đo audit/auth thành kết luận cho mọi log family.",
@@ -136,6 +159,10 @@ def main() -> None:
     c_measured = sum(
         item["status"] == "measured" for item in results["C"]["items"].values()
     )
+    details = "\n\n".join(detailed_stage(stage, result) for stage, result in results.items())
+    quality_table = table(
+        ["Stage", "ID", "Mục", "Vấn đề", "Số", "Mẫu số", "Quyết định", "Lý do"], quality
+    )
     write(
         "report.md",
         f"""---
@@ -165,6 +192,21 @@ EDA B chỉ đọc development. EDA C tính feature từ kết quả B; C5 kiể
 ## Ranh giới pipeline Team 2
 
 AIT là ZIP syslog, còn mapping schema Team 2 chưa có reader tương ứng. `research/adapters/ait_lds_auth_log.yaml` là đặc tả adapter cục bộ, không phải mapping YAML đã qua validator Team 2. Trước khi merge, team cần phê duyệt adapter stage hoặc mở rộng mapping reader. Raw ZIP, snapshot CSV, khóa HMAC và cấu hình local không được commit.
+\n\n{details}
+
+# Phát hiện
+
+Các phép đo B về volume, novelty, session suy ra và quan hệ giữa biến mô tả hành vi của `auth.log` trong development. Session là cấu trúc suy ra từ ngưỡng bất hoạt, không phải phiên được nguồn xác nhận. Feature C chỉ được giữ cho nghiên cứu hồi cứu theo `source_event_time`; không có `available_at` xác minh để chứng nhận chấm điểm online. Kết quả không ước lượng precision, recall hoặc tỷ lệ báo nhầm của ATO.
+
+# Kết luận
+
+AIT là nguồn thực nghiệm có điều kiện cho hành vi xác thực trên host Linux. Mở rộng sang toàn bộ họ log và tích hợp pipeline Team 2 cần parser, mapping và chứng cứ thời gian/định danh theo từng resource. Quyết định merge thuộc review kiến trúc của team.
+
+# Data Quality Log
+
+Mỗi flag trong JSON tương ứng đúng một dòng dưới đây. Quyết định giữ/đánh dấu không sửa dữ liệu nguồn.
+
+{quality_table}
 """,
     )
 
@@ -205,6 +247,7 @@ Snapshot manifest local: `{snapshot_path.relative_to(ROOT).as_posix()}`; file n�
             "Nộp để review tích hợp",
         ],
         ["research/feature_specs/ait_lds.yaml", "Feature chốt từ B", "Nộp"],
+        ["research/feature_dictionaries/ait_lds.md", "Ý nghĩa và giới hạn của bốn feature", "Nộp"],
         [
             "src/ait_eda/*.py",
             "Adapter, B metrics, C features",
@@ -213,9 +256,9 @@ Snapshot manifest local: `{snapshot_path.relative_to(ROOT).as_posix()}`; file n�
         ["notebooks/eda/ait_lds/01–03", "Notebook canonical đã chạy", "Nộp"],
         ["reports/eda/ait_lds/results_*.json", "Kết quả machine-readable", "Nộp"],
         ["reports/eda/ait_lds/figures/<latest>/", "Hình latest run", "Nộp"],
-        ["reports/eda/ait_lds/*.md", "Báo cáo và quality log", "Nộp"],
+        ["reports/eda/ait_lds/report.md", "Báo cáo A/B/C và Data Quality Log", "Nộp sau review"],
         ["scripts/run_submission.py", "Chạy và validate", "Nộp"],
-        ["tests/test_*.py", "Kiểm parser/lineage/replay", "Nộp test AIT"],
+        ["tests/test_*.py", "Kiểm parser/lineage/replay", "Chuyển test phù hợp sau tích hợp package"],
     ]
     generated = [
         [
@@ -251,7 +294,7 @@ Snapshot manifest local: `{snapshot_path.relative_to(ROOT).as_posix()}`; file n�
         + table(["File/nhóm", "Mục tiêu", "Quyết định"], submit)
         + "\n\n## File sinh ra\n\n"
         + table(["Đầu ra", "Lệnh tạo", "Nội dung", "Có nộp?"], generated)
-        + "\n\nKhông nộp raw ZIP/log, `outputs/`, HMAC key, `configs/local_paths.json`, `.venv`, `tmp` hoặc `legacy/`.\n",
+        + "\n\n`research/adapters/ait_lds_auth_log.yaml` là tài liệu review, chưa phải mapping Team 2. `src/ait_eda/` và runner cần tích hợp vào package Team 2 trước khi nộp như code chính thức. B/C JSON và hình hiện có là kết quả practice, cần chạy lại sau snapshot pipeline Team 2. Không nộp `runs/`, các file `*_PROGRESS.md`, `ACTIONS.md`, `PR_DRAFT.md`, `READINESS.md`, `SUBMISSION_FILES.md`, `VERIFICATION.md`, `WORK_SUMMARY.md`, `QUALITY_LOG.md`, `intake_quality.json`, raw ZIP/log, `outputs/`, HMAC key, `configs/local_paths.json`, `.venv`, `tmp` hoặc `legacy/`.\n",
     )
 
     write(
