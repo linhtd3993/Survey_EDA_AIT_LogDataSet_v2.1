@@ -3,15 +3,15 @@
   "source_id": "ait_lds",
   "stage": "C",
   "run": {
-    "run_id": "ait_lds-C-20261201T181015Z-18381a9f1d84",
+    "run_id": "ait_lds-C-20261201T212523Z-34ac7e8519d5",
     "mode": "full",
     "execution_status": "completed",
-    "started_at": "2026-12-01T18:10:15Z",
-    "finished_at": "2026-12-01T18:10:23Z",
-    "git_commit": "31fd18e11e8903b8abe2fa4670a99c5afa8afa83",
+    "started_at": "2026-12-01T21:25:23Z",
+    "finished_at": "2026-12-01T21:25:29Z",
+    "git_commit": "b9be6d56cdfffa4f28f3923c8f93ee58bf4bcebc",
     "git_dirty": true,
     "environment": {
-      "python": "3.12.13",
+      "python": "3.12.10",
       "libraries": {
         "pandas": "3.1.1",
         "numpy": "2.5.5",
@@ -73,16 +73,16 @@
     }
   },
   "scope": {
-    "population": "Development snapshot ait-auth-v2 (51,907 scoring units, source-time replay)",
+    "population": "Development snapshot ait-auth-v3 (51,907 scoring units, source-time replay)",
     "resource_ids": [
       "auth_log_development"
     ],
-    "snapshot_id": null,
-    "evaluation_protocol_ref": null
+    "snapshot_id": "ait-auth-v3",
+    "evaluation_protocol_ref": "protocol"
   },
   "references": {
     "template": {
-      "path": "reports/eda/ait_lds/runs/ait_lds-C-20261201T181015Z-18381a9f1d84/inputs/template.md",
+      "path": "reports/eda/ait_lds/runs/ait_lds-C-20261201T212523Z-34ac7e8519d5/inputs/template.md",
       "sha256": "525d1ceaa6cd5d8febf202d1102b3451e80b96809dfafe641dfdac0bf0f48bf4"
     },
     "datasheet": {
@@ -91,7 +91,7 @@
     },
     "protocol": {
       "path": "research/protocols/ait_lds.md",
-      "sha256": "b2ae38aca09badf9ea7fbb11b3d0eba1b433c80ff073e43784b35383dc54b13e"
+      "sha256": "88f1a1e4b6ba51271d7778ef72ab1b7fe3baa3f3accd5ad0b7453bf96af3de2d"
     },
     "feature_spec": {
       "path": "research/feature_specs/ait_lds.yaml",
@@ -99,29 +99,29 @@
     },
     "feature_code": {
       "path": "src/ait_eda/features.py",
-      "sha256": "021b108c0a00c1a4c7f96c1eb7b2b3538c5ec294187380e5ceab7d1e49f00a1b"
+      "sha256": "68ff5a30baaa8f4c805a7cdede16889c0bb306659081be7d0f4d5fda04c3a3b4"
     },
     "snapshot_manifest": {
-      "path": "outputs/pipeline/ait_lds/ait-auth-v2/manifest.json",
-      "sha256": "a80c149c91126be7b7c745111286b939c65109b03b735f2cd3c8385ea88676be"
+      "path": "outputs/pipeline/ait_lds/ait-auth-v3/manifest.json",
+      "sha256": "7c44ef8139d87a5e9f36673e04715065426964833ea4088a9b005f4f97873cdb"
     },
     "parent_a": {
       "path": "reports/eda/ait_lds/results_a.json",
-      "sha256": "9c5109552d0ea342316f1cf6703c4d4c4dfa0df20b3be767dbaee63473cf3d07"
+      "sha256": "b310f828ffb81e2f64fee6ca8707b8f5bc1d8cd96c4d4cf527281c29b5194213"
     },
     "parent_b": {
       "path": "reports/eda/ait_lds/results_b.json",
-      "sha256": "61ecdea18e4a630f15cd8ab4830ab9a6f553ff31b5388ec1be0e6908b3f5bc9d"
+      "sha256": "43206e20e97cc6cfe7ec52ad16d920a74657e4546cf4f49d1cf0ffc7ddf02b4b"
     },
     "notebook": {
-      "path": "reports/eda/ait_lds/runs/ait_lds-C-20261201T181015Z-18381a9f1d84/inputs/notebook.ipynb",
-      "sha256": "1544e9e1e887b1eb3715209c054abd8bc03500e1c9b41c00e64347457dc13e78"
+      "path": "reports/eda/ait_lds/runs/ait_lds-C-20261201T212523Z-34ac7e8519d5/inputs/notebook.ipynb",
+      "sha256": "aa85c95327a9e705f642bd9b23c095b29fbe67be870ce0843e10e4d68da89c8e"
     }
   },
   "resources": [
     {
       "resource_id": "auth_log_development",
-      "path": "outputs\\pipeline\\ait_lds\\ait-auth-v2\\development\\events.csv",
+      "path": "outputs\\pipeline\\ait_lds\\ait-auth-v3\\development\\events.csv",
       "rows": 51907
     }
   ],
@@ -152,7 +152,7 @@
             "resource_ids": [
               "auth_log_development"
             ],
-            "population": "Development snapshot ait-auth-v2 (51,907 scoring units, source-time replay)",
+            "population": "Development snapshot ait-auth-v3 (51,907 scoring units, source-time replay)",
             "filter": null
           },
           "columns": [
@@ -283,7 +283,7 @@
             "resource_ids": [
               "auth_log_development"
             ],
-            "population": "Development snapshot ait-auth-v2 (51,907 scoring units, source-time replay)",
+            "population": "Development snapshot ait-auth-v3 (51,907 scoring units, source-time replay)",
             "filter": null
           },
           "columns": [
@@ -484,7 +484,7 @@
             "resource_ids": [
               "auth_log_development"
             ],
-            "population": "Development snapshot ait-auth-v2 (51,907 scoring units, source-time replay)",
+            "population": "Development snapshot ait-auth-v3 (51,907 scoring units, source-time replay)",
             "filter": null
           },
           "columns": [
@@ -604,7 +604,7 @@
             "resource_ids": [
               "auth_log_development"
             ],
-            "population": "Development snapshot ait-auth-v2 (51,907 scoring units, source-time replay)",
+            "population": "Development snapshot ait-auth-v3 (51,907 scoring units, source-time replay)",
             "filter": null
           },
           "columns": [
@@ -699,7 +699,7 @@
             "resource_ids": [
               "auth_log_development"
             ],
-            "population": "Development snapshot ait-auth-v2 (51,907 scoring units, source-time replay)",
+            "population": "Development snapshot ait-auth-v3 (51,907 scoring units, source-time replay)",
             "filter": null
           },
           "columns": [
@@ -808,7 +808,7 @@
             "resource_ids": [
               "auth_log_development"
             ],
-            "population": "Development snapshot ait-auth-v2 (51,907 scoring units, source-time replay)",
+            "population": "Development snapshot ait-auth-v3 (51,907 scoring units, source-time replay)",
             "filter": null
           },
           "columns": [
@@ -907,7 +907,7 @@
             "resource_ids": [
               "auth_log_development"
             ],
-            "population": "Development snapshot ait-auth-v2 (51,907 scoring units, source-time replay)",
+            "population": "Development snapshot ait-auth-v3 (51,907 scoring units, source-time replay)",
             "filter": null
           },
           "columns": [
@@ -969,7 +969,7 @@
     {
       "artifact_id": "fig_C1_c1_coverage",
       "kind": "figure",
-      "path": "reports/eda/ait_lds/figures/ait_lds-C-20261201T181015Z-18381a9f1d84/C1_c1_coverage.png",
+      "path": "reports/eda/ait_lds/figures/ait_lds-C-20261201T212523Z-34ac7e8519d5/C1_c1_coverage.png",
       "item_ids": [
         "C1"
       ],
@@ -985,7 +985,7 @@
         "resource_ids": [
           "auth_log_development"
         ],
-        "population": "Development snapshot ait-auth-v2 (51,907 scoring units, source-time replay)",
+        "population": "Development snapshot ait-auth-v3 (51,907 scoring units, source-time replay)",
         "filter": null
       },
       "series": {}
@@ -993,7 +993,7 @@
     {
       "artifact_id": "fig_C2_c2_prior_event_count_1h",
       "kind": "figure",
-      "path": "reports/eda/ait_lds/figures/ait_lds-C-20261201T181015Z-18381a9f1d84/C2_c2_prior_event_count_1h.png",
+      "path": "reports/eda/ait_lds/figures/ait_lds-C-20261201T212523Z-34ac7e8519d5/C2_c2_prior_event_count_1h.png",
       "item_ids": [
         "C2"
       ],
@@ -1009,7 +1009,7 @@
         "resource_ids": [
           "auth_log_development"
         ],
-        "population": "Development snapshot ait-auth-v2 (51,907 scoring units, source-time replay)",
+        "population": "Development snapshot ait-auth-v3 (51,907 scoring units, source-time replay)",
         "filter": null
       },
       "series": {
@@ -1020,7 +1020,7 @@
     {
       "artifact_id": "fig_C2_c2_action_unseen_before",
       "kind": "figure",
-      "path": "reports/eda/ait_lds/figures/ait_lds-C-20261201T181015Z-18381a9f1d84/C2_c2_action_unseen_before.png",
+      "path": "reports/eda/ait_lds/figures/ait_lds-C-20261201T212523Z-34ac7e8519d5/C2_c2_action_unseen_before.png",
       "item_ids": [
         "C2"
       ],
@@ -1036,7 +1036,7 @@
         "resource_ids": [
           "auth_log_development"
         ],
-        "population": "Development snapshot ait-auth-v2 (51,907 scoring units, source-time replay)",
+        "population": "Development snapshot ait-auth-v3 (51,907 scoring units, source-time replay)",
         "filter": null
       },
       "series": {
@@ -1047,7 +1047,7 @@
     {
       "artifact_id": "fig_C2_c2_failed_login_count_1h",
       "kind": "figure",
-      "path": "reports/eda/ait_lds/figures/ait_lds-C-20261201T181015Z-18381a9f1d84/C2_c2_failed_login_count_1h.png",
+      "path": "reports/eda/ait_lds/figures/ait_lds-C-20261201T212523Z-34ac7e8519d5/C2_c2_failed_login_count_1h.png",
       "item_ids": [
         "C2"
       ],
@@ -1063,7 +1063,7 @@
         "resource_ids": [
           "auth_log_development"
         ],
-        "population": "Development snapshot ait-auth-v2 (51,907 scoring units, source-time replay)",
+        "population": "Development snapshot ait-auth-v3 (51,907 scoring units, source-time replay)",
         "filter": null
       },
       "series": {
@@ -1074,7 +1074,7 @@
     {
       "artifact_id": "fig_C2_c2_distinct_network_count_24h",
       "kind": "figure",
-      "path": "reports/eda/ait_lds/figures/ait_lds-C-20261201T181015Z-18381a9f1d84/C2_c2_distinct_network_count_24h.png",
+      "path": "reports/eda/ait_lds/figures/ait_lds-C-20261201T212523Z-34ac7e8519d5/C2_c2_distinct_network_count_24h.png",
       "item_ids": [
         "C2"
       ],
@@ -1090,7 +1090,7 @@
         "resource_ids": [
           "auth_log_development"
         ],
-        "population": "Development snapshot ait-auth-v2 (51,907 scoring units, source-time replay)",
+        "population": "Development snapshot ait-auth-v3 (51,907 scoring units, source-time replay)",
         "filter": null
       },
       "series": {
@@ -1101,7 +1101,7 @@
     {
       "artifact_id": "fig_C3_c3_feature_corr",
       "kind": "figure",
-      "path": "reports/eda/ait_lds/figures/ait_lds-C-20261201T181015Z-18381a9f1d84/C3_c3_feature_corr.png",
+      "path": "reports/eda/ait_lds/figures/ait_lds-C-20261201T212523Z-34ac7e8519d5/C3_c3_feature_corr.png",
       "item_ids": [
         "C3"
       ],
@@ -1117,7 +1117,7 @@
         "resource_ids": [
           "auth_log_development"
         ],
-        "population": "Development snapshot ait-auth-v2 (51,907 scoring units, source-time replay)",
+        "population": "Development snapshot ait-auth-v3 (51,907 scoring units, source-time replay)",
         "filter": null
       },
       "series": {}
@@ -1125,7 +1125,7 @@
     {
       "artifact_id": "fig_C4_c4_feature_stability",
       "kind": "figure",
-      "path": "reports/eda/ait_lds/figures/ait_lds-C-20261201T181015Z-18381a9f1d84/C4_c4_feature_stability.png",
+      "path": "reports/eda/ait_lds/figures/ait_lds-C-20261201T212523Z-34ac7e8519d5/C4_c4_feature_stability.png",
       "item_ids": [
         "C4"
       ],
@@ -1141,7 +1141,7 @@
         "resource_ids": [
           "auth_log_development"
         ],
-        "population": "Development snapshot ait-auth-v2 (51,907 scoring units, source-time replay)",
+        "population": "Development snapshot ait-auth-v3 (51,907 scoring units, source-time replay)",
         "filter": null
       },
       "series": {}

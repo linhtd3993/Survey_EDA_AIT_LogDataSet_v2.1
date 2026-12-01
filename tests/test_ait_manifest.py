@@ -6,14 +6,17 @@ from pathlib import Path
 
 import yaml
 
-
 ROOT = Path(__file__).resolve().parents[1]
 
 
 class AitManifestTests(unittest.TestCase):
     def test_eight_no_pcaps_archives_match_lab_fingerprints(self):
-        source = yaml.safe_load((ROOT / "data/sources/ait_lds.yaml").read_text(encoding="utf-8"))
-        with (ROOT / "configs/archives.csv").open(encoding="utf-8-sig", newline="") as stream:
+        source = yaml.safe_load(
+            (ROOT / "data/sources/ait_lds.yaml").read_text(encoding="utf-8")
+        )
+        with (ROOT / "configs/archives.csv").open(
+            encoding="utf-8-sig", newline=""
+        ) as stream:
             lab = {row["key"]: row for row in csv.DictReader(stream)}
 
         self.assertEqual(source["source_id"], "ait_lds")
@@ -27,11 +30,15 @@ class AitManifestTests(unittest.TestCase):
             with self.subTest(archive=name):
                 self.assertTrue(name.endswith("_no-pcaps.zip"))
                 self.assertEqual(upstream[name]["size_bytes"], int(row["size"]))
-                self.assertEqual(upstream[name]["md5"], row["checksum"].removeprefix("md5:"))
+                self.assertEqual(
+                    upstream[name]["md5"], row["checksum"].removeprefix("md5:")
+                )
                 self.assertEqual(resources[name]["size_bytes"], int(row["size"]))
                 self.assertEqual(resources[name]["role"], "source_log")
 
-        self.assertEqual(source["assessment"], "research/datasets/datasheets/ait_lds.md")
+        self.assertEqual(
+            source["assessment"], "research/datasets/datasheets/ait_lds.md"
+        )
 
 
 if __name__ == "__main__":

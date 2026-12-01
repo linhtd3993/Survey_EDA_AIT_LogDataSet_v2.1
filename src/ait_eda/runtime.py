@@ -1,4 +1,5 @@
 """Local runtime discovery without hard-coding a contributor's checkout."""
+
 from __future__ import annotations
 
 import json
@@ -16,10 +17,13 @@ def resolve_team2_root(project_root: Path) -> Path:
         if value:
             candidates.append(Path(value))
     for parent in (project_root, *project_root.parents):
-        candidates.extend([
-            parent / "team2_dev_for_ait/intern2_sgod_uth_2026_account_data_scientists_team2",
-            parent / "intern2_sgod_uth_2026_account_data_scientists_team2",
-        ])
+        candidates.extend(
+            [
+                parent
+                / "team2_dev_for_ait/intern2_sgod_uth_2026_account_data_scientists_team2",
+                parent / "intern2_sgod_uth_2026_account_data_scientists_team2",
+            ]
+        )
     for candidate in candidates:
         root = candidate.expanduser().resolve()
         if (root / "src/absg_data/eda/results.py").is_file():

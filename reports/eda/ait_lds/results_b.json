@@ -3,15 +3,15 @@
   "source_id": "ait_lds",
   "stage": "B",
   "run": {
-    "run_id": "ait_lds-B-20261201T181003Z-fc9c3144a7a2",
+    "run_id": "ait_lds-B-20261201T212516Z-0b5ec52c3660",
     "mode": "full",
     "execution_status": "completed",
-    "started_at": "2026-12-01T18:10:04Z",
-    "finished_at": "2026-12-01T18:10:09Z",
-    "git_commit": "31fd18e11e8903b8abe2fa4670a99c5afa8afa83",
+    "started_at": "2026-12-01T21:25:16Z",
+    "finished_at": "2026-12-01T21:25:19Z",
+    "git_commit": "b9be6d56cdfffa4f28f3923c8f93ee58bf4bcebc",
     "git_dirty": true,
     "environment": {
-      "python": "3.12.13",
+      "python": "3.12.10",
       "libraries": {
         "pandas": "3.1.1",
         "numpy": "2.5.5",
@@ -116,16 +116,16 @@
     }
   },
   "scope": {
-    "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+    "population": "Development snapshot ait-auth-v3 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
     "resource_ids": [
       "auth_log_development"
     ],
-    "snapshot_id": null,
-    "evaluation_protocol_ref": null
+    "snapshot_id": "ait-auth-v3",
+    "evaluation_protocol_ref": "protocol"
   },
   "references": {
     "template": {
-      "path": "reports/eda/ait_lds/runs/ait_lds-B-20261201T181003Z-fc9c3144a7a2/inputs/template.md",
+      "path": "reports/eda/ait_lds/runs/ait_lds-B-20261201T212516Z-0b5ec52c3660/inputs/template.md",
       "sha256": "525d1ceaa6cd5d8febf202d1102b3451e80b96809dfafe641dfdac0bf0f48bf4"
     },
     "datasheet": {
@@ -134,33 +134,33 @@
     },
     "protocol": {
       "path": "research/protocols/ait_lds.md",
-      "sha256": "b2ae38aca09badf9ea7fbb11b3d0eba1b433c80ff073e43784b35383dc54b13e"
+      "sha256": "88f1a1e4b6ba51271d7778ef72ab1b7fe3baa3f3accd5ad0b7453bf96af3de2d"
     },
     "audit": {
       "path": "reports/eda/ait_lds/DATA_INTEGRITY_AUDIT.md",
-      "sha256": "b7ca4eec7e17775902ccc668203ca13232e6813cd878e29405d1d5f33f230e9c"
+      "sha256": "c926cc113cc0df24700e2c5bf3702f967d26e8335ddc81838310db665c2267b7"
     },
     "snapshot_manifest": {
-      "path": "outputs/pipeline/ait_lds/ait-auth-v2/manifest.json",
-      "sha256": "a80c149c91126be7b7c745111286b939c65109b03b735f2cd3c8385ea88676be"
+      "path": "outputs/pipeline/ait_lds/ait-auth-v3/manifest.json",
+      "sha256": "7c44ef8139d87a5e9f36673e04715065426964833ea4088a9b005f4f97873cdb"
     },
     "parent_a": {
       "path": "reports/eda/ait_lds/results_a.json",
-      "sha256": "9c5109552d0ea342316f1cf6703c4d4c4dfa0df20b3be767dbaee63473cf3d07"
+      "sha256": "b310f828ffb81e2f64fee6ca8707b8f5bc1d8cd96c4d4cf527281c29b5194213"
     },
     "behavior_code": {
       "path": "src/ait_eda/behavior.py",
-      "sha256": "29f7a5d21635a648d375cc3638530b4a7136f94daf47859666a796d53efce1c0"
+      "sha256": "bdcb6eec1e2f0bbe095f9cfb6054504fd39e7687e7450b65e06ce4f3ce0e3313"
     },
     "notebook": {
-      "path": "reports/eda/ait_lds/runs/ait_lds-B-20261201T181003Z-fc9c3144a7a2/inputs/notebook.ipynb",
-      "sha256": "9290bb4e4e614ed388b480d5456246a74dff668f480df918d29549cbedd9b322"
+      "path": "reports/eda/ait_lds/runs/ait_lds-B-20261201T212516Z-0b5ec52c3660/inputs/notebook.ipynb",
+      "sha256": "aab724378c87f1fd6bafa5a55149b326e86efeaac9d8f0f3043a549bb5d0ed63"
     }
   },
   "resources": [
     {
       "resource_id": "auth_log_development",
-      "path": "outputs\\pipeline\\ait_lds\\ait-auth-v2\\development\\events.csv",
+      "path": "outputs\\pipeline\\ait_lds\\ait-auth-v3\\development\\events.csv",
       "rows": 51907
     }
   ],
@@ -180,7 +180,7 @@
         },
         {
           "ref_id": "snapshot_manifest",
-          "section": "ait-auth-v2"
+          "section": "ait-auth-v3"
         }
       ],
       "tables": [
@@ -191,7 +191,7 @@
             "resource_ids": [
               "auth_log_development"
             ],
-            "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+            "population": "Development snapshot ait-auth-v3 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
             "filter": null
           },
           "columns": [
@@ -324,7 +324,7 @@
         },
         {
           "ref_id": "snapshot_manifest",
-          "section": "ait-auth-v2"
+          "section": "ait-auth-v3"
         }
       ],
       "tables": [
@@ -335,7 +335,7 @@
             "resource_ids": [
               "auth_log_development"
             ],
-            "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+            "population": "Development snapshot ait-auth-v3 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
             "filter": null
           },
           "columns": [
@@ -422,7 +422,7 @@
         },
         {
           "ref_id": "snapshot_manifest",
-          "section": "ait-auth-v2"
+          "section": "ait-auth-v3"
         }
       ],
       "tables": [
@@ -433,7 +433,7 @@
             "resource_ids": [
               "auth_log_development"
             ],
-            "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+            "population": "Development snapshot ait-auth-v3 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
             "filter": null
           },
           "columns": [
@@ -545,7 +545,7 @@
         },
         {
           "ref_id": "snapshot_manifest",
-          "section": "ait-auth-v2"
+          "section": "ait-auth-v3"
         }
       ],
       "tables": [
@@ -556,7 +556,7 @@
             "resource_ids": [
               "auth_log_development"
             ],
-            "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+            "population": "Development snapshot ait-auth-v3 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
             "filter": null
           },
           "columns": [
@@ -620,7 +620,7 @@
         },
         {
           "ref_id": "snapshot_manifest",
-          "section": "ait-auth-v2"
+          "section": "ait-auth-v3"
         }
       ],
       "tables": [
@@ -631,7 +631,7 @@
             "resource_ids": [
               "auth_log_development"
             ],
-            "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+            "population": "Development snapshot ait-auth-v3 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
             "filter": null
           },
           "columns": [
@@ -710,18 +710,18 @@
         },
         {
           "ref_id": "snapshot_manifest",
-          "section": "ait-auth-v2"
+          "section": "ait-auth-v3"
         }
       ],
       "tables": [
         {
           "table_id": "b2_novelty",
-          "title": "Entity novelty rates across prior account history",
+          "title": "Entity diversity and novelty in strict-prior 1d/7d windows",
           "scope": {
             "resource_ids": [
               "auth_log_development"
             ],
-            "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+            "population": "Development snapshot ait-auth-v3 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
             "filter": null
           },
           "columns": [
@@ -731,9 +731,46 @@
               "type": "string"
             },
             {
+              "key": "window",
+              "label": "window",
+              "type": "string"
+            },
+            {
               "key": "evaluated",
               "label": "evaluated",
               "type": "integer",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "history_available",
+              "label": "history_available",
+              "type": "integer",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "distinct_p50",
+              "label": "distinct_p50",
+              "type": "number",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "distinct_p90",
+              "label": "distinct_p90",
+              "type": "number",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "distinct_p99",
+              "label": "distinct_p99",
+              "type": "number",
               "unit": "count",
               "denominator_key": null,
               "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
@@ -768,7 +805,25 @@
           "rows": [
             {
               "attribute": "network_key",
+              "window": "1d",
               "evaluated": 838,
+              "history_available": 659,
+              "distinct_p50": 1.0,
+              "distinct_p90": 1.0,
+              "distinct_p99": 1.0,
+              "new_values": 179,
+              "new_rate": 0.21360381861575178,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "attribute": "network_key",
+              "window": "7d",
+              "evaluated": 838,
+              "history_available": 733,
+              "distinct_p50": 1.0,
+              "distinct_p90": 1.0,
+              "distinct_p99": 1.0,
               "new_values": 105,
               "new_rate": 0.12529832935560858,
               "status": "measured",
@@ -776,9 +831,27 @@
             },
             {
               "attribute": "target_device_key",
+              "window": "1d",
               "evaluated": 51907,
-              "new_values": 177,
-              "new_rate": 0.003409944708806134,
+              "history_available": 51469,
+              "distinct_p50": 1.0,
+              "distinct_p90": 1.0,
+              "distinct_p99": 1.0,
+              "new_values": 438,
+              "new_rate": 0.008438168262469417,
+              "status": "measured",
+              "reason": null
+            },
+            {
+              "attribute": "target_device_key",
+              "window": "7d",
+              "evaluated": 51907,
+              "history_available": 51610,
+              "distinct_p50": 1.0,
+              "distinct_p90": 1.0,
+              "distinct_p99": 1.0,
+              "new_values": 297,
+              "new_rate": 0.0057217716300306315,
               "status": "measured",
               "reason": null
             }
@@ -805,7 +878,7 @@
         },
         {
           "ref_id": "snapshot_manifest",
-          "section": "ait-auth-v2"
+          "section": "ait-auth-v3"
         }
       ],
       "tables": [
@@ -816,7 +889,7 @@
             "resource_ids": [
               "auth_log_development"
             ],
-            "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+            "population": "Development snapshot ait-auth-v3 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
             "filter": null
           },
           "columns": [
@@ -984,7 +1057,7 @@
         },
         {
           "ref_id": "snapshot_manifest",
-          "section": "ait-auth-v2"
+          "section": "ait-auth-v3"
         }
       ],
       "tables": [
@@ -995,7 +1068,7 @@
             "resource_ids": [
               "auth_log_development"
             ],
-            "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+            "population": "Development snapshot ait-auth-v3 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
             "filter": null
           },
           "columns": [
@@ -1163,7 +1236,7 @@
         },
         {
           "ref_id": "snapshot_manifest",
-          "section": "ait-auth-v2"
+          "section": "ait-auth-v3"
         }
       ],
       "tables": [
@@ -1174,7 +1247,7 @@
             "resource_ids": [
               "auth_log_development"
             ],
-            "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+            "population": "Development snapshot ait-auth-v3 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
             "filter": null
           },
           "columns": [
@@ -1252,7 +1325,7 @@
         },
         {
           "ref_id": "snapshot_manifest",
-          "section": "ait-auth-v2"
+          "section": "ait-auth-v3"
         }
       ],
       "tables": [
@@ -1263,7 +1336,7 @@
             "resource_ids": [
               "auth_log_development"
             ],
-            "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+            "population": "Development snapshot ait-auth-v3 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
             "filter": null
           },
           "columns": [
@@ -1330,7 +1403,7 @@
         },
         {
           "ref_id": "snapshot_manifest",
-          "section": "ait-auth-v2"
+          "section": "ait-auth-v3"
         }
       ],
       "tables": [],
@@ -1351,7 +1424,7 @@
         },
         {
           "ref_id": "snapshot_manifest",
-          "section": "ait-auth-v2"
+          "section": "ait-auth-v3"
         }
       ],
       "tables": [
@@ -1362,7 +1435,7 @@
             "resource_ids": [
               "auth_log_development"
             ],
-            "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+            "population": "Development snapshot ait-auth-v3 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
             "filter": null
           },
           "columns": [
@@ -1437,18 +1510,18 @@
         },
         {
           "ref_id": "snapshot_manifest",
-          "section": "ait-auth-v2"
+          "section": "ait-auth-v3"
         }
       ],
       "tables": [
         {
           "table_id": "b5_2_cold_start",
-          "title": "Network novelty rate by prior history length",
+          "title": "Network novelty at exact strict-prior history lengths",
           "scope": {
             "resource_ids": [
               "auth_log_development"
             ],
-            "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+            "population": "Development snapshot ait-auth-v3 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
             "filter": null
           },
           "columns": [
@@ -1463,6 +1536,14 @@
             {
               "key": "evaluated",
               "label": "evaluated",
+              "type": "integer",
+              "unit": "count",
+              "denominator_key": null,
+              "denominator_reason": "Số tuyệt đối hoặc phân vị trên tổng thể và đơn vị nêu tại scope; phân vị thực nghiệm dùng nearest rank ceil(p*N)."
+            },
+            {
+              "key": "new_values",
+              "label": "new_values",
               "type": "integer",
               "unit": "count",
               "denominator_key": null,
@@ -1490,49 +1571,56 @@
           "rows": [
             {
               "history_events": 1,
-              "evaluated": 733,
+              "evaluated": 77,
+              "new_values": 0,
               "new_rate": 0.0,
               "status": "measured",
               "reason": null
             },
             {
               "history_events": 2,
-              "evaluated": 656,
+              "evaluated": 53,
+              "new_values": 0,
               "new_rate": 0.0,
               "status": "measured",
               "reason": null
             },
             {
               "history_events": 5,
-              "evaluated": 526,
+              "evaluated": 35,
+              "new_values": 0,
               "new_rate": 0.0,
               "status": "measured",
               "reason": null
             },
             {
               "history_events": 10,
-              "evaluated": 399,
+              "evaluated": 7,
+              "new_values": 0,
               "new_rate": 0.0,
               "status": "measured",
               "reason": null
             },
             {
               "history_events": 20,
-              "evaluated": 353,
+              "evaluated": 3,
+              "new_values": 0,
               "new_rate": 0.0,
               "status": "measured",
               "reason": null
             },
             {
               "history_events": 50,
-              "evaluated": 263,
+              "evaluated": 3,
+              "new_values": 0,
               "new_rate": 0.0,
               "status": "measured",
               "reason": null
             },
             {
               "history_events": 100,
-              "evaluated": 137,
+              "evaluated": 2,
+              "new_values": 0,
               "new_rate": 0.0,
               "status": "measured",
               "reason": null
@@ -1559,7 +1647,7 @@
         },
         {
           "ref_id": "snapshot_manifest",
-          "section": "ait-auth-v2"
+          "section": "ait-auth-v3"
         }
       ],
       "tables": [
@@ -1570,7 +1658,7 @@
             "resource_ids": [
               "auth_log_development"
             ],
-            "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+            "population": "Development snapshot ait-auth-v3 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
             "filter": null
           },
           "columns": [
@@ -1657,7 +1745,7 @@
         },
         {
           "ref_id": "snapshot_manifest",
-          "section": "ait-auth-v2"
+          "section": "ait-auth-v3"
         }
       ],
       "tables": [
@@ -1668,7 +1756,7 @@
             "resource_ids": [
               "auth_log_development"
             ],
-            "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+            "population": "Development snapshot ait-auth-v3 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
             "filter": null
           },
           "columns": [
@@ -1852,7 +1940,7 @@
         },
         {
           "ref_id": "snapshot_manifest",
-          "section": "ait-auth-v2"
+          "section": "ait-auth-v3"
         }
       ],
       "tables": [
@@ -1863,7 +1951,7 @@
             "resource_ids": [
               "auth_log_development"
             ],
-            "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+            "population": "Development snapshot ait-auth-v3 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
             "filter": null
           },
           "columns": [
@@ -1908,7 +1996,7 @@
             {
               "left": "event_class",
               "right": "action_type",
-              "cramers_v": 0.9999999999999999,
+              "cramers_v": 1.0,
               "events": 51907,
               "status": "measured",
               "reason": null
@@ -1916,7 +2004,7 @@
             {
               "left": "event_class",
               "right": "stage",
-              "cramers_v": 0.7071067811865475,
+              "cramers_v": 0.5364583610266177,
               "events": 51907,
               "status": "measured",
               "reason": null
@@ -1924,7 +2012,7 @@
             {
               "left": "event_class",
               "right": "outcome",
-              "cramers_v": 0.6079540545921611,
+              "cramers_v": 0.837973832804906,
               "events": 51907,
               "status": "measured",
               "reason": null
@@ -2007,7 +2095,7 @@
         },
         {
           "ref_id": "snapshot_manifest",
-          "section": "ait-auth-v2"
+          "section": "ait-auth-v3"
         }
       ],
       "tables": [
@@ -2018,7 +2106,7 @@
             "resource_ids": [
               "auth_log_development"
             ],
-            "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+            "population": "Development snapshot ait-auth-v3 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
             "filter": null
           },
           "columns": [
@@ -2093,7 +2181,7 @@
     "B6.4": {
       "title": "Ghép đa nguồn",
       "status": "not_applicable",
-      "reason": "Snapshot ait-auth-v2 chỉ chuẩn hóa một nguồn auth.log; không nối đa nguồn khi thiếu khóa định danh xuyên nguồn.",
+      "reason": "Snapshot hiện hành chỉ chuẩn hóa một nguồn auth.log; không nối đa nguồn khi thiếu khóa định danh xuyên nguồn.",
       "basis": [
         {
           "ref_id": "template",
@@ -2105,7 +2193,7 @@
         },
         {
           "ref_id": "snapshot_manifest",
-          "section": "ait-auth-v2"
+          "section": "ait-auth-v3"
         }
       ],
       "tables": [],
@@ -2126,7 +2214,7 @@
         },
         {
           "ref_id": "snapshot_manifest",
-          "section": "ait-auth-v2"
+          "section": "ait-auth-v3"
         }
       ],
       "tables": [
@@ -2137,7 +2225,7 @@
             "resource_ids": [
               "auth_log_development"
             ],
-            "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+            "population": "Development snapshot ait-auth-v3 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
             "filter": null
           },
           "columns": [
@@ -2196,8 +2284,8 @@
               "left": "events",
               "right": "failures",
               "whole": -0.7089107192522228,
-              "early": -0.7156488655843355,
-              "late": -0.71217940974226,
+              "early": -0.7135305098169153,
+              "late": -0.6714568919712791,
               "sign_reversal": "False",
               "status": "measured",
               "reason": null
@@ -2206,8 +2294,8 @@
               "left": "events",
               "right": "failure_rate",
               "whole": -0.7994052400046846,
-              "early": -0.7802166419218393,
-              "late": -0.7777307444783833,
+              "early": -0.7777941765794402,
+              "late": -0.7401419861141532,
               "sign_reversal": "False",
               "status": "measured",
               "reason": null
@@ -2216,8 +2304,8 @@
               "left": "events",
               "right": "networks",
               "whole": -0.8294524605244822,
-              "early": -0.8382686796722583,
-              "late": -0.8438832318524788,
+              "early": -0.8097490299473026,
+              "late": -0.7625150050473473,
               "sign_reversal": "False",
               "status": "measured",
               "reason": null
@@ -2226,8 +2314,8 @@
               "left": "events",
               "right": "span_days",
               "whole": 0.8026666259830928,
-              "early": 0.7436003349908209,
-              "late": 0.7889711381604235,
+              "early": 0.6809351326562555,
+              "late": 0.7799534223627641,
               "sign_reversal": "False",
               "status": "measured",
               "reason": null
@@ -2236,8 +2324,8 @@
               "left": "events",
               "right": "active_days",
               "whole": 0.8492690563769106,
-              "early": 0.807395938874949,
-              "late": 0.8591109888335979,
+              "early": 0.7360196975688567,
+              "late": 0.8298311611992454,
               "sign_reversal": "False",
               "status": "measured",
               "reason": null
@@ -2246,8 +2334,8 @@
               "left": "failures",
               "right": "failure_rate",
               "whole": 0.9685742788784606,
-              "early": 0.9767559156123117,
-              "late": 0.9769421997704478,
+              "early": 0.9772458936377711,
+              "late": 0.9776345077631163,
               "sign_reversal": "False",
               "status": "measured",
               "reason": null
@@ -2256,8 +2344,8 @@
               "left": "failures",
               "right": "networks",
               "whole": 0.6110154580236073,
-              "early": 0.58218516683244,
-              "late": 0.6085749695685122,
+              "early": 0.5824772131194774,
+              "late": 0.6450456697660376,
               "sign_reversal": "False",
               "status": "measured",
               "reason": null
@@ -2266,8 +2354,8 @@
               "left": "failures",
               "right": "span_days",
               "whole": -0.5596746040035011,
-              "early": -0.4830781801948042,
-              "late": -0.6299904684176149,
+              "early": -0.2673133709690632,
+              "late": -0.4178440183952929,
               "sign_reversal": "False",
               "status": "measured",
               "reason": null
@@ -2276,8 +2364,8 @@
               "left": "failures",
               "right": "active_days",
               "whole": -0.41600359605382686,
-              "early": -0.3126983153123903,
-              "late": -0.49175595806516786,
+              "early": -0.1993342496629368,
+              "late": -0.37954427736509466,
               "sign_reversal": "False",
               "status": "measured",
               "reason": null
@@ -2287,7 +2375,7 @@
               "right": "networks",
               "whole": 0.6308400618805605,
               "early": 0.5960395606792698,
-              "late": 0.6229385624978726,
+              "late": 0.6598024769419597,
               "sign_reversal": "False",
               "status": "measured",
               "reason": null
@@ -2296,8 +2384,8 @@
               "left": "failure_rate",
               "right": "span_days",
               "whole": -0.6609705398752306,
-              "early": -0.5641161532641794,
-              "late": -0.7013087314528652,
+              "early": -0.372056416742905,
+              "late": -0.5067500341838748,
               "sign_reversal": "False",
               "status": "measured",
               "reason": null
@@ -2306,8 +2394,8 @@
               "left": "failure_rate",
               "right": "active_days",
               "whole": -0.527691231092086,
-              "early": -0.4084288548145491,
-              "late": -0.5757681089035607,
+              "early": -0.2924202933488593,
+              "late": -0.45703253428064194,
               "sign_reversal": "False",
               "status": "measured",
               "reason": null
@@ -2316,8 +2404,8 @@
               "left": "networks",
               "right": "span_days",
               "whole": -0.5320580714850707,
-              "early": -0.4809791244292874,
-              "late": -0.5194859448372033,
+              "early": -0.44860747228166076,
+              "late": -0.38934809879568855,
               "sign_reversal": "False",
               "status": "measured",
               "reason": null
@@ -2326,8 +2414,8 @@
               "left": "networks",
               "right": "active_days",
               "whole": -0.7812143756371313,
-              "early": -0.7831515743809783,
-              "late": -0.7966395552639307,
+              "early": -0.7085603244197067,
+              "late": -0.6230753270025908,
               "sign_reversal": "False",
               "status": "measured",
               "reason": null
@@ -2336,8 +2424,8 @@
               "left": "span_days",
               "right": "active_days",
               "whole": 0.7655096290243306,
-              "early": 0.6997420731075952,
-              "late": 0.7259717725377637,
+              "early": 0.8253919522968741,
+              "late": 0.8411967861583969,
               "sign_reversal": "False",
               "status": "measured",
               "reason": null
@@ -2362,7 +2450,7 @@
         },
         {
           "ref_id": "snapshot_manifest",
-          "section": "ait-auth-v2"
+          "section": "ait-auth-v3"
         }
       ],
       "tables": [],
@@ -2383,7 +2471,7 @@
         },
         {
           "ref_id": "snapshot_manifest",
-          "section": "ait-auth-v2"
+          "section": "ait-auth-v3"
         }
       ],
       "tables": [
@@ -2394,7 +2482,7 @@
             "resource_ids": [
               "auth_log_development"
             ],
-            "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+            "population": "Development snapshot ait-auth-v3 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
             "filter": null
           },
           "columns": [
@@ -2574,7 +2662,7 @@
         },
         {
           "ref_id": "snapshot_manifest",
-          "section": "ait-auth-v2"
+          "section": "ait-auth-v3"
         }
       ],
       "tables": [
@@ -2585,7 +2673,7 @@
             "resource_ids": [
               "auth_log_development"
             ],
-            "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+            "population": "Development snapshot ait-auth-v3 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
             "filter": null
           },
           "columns": [
@@ -2673,7 +2761,7 @@
         },
         {
           "ref_id": "snapshot_manifest",
-          "section": "ait-auth-v2"
+          "section": "ait-auth-v3"
         }
       ],
       "tables": [
@@ -2684,7 +2772,7 @@
             "resource_ids": [
               "auth_log_development"
             ],
-            "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+            "population": "Development snapshot ait-auth-v3 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
             "filter": null
           },
           "columns": [
@@ -2735,7 +2823,7 @@
     {
       "artifact_id": "fig_B1_1_b1_1_ccdf",
       "kind": "figure",
-      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T181003Z-fc9c3144a7a2/B1.1_b1_1_ccdf.png",
+      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T212516Z-0b5ec52c3660/B1.1_b1_1_ccdf.png",
       "item_ids": [
         "B1.1"
       ],
@@ -2751,7 +2839,7 @@
         "resource_ids": [
           "auth_log_development"
         ],
-        "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+        "population": "Development snapshot ait-auth-v3 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
         "filter": null
       },
       "series": {}
@@ -2759,7 +2847,7 @@
     {
       "artifact_id": "fig_B1_1_b1_1_failure_hist",
       "kind": "figure",
-      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T181003Z-fc9c3144a7a2/B1.1_b1_1_failure_hist.png",
+      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T212516Z-0b5ec52c3660/B1.1_b1_1_failure_hist.png",
       "item_ids": [
         "B1.1"
       ],
@@ -2775,7 +2863,7 @@
         "resource_ids": [
           "auth_log_development"
         ],
-        "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+        "population": "Development snapshot ait-auth-v3 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
         "filter": null
       },
       "series": {}
@@ -2783,7 +2871,7 @@
     {
       "artifact_id": "fig_B1_2_b1_2_lorenz",
       "kind": "figure",
-      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T181003Z-fc9c3144a7a2/B1.2_b1_2_lorenz.png",
+      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T212516Z-0b5ec52c3660/B1.2_b1_2_lorenz.png",
       "item_ids": [
         "B1.2"
       ],
@@ -2799,7 +2887,7 @@
         "resource_ids": [
           "auth_log_development"
         ],
-        "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+        "population": "Development snapshot ait-auth-v3 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
         "filter": null
       },
       "series": {}
@@ -2807,7 +2895,7 @@
     {
       "artifact_id": "fig_B2_b2_window_dist",
       "kind": "figure",
-      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T181003Z-fc9c3144a7a2/B2_b2_window_dist.png",
+      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T212516Z-0b5ec52c3660/B2_b2_window_dist.png",
       "item_ids": [
         "B2"
       ],
@@ -2823,7 +2911,7 @@
         "resource_ids": [
           "auth_log_development"
         ],
-        "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+        "population": "Development snapshot ait-auth-v3 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
         "filter": null
       },
       "series": {}
@@ -2831,7 +2919,7 @@
     {
       "artifact_id": "fig_B2_b2_novelty_rates",
       "kind": "figure",
-      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T181003Z-fc9c3144a7a2/B2_b2_novelty_rates.png",
+      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T212516Z-0b5ec52c3660/B2_b2_novelty_rates.png",
       "item_ids": [
         "B2"
       ],
@@ -2847,7 +2935,7 @@
         "resource_ids": [
           "auth_log_development"
         ],
-        "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+        "population": "Development snapshot ait-auth-v3 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
         "filter": null
       },
       "series": {}
@@ -2855,7 +2943,7 @@
     {
       "artifact_id": "fig_B3_1_b3_1_session_ccdf",
       "kind": "figure",
-      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T181003Z-fc9c3144a7a2/B3.1_b3_1_session_ccdf.png",
+      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T212516Z-0b5ec52c3660/B3.1_b3_1_session_ccdf.png",
       "item_ids": [
         "B3.1"
       ],
@@ -2871,7 +2959,7 @@
         "resource_ids": [
           "auth_log_development"
         ],
-        "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+        "population": "Development snapshot ait-auth-v3 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
         "filter": null
       },
       "series": {}
@@ -2879,7 +2967,7 @@
     {
       "artifact_id": "fig_B3_2_b3_2_transition_matrix",
       "kind": "figure",
-      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T181003Z-fc9c3144a7a2/B3.2_b3_2_transition_matrix.png",
+      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T212516Z-0b5ec52c3660/B3.2_b3_2_transition_matrix.png",
       "item_ids": [
         "B3.2"
       ],
@@ -2895,7 +2983,7 @@
         "resource_ids": [
           "auth_log_development"
         ],
-        "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+        "population": "Development snapshot ait-auth-v3 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
         "filter": null
       },
       "series": {}
@@ -2903,7 +2991,7 @@
     {
       "artifact_id": "fig_B5_1_b5_1_stability",
       "kind": "figure",
-      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T181003Z-fc9c3144a7a2/B5.1_b5_1_stability.png",
+      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T212516Z-0b5ec52c3660/B5.1_b5_1_stability.png",
       "item_ids": [
         "B5.1"
       ],
@@ -2919,7 +3007,7 @@
         "resource_ids": [
           "auth_log_development"
         ],
-        "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+        "population": "Development snapshot ait-auth-v3 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
         "filter": null
       },
       "series": {}
@@ -2927,7 +3015,7 @@
     {
       "artifact_id": "fig_B5_2_b5_2_cold_start",
       "kind": "figure",
-      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T181003Z-fc9c3144a7a2/B5.2_b5_2_cold_start.png",
+      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T212516Z-0b5ec52c3660/B5.2_b5_2_cold_start.png",
       "item_ids": [
         "B5.2"
       ],
@@ -2943,7 +3031,7 @@
         "resource_ids": [
           "auth_log_development"
         ],
-        "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+        "population": "Development snapshot ait-auth-v3 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
         "filter": null
       },
       "series": {}
@@ -2951,7 +3039,7 @@
     {
       "artifact_id": "fig_B5_3_b5_3_segment_stability",
       "kind": "figure",
-      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T181003Z-fc9c3144a7a2/B5.3_b5_3_segment_stability.png",
+      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T212516Z-0b5ec52c3660/B5.3_b5_3_segment_stability.png",
       "item_ids": [
         "B5.3"
       ],
@@ -2967,7 +3055,7 @@
         "resource_ids": [
           "auth_log_development"
         ],
-        "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+        "population": "Development snapshot ait-auth-v3 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
         "filter": null
       },
       "series": {}
@@ -2975,7 +3063,7 @@
     {
       "artifact_id": "fig_B6_1_b6_1_numeric_assoc",
       "kind": "figure",
-      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T181003Z-fc9c3144a7a2/B6.1_b6_1_numeric_assoc.png",
+      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T212516Z-0b5ec52c3660/B6.1_b6_1_numeric_assoc.png",
       "item_ids": [
         "B6.1"
       ],
@@ -2991,7 +3079,7 @@
         "resource_ids": [
           "auth_log_development"
         ],
-        "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+        "population": "Development snapshot ait-auth-v3 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
         "filter": null
       },
       "series": {}
@@ -2999,7 +3087,7 @@
     {
       "artifact_id": "fig_B6_2_b6_2_cat_assoc",
       "kind": "figure",
-      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T181003Z-fc9c3144a7a2/B6.2_b6_2_cat_assoc.png",
+      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T212516Z-0b5ec52c3660/B6.2_b6_2_cat_assoc.png",
       "item_ids": [
         "B6.2"
       ],
@@ -3015,7 +3103,7 @@
         "resource_ids": [
           "auth_log_development"
         ],
-        "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+        "population": "Development snapshot ait-auth-v3 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
         "filter": null
       },
       "series": {}
@@ -3023,7 +3111,7 @@
     {
       "artifact_id": "fig_B6_3_b6_3_graph_degree",
       "kind": "figure",
-      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T181003Z-fc9c3144a7a2/B6.3_b6_3_graph_degree.png",
+      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T212516Z-0b5ec52c3660/B6.3_b6_3_graph_degree.png",
       "item_ids": [
         "B6.3"
       ],
@@ -3039,7 +3127,7 @@
         "resource_ids": [
           "auth_log_development"
         ],
-        "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+        "population": "Development snapshot ait-auth-v3 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
         "filter": null
       },
       "series": {}
@@ -3047,7 +3135,7 @@
     {
       "artifact_id": "fig_B7_b7_missingness",
       "kind": "figure",
-      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T181003Z-fc9c3144a7a2/B7_b7_missingness.png",
+      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T212516Z-0b5ec52c3660/B7_b7_missingness.png",
       "item_ids": [
         "B7"
       ],
@@ -3063,7 +3151,7 @@
         "resource_ids": [
           "auth_log_development"
         ],
-        "population": "Development snapshot ait-auth-v2 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
+        "population": "Development snapshot ait-auth-v3 (51,907 auth.log events, 177 host-scoped account_keys across 6 scenarios)",
         "filter": null
       },
       "series": {}

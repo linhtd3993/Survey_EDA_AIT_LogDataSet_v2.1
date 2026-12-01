@@ -2,11 +2,12 @@
 
 Execution never depends on this utility. Keep it for provenance of the migration.
 """
+
 from __future__ import annotations
 
 import ast
-from pathlib import Path
 import textwrap
+from pathlib import Path
 
 import nbformat as nb
 
@@ -24,11 +25,15 @@ def markdown(source):
 
 def save(name, cells):
     notebook = nb.v4.new_notebook(cells=cells)
-    notebook.metadata.kernelspec = {"display_name": "Python 3", "language": "python", "name": "python3"}
+    notebook.metadata.kernelspec = {
+        "display_name": "Python 3",
+        "language": "python",
+        "name": "python3",
+    }
     nb.write(notebook, DEST / name)
 
 
-COMMON = '''
+COMMON = """
 import os, sys, json, hashlib
 from pathlib import Path
 import numpy as np
@@ -43,9 +48,9 @@ sys.path.insert(0, str(TEAM2 / 'src'))
 from absg_data.eda import results as eda
 eda.apply_theme()
 REPORT = ROOT / 'reports/eda/ait_lds'
-'''
+"""
 
-HELPERS = '''
+HELPERS = """
 def aggregate(table_id, title, rows, numeric=(), population=None, partial=True):
     if not rows:
         raise ValueError('No evidence rows: do not emit a false pass')
@@ -65,27 +70,27 @@ def chart(table_id, data, x, y, title, role):
     ax.set_title(title)
     fig.tight_layout()
     run.figure('profile',fig,evidence['scope'],role=role,table_ids=[table_id])
-'''
+"""
 
 
 OVERRIDES = {
-"A1.3": '''
+    "A1.3": """
 with run.measure('A1.3'):
     rows = [{k:r[k] for k in ['dataset','family','file_index','lines','utf8_errors']} for r in evidence['files']]
     aggregate('reader_quality','UTF-8 strict decoding over all audit/auth files',rows,['file_index','lines','utf8_errors'])
-''',
-"A2.1": '''
+""",
+    "A2.1": """
 with run.measure('A2.1'):
     fields = sorted({r['field'] for r in evidence['fields']})
     aggregate('observed_fields','Audit field presence; no fabricated rectangular schema',
               [{'field':f,'source':'audit key=value payload','meaning':'subject/identifier semantics require per-record-type mapping'} for f in fields])
-''',
-"A2.2": '''
+""",
+    "A2.2": """
 with run.measure('A2.2'):
     aggregate('field_representation','Identifiers preserve source tokens rather than numeric account identities',
               [{'field':f,'representation':'source string token','role':'identifier candidate, not verified actor'} for f in ['acct','auid','uid','ses','addr']])
-''',
-"A2.3": '''
+""",
+    "A2.3": """
 with run.measure('A2.3'):
     # Categories only: no account/IP values are displayed.
     rows = pd.DataFrame(evidence['categories']).groupby(['family','field','token'],as_index=False)['count'].sum().to_dict('records')
@@ -101,16 +106,16 @@ with run.measure('A2.3'):
     fig.suptitle('Audit lifecycle records differ from auth accepted/failure line classes')
     fig.tight_layout()
     run.figure('profile',fig,evidence['scope']+'; each field has its own denominator; res other pools non-whitelisted tokens',role='categorical_frequency',table_ids=['category_tokens'])
-''',
-"A2.4": '''
+""",
+    "A2.4": """
 with run.measure('A2.4'):
     aggregate('identifier_profiles','Distinct raw tokens within scenario; not distinct people',evidence['identifier_profiles'],['distinct_values','min_length','max_length','observed'])
-''',
-"A2.5": '''
+""",
+    "A2.5": """
 with run.measure('A2.5'):
     aggregate('missing_tokens','Observed empty tokens; absent_field is structural absence, not a literal source token',evidence['empty_tokens'],['count'])
-''',
-"A4.1": '''
+""",
+    "A4.1": """
 with run.measure('A4.1'):
     rows = pd.DataFrame(evidence['fields']).groupby(['dataset','field'],as_index=False)[['present','missing','absent_count','empty_token_count','denominator']].sum().to_dict('records')
     aggregate('missing_by_field','Structural absence separated from empty tokens in audit',rows,['present','missing','absent_count','empty_token_count','denominator'])
@@ -118,54 +123,54 @@ with run.measure('A4.1'):
     grouped = pd.DataFrame(rows).groupby('field')[['missing','denominator']].sum()
     plotted = [{'field':f,'missing_fraction':float(r['missing']/r['denominator'])} for f,r in grouped.iterrows() if r['missing']]
     chart('missing_by_field',plotted,'field','missing_fraction','Audit record families do not share all fields','missingness')
-''',
-"A4.2": '''
+""",
+    "A4.2": """
 with run.measure('A4.2'):
     rows = pd.DataFrame(evidence['missing_patterns']).groupby('missing_fields',as_index=False)['count'].sum().to_dict('records')
     aggregate('missing_field_count_distribution','Absent/empty fields among six inspected audit fields',rows,['missing_fields','count'])
     chart('missing_field_count_distribution',rows,'missing_fields','count','Co-missingness must be interpreted by audit record type','missing_patterns')
     top = sorted(evidence['missing_patterns'],key=lambda r:r['count'],reverse=True)[:5]
     aggregate('top_missing_patterns','Five largest scenario-specific missing patterns',top,['missing_fields','count'])
-''',
-"A5.2": '''
+""",
+    "A5.2": """
 with run.measure('A5.2'):
     rows = [{k:r[k] for k in ['dataset','family','file_index','ip_evaluated','ip_invalid']} for r in evidence['files'] if r['family']=='audit']
     aggregate('ip_format_check','Audit addr validity excluding declared missing tokens',rows,['file_index','ip_evaluated','ip_invalid'])
-''',
-"A5.4": '''
+""",
+    "A5.4": """
 with run.measure('A5.4'):
     rows = [{k:r[k] for k in ['dataset','family','file_index','lines','duplicate_lines']} for r in evidence['files']]
     aggregate('physical_duplicates','SHA-256 equality of physical line content excluding CR/LF within each file',rows,['file_index','lines','duplicate_lines'])
     run.flag('audit_auth_duplicate_lines','Repeated physical line content within audit/auth files',sum(r['duplicate_lines'] for r in rows),sum(r['lines'] for r in rows),'physical_line',['physical_duplicates'],'Keep as observed; a repeated log line is not proof of a duplicate business event.')
-''',
-"A6.3": '''
+""",
+    "A6.3": """
 with run.measure('A6.3'):
     rows = [{k:r[k] for k in ['dataset','family','file_index','timezone_config_utc','timestamp_ok','timestamp_unknown']} for r in evidence['files']]
     aggregate('timezone_evidence','Audit epoch; auth timezone comes from host config, not its text',rows,['file_index','timestamp_ok','timestamp_unknown'])
-''',
-"A6.4": '''
+""",
+    "A6.4": """
 with run.measure('A6.4'):
     aggregate('time_precision','Observed fractional versus whole-second timestamps; finer precision still needs testing',evidence['precision'],['count'])
-''',
-"A6.6": '''
+""",
+    "A6.6": """
 with run.measure('A6.6'):
     rows = [{k:r[k] for k in ['dataset','family','file_index','adjacent_pairs','decreasing_pairs']} for r in evidence['files']]
     aggregate('time_order','Adjacent physical records with valid timestamp in the same file',rows,['file_index','adjacent_pairs','decreasing_pairs'])
-''',
-"A6.7": '''
+""",
+    "A6.7": """
 with run.measure('A6.7'):
     rows = [{k:r[k] for k in ['dataset','family','file_index','timestamp_ok','tied_timestamp_records']} for r in evidence['files']]
     aggregate('timestamp_ties_by_file','Records sharing timestamp within a file; not a substitute for registered holdout unit',rows,['file_index','timestamp_ok','tied_timestamp_records'])
     run.flag('audit_auth_timestamp_ties','Audit/auth records with non-unique timestamp within a file',sum(r['tied_timestamp_records'] for r in rows),sum(r['timestamp_ok'] for r in rows),'physical_line',['timestamp_ties_by_file'],'Keep; multiple records may describe one operation. Do not infer fine-grained causal order.')
-''',
-"A6.8": '''
+""",
+    "A6.8": """
 with run.measure('A6.8'):
     run.emit('time_milestones','Availability limits',
              [eda.text('milestone','Milestone'),eda.text('evidence','Evidence')],
              [eda.row(milestone='event_time',evidence='audit epoch; auth date/year and host configuration'),
               eda.row('not_measured','No independently verified collection/availability timestamp.',milestone='observed_at / available_at / label_available_at',evidence='Cannot certify online feature availability from event_time alone')])
-''',
-"A7.1": '''
+""",
+    "A7.1": """
 with run.measure('A7.1'):
     rows = evidence['daily']
     aggregate('daily_volume','Daily physical lines for audit/auth; includes setup and out-of-simulation logs',rows,['count'])
@@ -177,52 +182,87 @@ with run.measure('A7.1'):
         ax.set_title(dataset); ax.set_ylabel('physical lines'); ax.tick_params(axis='x',rotation=45); ax.legend()
     fig.tight_layout()
     run.figure('daily',fig,evidence['scope']+'; no per-account behavior analysis',role='daily_volume',table_ids=['daily_volume'])
-''',
-"A7.2": '''
+""",
+    "A7.2": """
 with run.measure('A7.2'):
     rows = [{'dataset':r['dataset'],'family':r['family'],'file_index':r['file_index'],
              'first_epoch':str(r['first_epoch']),'last_epoch':str(r['last_epoch'])} for r in evidence['files']]
     aggregate('file_time_ranges','Time range per audit/auth file; no timestamp invented for unknown lines',rows,['file_index'])
-''',
+""",
 }
 
 INTERPRET = {
- 'A1':'Xác nhận đúng đầu vào và kết quả đọc; file nhị phân không có mẫu số dòng văn bản.',
- 'A2':'Kiểm trường theo loại log. acct/uid/auid/ses là định danh ứng viên; không suy actor hoặc phiên từ tên trường.',
- 'A3':'Khóa file–dòng phục vụ truy vết; annotation không đồng nghĩa ca ATO độc lập.',
- 'A4':'Thiếu có thể do record type không có trường đó. Cần tách vắng theo cấu trúc khỏi lỗi thu thập.',
- 'A5':'Trùng dòng không tự là log lỗi; cần giữ đơn vị và quyết định xử lý riêng.',
- 'A6':'Timestamp đọc được chưa chứng minh available_at; tie và lệch thứ tự giới hạn sequence/feature.',
- 'A7':'Độ phủ đo chất lượng thu thập, không chứng minh số phiên/tài khoản. Phần chưa có parser giữ trạng thái chưa đo.',
- 'A8':'Mỗi claim cần nối lại với nguồn và phép đo. Không nâng giả thuyết thành kết luận phù hợp.',
- 'A9':'Chốt đầu vào còn thiếu cho mapping, split và downstream; cổng A không tự tạo snapshot B/C.',
+    "A1": "Xác nhận đúng đầu vào và kết quả đọc; file nhị phân không có mẫu số dòng văn bản.",
+    "A2": "Kiểm trường theo loại log. acct/uid/auid/ses là định danh ứng viên; không suy actor hoặc phiên từ tên trường.",
+    "A3": "Khóa file–dòng phục vụ truy vết; annotation không đồng nghĩa ca ATO độc lập.",
+    "A4": "Thiếu có thể do record type không có trường đó. Cần tách vắng theo cấu trúc khỏi lỗi thu thập.",
+    "A5": "Trùng dòng không tự là log lỗi; cần giữ đơn vị và quyết định xử lý riêng.",
+    "A6": "Timestamp đọc được chưa chứng minh available_at; tie và lệch thứ tự giới hạn sequence/feature.",
+    "A7": "Độ phủ đo chất lượng thu thập, không chứng minh số phiên/tài khoản. Phần chưa có parser giữ trạng thái chưa đo.",
+    "A8": "Mỗi claim cần nối lại với nguồn và phép đo. Không nâng giả thuyết thành kết luận phù hợp.",
+    "A9": "Chốt đầu vào còn thiếu cho mapping, split và downstream; cổng A không tự tạo snapshot B/C.",
 }
 
 
 def build_a():
-    legacy = (ROOT / 'scripts/build_results_a.py').read_text(encoding='utf-8')
+    legacy = (ROOT / "scripts/build_results_a.py").read_text(encoding="utf-8")
     tree = ast.parse(legacy)
-    main = next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='main')
-    first = next(i for i,n in enumerate(main.body) if isinstance(n,ast.With))
-    setup = '\n'.join(ast.unparse(n) for n in main.body[:first])
-    setup = setup.replace('args = arguments()', "args = argparse.Namespace(run_id=os.environ.get('AIT_RUN_ID','ait-v21-hkdn-a-01'),team2_root=TEAM2)")
-    setup = setup.replace('eda._display = lambda *args, **kwargs: None','')
-    setup = setup.replace('Path(__file__)', "ROOT / 'scripts/prepare_submission_notebooks.py'")
-    setup = setup.replace("'notebook': ROOT / 'notebooks/eda/ait_lds/01_structure_quality.ipynb'", "'notebook': Path(os.environ.get('AIT_NOTEBOOK_INPUT',str(ROOT / 'notebooks/eda/ait_lds/01_structure_quality.ipynb')))")
-    setup = setup.replace("'generator': ROOT / 'scripts/prepare_submission_notebooks.py'", "'generator': ROOT / 'scripts/prepare_submission_notebooks.py', 'intake_code': ROOT / 'src/ait_eda/intake.py'")
-    imports = '\n'.join(ast.unparse(n) for n in tree.body if isinstance(n,(ast.Import,ast.ImportFrom)) and not (isinstance(n,ast.ImportFrom) and n.module=='__future__'))
-    helpers = '\n'.join(ast.unparse(n) for n in tree.body if isinstance(n,ast.FunctionDef) and n.name in ('sha256','read_csv','integer'))
-    item_ids = next(ast.unparse(n) for n in tree.body if isinstance(n,ast.Assign) and isinstance(n.targets[0],ast.Name) and n.targets[0].id=='ITEM_IDS')
-    cells = [markdown('''# AIT-LDS — EDA A: cấu trúc, chất lượng và khả năng dùng cho HKDN
+    main = next(
+        n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "main"
+    )
+    first = next(i for i, n in enumerate(main.body) if isinstance(n, ast.With))
+    setup = "\n".join(ast.unparse(n) for n in main.body[:first])
+    setup = setup.replace(
+        "args = arguments()",
+        "args = argparse.Namespace(run_id=os.environ.get('AIT_RUN_ID','ait-v21-hkdn-a-01'),team2_root=TEAM2)",
+    )
+    setup = setup.replace("eda._display = lambda *args, **kwargs: None", "")
+    setup = setup.replace(
+        "Path(__file__)", "ROOT / 'scripts/prepare_submission_notebooks.py'"
+    )
+    setup = setup.replace(
+        "'notebook': ROOT / 'notebooks/eda/ait_lds/01_structure_quality.ipynb'",
+        "'notebook': Path(os.environ.get('AIT_NOTEBOOK_INPUT',str(ROOT / 'notebooks/eda/ait_lds/01_structure_quality.ipynb')))",
+    )
+    setup = setup.replace(
+        "'generator': ROOT / 'scripts/prepare_submission_notebooks.py'",
+        "'generator': ROOT / 'scripts/prepare_submission_notebooks.py', 'intake_code': ROOT / 'src/ait_eda/intake.py'",
+    )
+    imports = "\n".join(
+        ast.unparse(n)
+        for n in tree.body
+        if isinstance(n, (ast.Import, ast.ImportFrom))
+        and not (isinstance(n, ast.ImportFrom) and n.module == "__future__")
+    )
+    helpers = "\n".join(
+        ast.unparse(n)
+        for n in tree.body
+        if isinstance(n, ast.FunctionDef)
+        and n.name in ("sha256", "read_csv", "integer")
+    )
+    item_ids = next(
+        ast.unparse(n)
+        for n in tree.body
+        if isinstance(n, ast.Assign)
+        and isinstance(n.targets[0], ast.Name)
+        and n.targets[0].id == "ITEM_IDS"
+    )
+    cells = [
+        markdown("""# AIT-LDS — EDA A: cấu trúc, chất lượng và khả năng dùng cho HKDN
 
     Phạm vi: inventory tám ZIP; phép đo mới đọc **toàn bộ audit/auth của tám scenario**. Các family khác có mức kiểm chứng riêng. `not_measured` toàn nguồn vẫn có thể chứa bảng đo hợp lệ cho tập con: đọc population trước khi diễn giải.
 
     Mỗi mục có câu hỏi, phép đo/bằng chứng và giới hạn. Mọi bảng và PNG được writer Team 2 ghi ngay tại ô đo; `RUN.finish()` thực sự kết thúc run, không tạo completion marker thủ công.
-    ''')]
-    cells += [code(COMMON),code(imports+'\n'+helpers+'\n'+item_ids+'\n'+setup), markdown('''## Đọc nguồn audit/auth để kiểm ngữ nghĩa trường
+    """)
+    ]
+    cells += [
+        code(COMMON),
+        code(imports + "\n" + helpers + "\n" + item_ids + "\n" + setup),
+        markdown("""## Đọc nguồn audit/auth để kiểm ngữ nghĩa trường
 
     Quét toàn bộ file đúng pattern, UTF-8 nghiêm ngặt; không đọc annotation/lịch tấn công. Chỉ xuất aggregate an toàn. `res` là token của record; `acct` có thể là subject/target. Chưa chuẩn hóa thành login/account event.
-    '''), code('''
+    """),
+        code("""
 from ait_eda.intake import inspect
 evidence = inspect(ROOT,args.run_id)
 safe_path = REPORT / 'intake_quality.json'
@@ -231,42 +271,115 @@ assert len({r['dataset'] for r in evidence['files']}) == 8
 assert sum(r['lines'] for r in evidence['files']) == sum(int(r['timed_lines']) for r in totals)
 selected_counts = pd.DataFrame(evidence['files']).groupby(['dataset','family'],as_index=False)['lines'].sum()
 display(selected_counts)
-'''),code(HELPERS)]
+"""),
+        code(HELPERS),
+    ]
     blocks = {}
     for node in main.body[first:]:
-        if isinstance(node,ast.With):
+        if isinstance(node, ast.With):
             key = node.items[0].context_expr.args[0].value
             blocks[key] = ast.unparse(node)
-        elif isinstance(node,ast.Expr) and isinstance(node.value,ast.Call) and isinstance(node.value.func,ast.Name) and node.value.func.id=='skip':
+        elif (
+            isinstance(node, ast.Expr)
+            and isinstance(node.value, ast.Call)
+            and isinstance(node.value.func, ast.Name)
+            and node.value.func.id == "skip"
+        ):
             blocks[node.value.args[0].value] = ast.unparse(node)
-        elif isinstance(node,ast.For) and isinstance(node.iter,ast.Tuple):
+        elif isinstance(node, ast.For) and isinstance(node.iter, ast.Tuple):
             for entry in node.iter.elts:
-                key=entry.value
-                blocks[key]=f"skip({key!r},'not_measured','Chưa có field profile đầy đủ cho mọi resource. Audit/auth có bằng chứng tập con ở các mục tương ứng.')"
-    for key,body in blocks.items():
-        explanation = INTERPRET[key.split('.')[0]]
-        cells += [markdown(f'## {key}\n\n{explanation}\n\n**Phạm vi và quyết định:** đọc bảng/flag ngay bên dưới. Khi population chỉ là audit/auth, không diễn giải thành kết quả toàn corpus.'), code(OVERRIDES.get(key,body))]
-    cells += [markdown('''## Quyết định cho feature và giai đoạn tiếp theo
+                key = entry.value
+                blocks[key] = (
+                    f"skip({key!r},'not_measured','Chưa có field profile đầy đủ cho mọi resource. Audit/auth có bằng chứng tập con ở các mục tương ứng.')"
+                )
+    for key, body in blocks.items():
+        explanation = INTERPRET[key.split(".")[0]]
+        cells += [
+            markdown(
+                f"## {key}\n\n{explanation}\n\n**Phạm vi và quyết định:** đọc bảng/flag ngay bên dưới. Khi population chỉ là audit/auth, không diễn giải thành kết quả toàn corpus."
+            ),
+            code(OVERRIDES.get(key, body)),
+        ]
+    cells += [
+        markdown("""## Quyết định cho feature và giai đoạn tiếp theo
 
     Audit/auth có trường ứng viên cho nhịp xác thực và thao tác đặc quyền, nhưng cần mapping theo record type. DNS/HTTP chưa có khóa account đã kiểm; chỉ dùng như context host. `ses` chưa chứng minh là phiên người dùng. Thiếu `available_at` chặn chứng nhận online. Các giới hạn này phải đi cùng kết quả, kể cả khi có nhiều dòng và checksum đúng.
-    '''),code('run.finish()')]
-    save('01_structure_quality.ipynb',cells)
+    """),
+        code("run.finish()"),
+    ]
+    save("01_structure_quality.ipynb", cells)
 
 
 FEATURE_MATRIX = [
- ('prior_event_count_1h','auth/audit timestamps + account','A4.1/A6.1/A6.8','Có tín hiệu thời gian; actor và available_at chưa xác minh','not_measured','Cần mapping account, snapshot và kết quả B1; chưa thể dùng độ phủ raw làm C1'),
- ('action_unseen_before','audit record type + account','A2.3/A2.4','Có record type; có thể là vòng đời daemon/credential thông thường','not_measured','Cần lịch sử trước cutoff, warm-up B5.2 và ánh xạ action_type'),
- ('privilege_action_count','auth su/sudo + audit','A2.3','Thao tác đặc quyền có thể là quản trị hợp lệ; acct chưa mặc nhiên là actor','not_measured','Chứng minh actor/target và event grain trước phép đếm'),
- ('session_novelty','audit ses','A2.4/A6.7','Mã audit session có thể thiếu; chưa chứng minh ranh giới/mã tái sử dụng','not_measured','Kiểm mã và mở/đóng session theo từng loại record'),
- ('dns_http_volume_by_account','DNS/HTTP + identity link','A3.4','Volume là tín hiệu host; không có khóa nối account được kiểm','not_measured','Cần khóa nối có provenance; không nối tùy ý bằng IP'),
- ('geoip_asn_travel','public geo/ASN','Survey 4/8.2','Testbed cục bộ không cung cấp địa lý thật đã kiểm','not_applicable','Không đánh giá impossible travel bằng IP nội bộ; cần nguồn địa lý và traffic thật'),
- ('mfa_risk','MFA/OTP','Survey 4','Không có resource MFA trong phạm vi công bố','not_applicable','Cần log MFA từ hệ thống khác'),
- ('attack_label_or_schedule','annotation/control metadata','Survey 9','Thông tin đáp án/điều phối có sẵn hồi cứu','not_applicable','Loại khỏi predictor; chỉ dùng đánh giá theo protocol'),
+    (
+        "prior_event_count_1h",
+        "auth/audit timestamps + account",
+        "A4.1/A6.1/A6.8",
+        "Có tín hiệu thời gian; actor và available_at chưa xác minh",
+        "not_measured",
+        "Cần mapping account, snapshot và kết quả B1; chưa thể dùng độ phủ raw làm C1",
+    ),
+    (
+        "action_unseen_before",
+        "audit record type + account",
+        "A2.3/A2.4",
+        "Có record type; có thể là vòng đời daemon/credential thông thường",
+        "not_measured",
+        "Cần lịch sử trước cutoff, warm-up B5.2 và ánh xạ action_type",
+    ),
+    (
+        "privilege_action_count",
+        "auth su/sudo + audit",
+        "A2.3",
+        "Thao tác đặc quyền có thể là quản trị hợp lệ; acct chưa mặc nhiên là actor",
+        "not_measured",
+        "Chứng minh actor/target và event grain trước phép đếm",
+    ),
+    (
+        "session_novelty",
+        "audit ses",
+        "A2.4/A6.7",
+        "Mã audit session có thể thiếu; chưa chứng minh ranh giới/mã tái sử dụng",
+        "not_measured",
+        "Kiểm mã và mở/đóng session theo từng loại record",
+    ),
+    (
+        "dns_http_volume_by_account",
+        "DNS/HTTP + identity link",
+        "A3.4",
+        "Volume là tín hiệu host; không có khóa nối account được kiểm",
+        "not_measured",
+        "Cần khóa nối có provenance; không nối tùy ý bằng IP",
+    ),
+    (
+        "geoip_asn_travel",
+        "public geo/ASN",
+        "Survey 4/8.2",
+        "Testbed cục bộ không cung cấp địa lý thật đã kiểm",
+        "not_applicable",
+        "Không đánh giá impossible travel bằng IP nội bộ; cần nguồn địa lý và traffic thật",
+    ),
+    (
+        "mfa_risk",
+        "MFA/OTP",
+        "Survey 4",
+        "Không có resource MFA trong phạm vi công bố",
+        "not_applicable",
+        "Cần log MFA từ hệ thống khác",
+    ),
+    (
+        "attack_label_or_schedule",
+        "annotation/control metadata",
+        "Survey 9",
+        "Thông tin đáp án/điều phối có sẵn hồi cứu",
+        "not_applicable",
+        "Loại khỏi predictor; chỉ dùng đánh giá theo protocol",
+    ),
 ]
 
 
 def _b_setup():
-    return '''
+    return """
 from ait_eda.pipeline import resolve_snapshot
 from ait_eda import behavior as bhv
 
@@ -310,6 +423,8 @@ run = eda.Run(
     references=references,
     basis=lambda key: [{'ref_id': 'template', 'section': key}, {'ref_id': 'protocol', 'section': 'Source-Time Replay'}, {'ref_id': 'snapshot_manifest', 'section': snap_manifest['run_id']}],
     libraries={'pandas': pd.__version__, 'numpy': np.__version__, 'PyYAML': yaml.__version__},
+    snapshot_id=snap_manifest['snapshot_id'],
+    evaluation_protocol_ref='protocol',
 )
 
 def emit_tbl(tid, title, rows, numeric=(), status='measured', reason=None):
@@ -317,11 +432,11 @@ def emit_tbl(tid, title, rows, numeric=(), status='measured', reason=None):
     cols = [eda.column(k, k, kind='number' if any(isinstance(r[k], float) for r in rows) else 'integer', unit='count') if k in numeric else eda.text(k, k) for k in keys]
     recs = [eda.row(status, reason, **{k: (str(v) if isinstance(v, bool) else v) for k, v in r.items()}) for r in rows]
     run.emit(tid, title, cols, recs, population=pop)
-'''
+"""
 
 
 def _c_setup():
-    return '''
+    return """
 from ait_eda.pipeline import resolve_snapshot
 from ait_eda import behavior as bhv
 from ait_eda import features as feat
@@ -354,21 +469,26 @@ run = eda.Run(
     references=references,
     basis=lambda key: [{'ref_id': 'template', 'section': key}, {'ref_id': 'feature_spec', 'section': 'features'}, {'ref_id': 'parent_b', 'section': 'B8/B9'}],
     libraries={'pandas': pd.__version__, 'numpy': np.__version__, 'PyYAML': yaml.__version__},
+    snapshot_id=snap_manifest['snapshot_id'],
+    evaluation_protocol_ref='protocol',
 )
-'''
+"""
 
 
 def build_b():
     cells = [
-        markdown('''# AIT-LDS — EDA B: hành vi thực nghiệm trên snapshot development
+        markdown("""# AIT-LDS — EDA B: hành vi thực nghiệm trên snapshot development
 
-Phạm vi: chỉ đọc `development/events.csv` của snapshot `ait-auth-v2` (6 scenarios, 51.907 events `auth.log`). Không đọc nhãn hoặc holdout. Thời gian dùng `source_event_time` theo protocol source-time replay.
-'''),
+Phạm vi: chỉ đọc `development/events.csv` của snapshot hiện hành (6 scenarios, 51.907 events `auth.log`). Không đọc nhãn hoặc holdout. Thời gian dùng `source_event_time` theo protocol source-time replay; mã snapshot được ghi trong kết quả chạy.
+"""),
         code(COMMON),
         code(_b_setup()),
     ]
     b_blocks = [
-        ('B1.1', 'Đo khối lượng sự kiện, tỷ lệ failure và vẽ CCDF + histogram.', '''
+        (
+            "B1.1",
+            "Đo khối lượng sự kiện, tỷ lệ failure và vẽ CCDF + histogram.",
+            """
 with run.measure('B1.1'):
     emit_tbl('b1_1_volume', 'Event volume and outcome counts per host-scoped account', tables['B1.1'], ['n', 'p50', 'p90', 'p99', 'max', 'accounts', 'events', 'success', 'failure', 'unknown'])
     vals = np.sort(account.events.to_numpy())
@@ -386,8 +506,12 @@ with run.measure('B1.1'):
     ax2.set_xlabel('Failure rate (%) among accounts with >= 10 events'); ax2.set_ylabel('Accounts')
     ax2.set_title(f'Failure rate distribution ({len(eligible)}/{len(account)} accounts >= 10 events)')
     run.figure('b1_1_failure_hist', fig2, pop + f'; excluded {len(account)-len(eligible)} accounts < 10 events', role='failure_distribution', table_ids=['b1_1_volume'])
-'''),
-        ('B1.2', 'Đo mức độ tập trung (Gini, top 1%) và vẽ đường Lorenz.', '''
+""",
+        ),
+        (
+            "B1.2",
+            "Đo mức độ tập trung (Gini, top 1%) và vẽ đường Lorenz.",
+            """
 with run.measure('B1.2'):
     emit_tbl('b1_2_concentration', 'Account event concentration and Gini coefficient', tables['B1.2'], ['gini', 'account_fraction_for_80pct', 'top_1pct_event_fraction', 'accounts_over_1pct', 'accounts'])
     v = np.sort(account.events.to_numpy(dtype=float))
@@ -401,12 +525,20 @@ with run.measure('B1.2'):
     ax.set_title('Lorenz curve of auth.log events per account')
     ax.legend()
     run.figure('b1_2_lorenz', fig, pop, role='lorenz', table_ids=['b1_2_concentration'])
-'''),
-        ('B1.3', 'Đo độ dài lịch sử hoạt động (span_days, active_days).', '''
+""",
+        ),
+        (
+            "B1.3",
+            "Đo độ dài lịch sử hoạt động (span_days, active_days).",
+            """
 with run.measure('B1.3'):
     emit_tbl('b1_3_history', 'Account active span and active days distribution', tables['B1.3'], ['n', 'p50', 'p90', 'p99', 'max', 'accounts', 'active_days_p50', 'active_days_p90'])
-'''),
-        ('B1.4', 'Kiểm tra điều kiện cửa sổ 7 ngày trước/sau cho đột biến và điểm thay đổi.', '''
+""",
+        ),
+        (
+            "B1.4",
+            "Kiểm tra điều kiện cửa sổ 7 ngày trước/sau cho đột biến và điểm thay đổi.",
+            """
 with run.measure('B1.4'):
     days_n = int(events['day'].nunique())
     emit_tbl('b1_4_window_check', 'Scenario duration check for 7-day spike/changepoint rule',
@@ -414,14 +546,22 @@ with run.measure('B1.4'):
              ['observed_distinct_days', 'required_before_after_days'],
              status='not_applicable',
              reason='Mỗi scenario AIT chỉ dài ~4–6 ngày nên không đủ cửa sổ 7 ngày trước và 7 ngày sau theo quy tắc B1.4.')
-'''),
-        ('B1.5', 'Phân loại giá trị ngoại lai (Q3 + 3*IQR).', '''
+""",
+        ),
+        (
+            "B1.5",
+            "Phân loại giá trị ngoại lai (Q3 + 3*IQR).",
+            """
 with run.measure('B1.5'):
     emit_tbl('b1_5_outliers', 'Account event volume outliers (Q3 + 3*IQR)', tables['B1.5'], ['threshold', 'outliers', 'accounts'])
-'''),
-        ('B2', 'Đo quan hệ thực thể (network_key, target_device_key) và tỷ lệ giá trị mới.', '''
+""",
+        ),
+        (
+            "B2",
+            "Đo quan hệ thực thể theo cửa sổ lịch sử 1 ngày và 7 ngày.",
+            """
 with run.measure('B2'):
-    emit_tbl('b2_novelty', 'Entity novelty rates across prior account history', tables['B2'], ['evaluated', 'new_values', 'new_rate'])
+    emit_tbl('b2_novelty', 'Entity diversity and novelty in strict-prior 1d/7d windows', tables['B2'], ['evaluated', 'history_available', 'distinct_p50', 'distinct_p90', 'distinct_p99', 'new_values', 'new_rate'])
     fig, ax = plt.subplots()
     ax.hist([account.networks, account.devices], bins=15, label=['distinct networks', 'distinct devices'])
     ax.set_xlabel('Distinct entities per account'); ax.set_ylabel('Accounts')
@@ -431,11 +571,17 @@ with run.measure('B2'):
 
     fig2, ax2 = plt.subplots()
     b2_df = pd.DataFrame(tables['B2'])
-    ax2.bar(b2_df['attribute'], b2_df['new_rate'] * 100)
+    b2_df['label'] = b2_df['attribute'] + ' / ' + b2_df['window']
+    ax2.bar(b2_df['label'], b2_df['new_rate'] * 100)
+    ax2.tick_params(axis='x', rotation=20)
     ax2.set_ylabel('New value rate (%)'); ax2.set_title('Rate of unseen network/device values per event')
     run.figure('b2_novelty_rates', fig2, pop, role='novelty_rates', table_ids=['b2_novelty'])
-'''),
-        ('B3.1', 'Dựng phiên suy ra theo ngưỡng không hoạt động 15/30/60 phút.', '''
+""",
+        ),
+        (
+            "B3.1",
+            "Dựng phiên suy ra theo ngưỡng không hoạt động 15/30/60 phút.",
+            """
 with run.measure('B3.1'):
     emit_tbl('b3_1_sessions', 'Inferred inactivity sessions (15m, 30m, 60m)', tables['B3.1'],
              ['sessions', 'events_covered', 'events_p50', 'events_p90', 'events_p99', 'events_max', 'seconds_p50', 'seconds_p90', 'seconds_p99', 'seconds_max'])
@@ -454,8 +600,12 @@ with run.measure('B3.1'):
     ax.set_title('Inferred session size CCDF by inactivity threshold')
     ax.legend()
     run.figure('b3_1_session_ccdf', fig, pop, role='session_volume', table_ids=['b3_1_sessions'])
-'''),
-        ('B3.2', 'Ma trận chuyển tiếp action_type liên tiếp.', '''
+""",
+        ),
+        (
+            "B3.2",
+            "Ma trận chuyển tiếp action_type liên tiếp.",
+            """
 with run.measure('B3.2'):
     emit_tbl('b3_2_transitions', 'Consecutive action_type transition counts and rates', tables['B3.2'], ['pairs', 'pair_rate'])
     tdf = pd.DataFrame(tables['B3.2']).pivot(index='from_action', columns='to_action', values='pairs').fillna(0)
@@ -467,24 +617,40 @@ with run.measure('B3.2'):
     fig.colorbar(im, ax=ax, label='Row-normalized transition rate')
     ax.set_title('Action transition matrix (row-normalized)')
     run.figure('b3_2_transition_matrix', fig, pop, role='transition_matrix', table_ids=['b3_2_transitions'])
-'''),
-        ('B3.3', 'Chuyển tiếp hiếm (< 0,01%).', '''
+""",
+        ),
+        (
+            "B3.3",
+            "Chuyển tiếp hiếm (< 0,01%).",
+            """
 with run.measure('B3.3'):
     emit_tbl('b3_3_rare_transitions', 'Rare action_type transitions (< 0.01%)', tables['B3.3'], ['pairs', 'pair_rate'])
-'''),
-        ('B3.4', 'Kiểm tra chuỗi stage requested -> decided -> completed/denied.', '''
+""",
+        ),
+        (
+            "B3.4",
+            "Kiểm tra chuỗi stage requested -> decided -> completed/denied.",
+            """
 with run.measure('B3.4'):
     st = events['stage'].value_counts().reset_index()
     st.columns = ['stage', 'events']
     emit_tbl('b3_4_stage_check', 'Observed stage tokens in auth.log snapshot', st.to_dict('records'), ['events'],
              status='not_applicable',
              reason='auth.log không có chuỗi gateway requested -> decided -> completed/denied; các giá trị stage chỉ phản ánh syslog lifecycle.')
-'''),
-        ('B4', 'Nhóm đồng cấp (role/department).', '''
+""",
+        ),
+        (
+            "B4",
+            "Nhóm đồng cấp (role/department).",
+            """
 with run.measure('B4'):
     run.skip('not_applicable', 'Nguồn AIT auth.log không có thuộc tính vai trò hoặc phòng ban được xác minh tại thời điểm sự kiện.')
-'''),
-        ('B5.1', 'Độ ổn định phân phối giữa hai nửa thời gian (PSI).', '''
+""",
+        ),
+        (
+            "B5.1",
+            "Độ ổn định phân phối giữa hai nửa thời gian (PSI).",
+            """
 with run.measure('B5.1'):
     emit_tbl('b5_1_psi', 'Distribution stability (PSI) between early and late halves', tables['B5.1'], ['psi', 'early_events', 'late_events'])
     fig, ax = plt.subplots()
@@ -495,10 +661,14 @@ with run.measure('B5.1'):
     ax.set_ylabel('PSI'); ax.set_title('Early vs late half PSI of events per account')
     ax.legend()
     run.figure('b5_1_stability', fig, pop, role='stability', table_ids=['b5_1_psi'])
-'''),
-        ('B5.2', 'Khởi động lạnh (cold-start) theo lịch sử sự kiện.', '''
+""",
+        ),
+        (
+            "B5.2",
+            "Khởi động lạnh (cold-start) theo lịch sử sự kiện.",
+            """
 with run.measure('B5.2'):
-    emit_tbl('b5_2_cold_start', 'Network novelty rate by prior history length', tables['B5.2'], ['history_events', 'evaluated', 'new_rate'])
+    emit_tbl('b5_2_cold_start', 'Network novelty at exact strict-prior history lengths', tables['B5.2'], ['history_events', 'evaluated', 'new_values', 'new_rate'])
     cs = pd.DataFrame(tables['B5.2']).dropna(subset=['new_rate'])
     fig, ax = plt.subplots()
     ax.plot(cs['history_events'], cs['new_rate'] * 100, marker='o')
@@ -506,8 +676,12 @@ with run.measure('B5.2'):
     ax.set_xlabel('Prior history events (log scale)'); ax.set_ylabel('Unseen network rate (%)')
     ax.set_title('Cold-start novelty decay by prior account history')
     run.figure('b5_2_cold_start', fig, pop, role='cold_start', table_ids=['b5_2_cold_start'])
-'''),
-        ('B5.3', 'Ổn định giữa các phân đoạn action_type (PSI).', '''
+""",
+        ),
+        (
+            "B5.3",
+            "Ổn định giữa các phân đoạn action_type (PSI).",
+            """
 with run.measure('B5.3'):
     segs = [k for k, v in events['action_type'].value_counts(normalize=True).items() if v >= 0.01]
     seg_rows = []
@@ -524,8 +698,12 @@ with run.measure('B5.3'):
     fig.colorbar(im, ax=ax, label='PSI vs rest')
     ax.set_title('Segment PSI across action_type (>= 1% share)')
     run.figure('b5_3_segment_stability', fig, pop, role='segment_stability', table_ids=['b5_3_segment_psi'])
-'''),
-        ('B6.1', 'Tương quan Spearman giữa các đại lượng số.', '''
+""",
+        ),
+        (
+            "B6.1",
+            "Tương quan Spearman giữa các đại lượng số.",
+            """
 with run.measure('B6.1'):
     emit_tbl('b6_1_spearman', 'Pairwise Spearman correlation across account metrics', tables['B6.1'], ['spearman', 'accounts'])
     num_cols = ['events', 'failures', 'failure_rate', 'networks', 'devices', 'span_days', 'active_days']
@@ -537,8 +715,12 @@ with run.measure('B6.1'):
     fig.colorbar(im, ax=ax, label='Spearman rho')
     ax.set_title('Spearman correlation across account summary metrics')
     run.figure('b6_1_numeric_assoc', fig, pop, role='numeric_association', table_ids=['b6_1_spearman'])
-'''),
-        ('B6.2', "Tương quan phân loại (Cramér's V).", '''
+""",
+        ),
+        (
+            "B6.2",
+            "Tương quan phân loại (Cramér's V).",
+            """
 with run.measure('B6.2'):
     emit_tbl('b6_2_cramers', "Pairwise Cramér's V across categorical event fields", tables['B6.2'], ['cramers_v', 'events'])
     cats = ['event_class', 'action_type', 'stage', 'outcome', 'auth_method']
@@ -555,8 +737,12 @@ with run.measure('B6.2'):
     fig.colorbar(im, ax=ax, label="Cramér's V")
     ax.set_title("Cramér's V across normalized categorical fields")
     run.figure('b6_2_cat_assoc', fig, pop, role='categorical_association', table_ids=['b6_2_cramers'])
-'''),
-        ('B6.3', 'Đồ thị thực thể account_key — target_device_key.', '''
+""",
+        ),
+        (
+            "B6.3",
+            "Đồ thị thực thể account_key — target_device_key.",
+            """
 with run.measure('B6.3'):
     emit_tbl('b6_3_graph', 'Bipartite account-device graph degree summary', tables['B6.3'], ['account_nodes', 'device_nodes', 'edges', 'account_degree_p99', 'device_degree_p99'])
     edges = events[['account_key', 'target_device_key']].dropna().drop_duplicates()
@@ -570,20 +756,36 @@ with run.measure('B6.3'):
     ax.set_title('Bipartite account-device degree CCDF')
     ax.legend()
     run.figure('b6_3_graph_degree', fig, pop, role='graph_degree', table_ids=['b6_3_graph'])
-'''),
-        ('B6.4', 'Ghép đa nguồn.', '''
+""",
+        ),
+        (
+            "B6.4",
+            "Ghép đa nguồn.",
+            """
 with run.measure('B6.4'):
-    run.skip('not_applicable', 'Snapshot ait-auth-v2 chỉ chuẩn hóa một nguồn auth.log; không nối đa nguồn khi thiếu khóa định danh xuyên nguồn.')
-'''),
-        ('B6.5', 'Độ bền quan hệ giữa nửa đầu và nửa sau.', '''
+    run.skip('not_applicable', 'Snapshot hiện hành chỉ chuẩn hóa một nguồn auth.log; không nối đa nguồn khi thiếu khóa định danh xuyên nguồn.')
+""",
+        ),
+        (
+            "B6.5",
+            "Độ bền quan hệ giữa nửa đầu và nửa sau.",
+            """
 with run.measure('B6.5'):
     emit_tbl('b6_5_robustness', 'Early vs late half correlation sign consistency', tables['B6.5'], ['whole', 'early', 'late'])
-'''),
-        ('B6.6', 'Quan hệ phải có theo tài liệu.', '''
+""",
+        ),
+        (
+            "B6.6",
+            "Quan hệ phải có theo tài liệu.",
+            """
 with run.measure('B6.6'):
     run.skip('not_applicable', 'Datasheet AIT không quy định cặp trường có quan hệ hàm bắt buộc ở cấp auth.log như ASN-Country của RBA.')
-'''),
-        ('B7', 'Cơ chế thiếu dữ liệu theo action_type.', '''
+""",
+        ),
+        (
+            "B7",
+            "Cơ chế thiếu dữ liệu theo action_type.",
+            """
 with run.measure('B7'):
     emit_tbl('b7_missingness', 'Field missingness rate conditioned on action_type', tables['B7'], ['missing', 'events', 'missing_rate'])
     mdf = pd.DataFrame(tables['B7']).pivot(index='field', columns='action_type', values='missing_rate').fillna(0)
@@ -594,34 +796,46 @@ with run.measure('B7'):
     fig.colorbar(im, ax=ax, label='Missing fraction')
     ax.set_title('Structural missingness by action_type in auth.log')
     run.figure('b7_missingness', fig, pop, role='missingness', table_ids=['b7_missingness'])
-'''),
-        ('B8', 'Tổng hợp ứng viên feature dựa trên bằng chứng B1–B7.', '''
+""",
+        ),
+        (
+            "B8",
+            "Tổng hợp ứng viên feature dựa trên bằng chứng B1–B7.",
+            """
 with run.measure('B8'):
     emit_tbl('b8_candidates', 'Evidence-backed feature candidates from development EDA', tables['B8'])
-'''),
-        ('B9', 'Đầu ra cho giai đoạn Feature & Evaluability.', '''
+""",
+        ),
+        (
+            "B9",
+            "Đầu ra cho giai đoạn Feature & Evaluability.",
+            """
 with run.measure('B9'):
     emit_tbl('b9_handoff', 'Downstream handoff decision for EDA C', tables['B9'], ['count'])
-'''),
+""",
+        ),
     ]
     for item_id, desc, code_body in b_blocks:
-        cells.append(markdown(f'## {item_id}\n\n{desc}'))
+        cells.append(markdown(f"## {item_id}\n\n{desc}"))
         cells.append(code(code_body))
-    cells.append(code('run.finish()'))
-    save('02_behavior.ipynb', cells)
+    cells.append(code("run.finish()"))
+    save("02_behavior.ipynb", cells)
 
 
 def build_c():
     cells = [
-        markdown('''# AIT-LDS — EDA C: profiling feature và kiểm tra point-in-time thực nghiệm
+        markdown("""# AIT-LDS — EDA C: profiling feature và kiểm tra point-in-time thực nghiệm
 
-Phạm vi: tính 4 feature từ `src/ait_eda/features.py` trên `51.907` scoring units của development snapshot `ait-auth-v2`. Thực hiện replay C5 độc lập trên `1.000` đơn vị thật với `seed = 271828` theo quy ước source-time replay (`availability_status=unknown`).
-'''),
+Phạm vi: tính 4 feature từ `src/ait_eda/features.py` trên `51.907` scoring units của development snapshot hiện hành. Thực hiện replay C5 độc lập trên `1.000` đơn vị thật với `seed = 271828` theo quy ước source-time replay (`availability_status=unknown`); mã snapshot được ghi trong kết quả chạy.
+"""),
         code(COMMON),
         code(_c_setup()),
     ]
     c_blocks = [
-        ('C1', 'Đo khả năng tính feature trên toàn bộ development snapshot.', '''
+        (
+            "C1",
+            "Đo khả năng tính feature trên toàn bộ development snapshot.",
+            """
 with run.measure('C1'):
     total = len(computed)
     cov_rows = []
@@ -648,8 +862,12 @@ with run.measure('C1'):
     ax.set_ylabel('% of scoring units'); ax.set_title('Feature computability on AIT development snapshot')
     ax.legend()
     run.figure('c1_coverage', fig, pop, role='coverage', table_ids=['c1_coverage'])
-'''),
-        ('C2', 'Phân phối của từng feature số và biểu đồ histogram + ECDF.', '''
+""",
+        ),
+        (
+            "C2",
+            "Phân phối của từng feature số và biểu đồ histogram + ECDF.",
+            """
 with run.measure('C2'):
     total = len(computed)
     dist_rows = []
@@ -690,8 +908,12 @@ with run.measure('C2'):
         ax2.set_title(f'{f} ECDF'); ax2.set_xlabel(f); ax2.set_ylabel('ECDF')
         fig.tight_layout()
         run.figure(f'c2_{f}', fig, pop, role='numeric_distribution', table_ids=['feature_distributions'], series={'feature': f, 'segment': 'all'})
-'''),
-        ('C3', 'Kiểm tra trùng lặp giữa các feature (Spearman |rho| >= 0.95).', '''
+""",
+        ),
+        (
+            "C3",
+            "Kiểm tra trùng lặp giữa các feature (Spearman |rho| >= 0.95).",
+            """
 with run.measure('C3'):
     fmat = computed[list(feat.FEATURES)].apply(pd.to_numeric, errors='coerce')
     corr = fmat.corr(method='spearman').fillna(0)
@@ -713,8 +935,12 @@ with run.measure('C3'):
     fig.colorbar(im, ax=ax, label='Spearman rho')
     ax.set_title('Feature Spearman correlation matrix')
     run.figure('c3_feature_corr', fig, pop, role='feature_correlation', table_ids=['c3_correlation'])
-'''),
-        ('C4', 'Độ ổn định feature giữa nửa đầu và nửa sau (PSI).', '''
+""",
+        ),
+        (
+            "C4",
+            "Độ ổn định feature giữa nửa đầu và nửa sau (PSI).",
+            """
 with run.measure('C4'):
     mid = computed['source_event_time'].median()
     early = computed[computed['source_event_time'] < mid]
@@ -735,8 +961,12 @@ with run.measure('C4'):
     ax.set_title('Feature PSI across development time halves')
     ax.legend()
     run.figure('c4_feature_stability', fig, pop, role='feature_stability', table_ids=['c4_psi'])
-'''),
-        ('C5', 'Kiểm tra point-in-time (source-time replay trên 1.000 đơn vị thật, seed=271828).', '''
+""",
+        ),
+        (
+            "C5",
+            "Kiểm tra point-in-time (source-time replay trên 1.000 đơn vị thật, seed=271828).",
+            """
 with run.measure('C5'):
     replay = feat.verify_replay(events, computed, sample_size=1000, seed=271828)
     assert replay['mismatches'] == 0, replay
@@ -752,8 +982,12 @@ with run.measure('C5'):
     ]
     run.emit('c5_replay', 'Independent source-time replay verification on 1,000 real development units',
              cols, [eda.row('measured', **replay, replay_assumption='source_event_time strict cutoff (<); availability_status=unknown (not online point-in-time)')], population=pop)
-'''),
-        ('C6', 'Diễn giải cho analyst và ánh xạ hệ thống mục tiêu.', '''
+""",
+        ),
+        (
+            "C6",
+            "Diễn giải cho analyst và ánh xạ hệ thống mục tiêu.",
+            """
 with run.measure('C6'):
     rows = [
         {'feature': 'prior_event_count_1h', 'analyst': 'Đo tần suất xác thực/phiên của tài khoản trong 1 giờ trước đó.', 'basis_b': 'B1.1 / B5.1', 'target_system': 'Có (nếu log auth có timestamp & actor)'},
@@ -763,8 +997,12 @@ with run.measure('C6'):
     ]
     cols = [eda.text('feature', 'Feature'), eda.text('analyst', 'Mô tả cho analyst'), eda.text('basis_b', 'Hành vi B'), eda.text('target_system', 'Hệ thống mục tiêu')]
     run.emit('c6_interpretation', 'Analyst interpretation and target system feasibility', cols, [eda.row('measured', **r) for r in rows], population=pop)
-'''),
-        ('C7', 'Đầu ra bàn giao và giới hạn chuyển sang mô hình.', '''
+""",
+        ),
+        (
+            "C7",
+            "Đầu ra bàn giao và giới hạn chuyển sang mô hình.",
+            """
 with run.measure('C7'):
     rows = [
         {'topic': 'Feature set', 'status_note': '4 features computable on ~99%+ events; no pair |rho| >= 0.95', 'decision': 'retain_for_offline_research'},
@@ -773,16 +1011,17 @@ with run.measure('C7'):
     ]
     cols = [eda.text('topic', 'Hạng mục'), eda.text('status_note', 'Kết quả & giới hạn'), eda.text('decision', 'Quyết định')]
     run.emit('c7_handoff', 'Feature handoff and modeling readiness limits', cols, [eda.row('measured', **r) for r in rows], population=pop)
-'''),
+""",
+        ),
     ]
     for item_id, desc, code_body in c_blocks:
-        cells.append(markdown(f'## {item_id}\n\n{desc}'))
+        cells.append(markdown(f"## {item_id}\n\n{desc}"))
         cells.append(code(code_body))
-    cells.append(code('run.finish()'))
-    save('03_features.ipynb', cells)
+    cells.append(code("run.finish()"))
+    save("03_features.ipynb", cells)
 
 
-if __name__=='__main__':
+if __name__ == "__main__":
     build_a()
     build_b()
     build_c()

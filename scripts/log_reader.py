@@ -1,6 +1,8 @@
 """Physical LF-delimited lines, including empty lines and an unterminated final line."""
+
 import json
 from collections import Counter
+
 
 def count_lines(stream):
     total = 0
@@ -10,10 +12,12 @@ def count_lines(stream):
         last = block[-1:]
     return total + int(last not in (b"", b"\n"))
 
+
 def log_path(label_path):
     if not label_path.startswith("labels/"):
         raise ValueError(label_path)
-    return "gather/" + label_path[len("labels/"):]
+    return "gather/" + label_path[len("labels/") :]
+
 
 def check_labels(stream, nlines):
     counts = Counter()
@@ -24,7 +28,12 @@ def check_labels(stream, nlines):
         try:
             row = json.loads(raw)
             n, labels = row["line"], row["labels"]
-            if type(n) is not int or not isinstance(labels,list) or not labels or not all(isinstance(s,str) and s for s in labels):
+            if (
+                type(n) is not int
+                or not isinstance(labels, list)
+                or not labels
+                or not all(isinstance(s, str) and s for s in labels)
+            ):
                 raise ValueError("invalid annotation")
         except (ValueError, KeyError, TypeError, UnicodeError):
             counts["malformed"] += 1

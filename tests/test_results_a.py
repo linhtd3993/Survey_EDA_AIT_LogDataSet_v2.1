@@ -2,7 +2,6 @@ import json
 import unittest
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[1]
 RESULT = ROOT / "reports/eda/ait_lds/results_a.json"
 EXPECTED_IDS = [
@@ -53,7 +52,8 @@ class ResultsATest(unittest.TestCase):
             output.get("metadata", {}).get("absg_eda", {})
             for cell in notebook["cells"]
             for output in cell.get("outputs", [])
-            if output.get("metadata", {}).get("absg_eda", {}).get("kind") == "completion"
+            if output.get("metadata", {}).get("absg_eda", {}).get("kind")
+            == "completion"
         ]
         self.assertEqual(len(completions), 1)
         self.assertEqual(completions[0]["run_id"], self.result["run"]["run_id"])

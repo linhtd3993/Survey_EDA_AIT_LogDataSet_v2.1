@@ -1,6 +1,6 @@
-# Data Integrity Audit: AIT-LDS v2.1 (`ait-auth-v2`)
+# Data Integrity Audit: AIT-LDS v2.1 (`ait-auth-v3`)
 
-Ngày kiểm tra: 2026-12-02. Snapshot: `ait-auth-v2` (`outputs/pipeline/ait_lds/ait-auth-v2/manifest.json`).
+Ngày kiểm tra: 2026-12-02. Snapshot: `ait-auth-v3` (`outputs/pipeline/ait_lds/ait-auth-v3/manifest.json`).
 
 ## 1. Bảo toàn số đếm (Count Conservation)
 
@@ -25,6 +25,13 @@ Ngày kiểm tra: 2026-12-02. Snapshot: `ait-auth-v2` (`outputs/pipeline/ait_lds
 
 ## 3. Tách rời Nhãn, Định danh & Thời gian
 
-* **Contract check (`account_events.odcs.yaml` v0.6.1)**: `70.443 / 70.443` rows đạt (`failures: {}`). Không có cột nhãn hay điểm rủi ro trong `events.csv`.
+* **Adapter contract/quality check (`account_events.odcs.yaml` v0.6.1)**: `70.443 / 70.443` rows đạt (`failures: {}`). Bộ kiểm gồm required/enum/pattern/additional property, uniqueness, account-missing reason, time-status consistency, requested-outcome và action-class cho các action adapter phát hành. Đây là kiểm tra cục bộ theo tập con field/action của adapter; không được gọi là đã chạy toàn bộ pipeline validator Team 2.
 * **Privacy & Identity**: Toàn bộ `account_key`, `target_account_key`, `network_key`, `target_device_key` được HMAC-SHA256 ngay trong bộ nhớ bằng khóa cục bộ `outputs/private/ait_hmac.key` (nằm ngoài Git). Namespace theo từng `(scenario, host)` cho tài khoản/mạng và theo `(scenario)` cho thiết bị, không gộp định danh xuyên host/scenario.
 * **Thời gian**: `source_event_time` là giờ cục bộ syslog + năm từ `dataset.yaml`; `event_time_status = unknown`, `observed_at_status = unknown`, `availability_status = unknown`.
+
+## 4. Bất biến và fingerprint đầu ra
+
+* Mỗi `run_id` chỉ được tạo một lần; build từ chối ghi đè snapshot đã tồn tại.
+* Development/holdout CSV có `bytes`, `rows` và SHA-256 trong manifest. Resolver kiểm cả ba trước khi EDA B/C đọc dữ liệu.
+* `current.json` và manifest phải có cùng `snapshot_id`; con trỏ ngoài thư mục output AIT bị từ chối.
+* Snapshot được publish từ staging directory và con trỏ được thay nguyên tử; raw ZIP, CSV snapshot và khóa HMAC nằm ngoài Git.

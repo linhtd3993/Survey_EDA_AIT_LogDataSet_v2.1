@@ -1,21 +1,31 @@
 # Bằng chứng kiểm tra hồ sơ AIT
 
-Mốc Team 2: `b187608`. Ngày kiểm: 02/12/2026 (Việt Nam). Snapshot: `ait-auth-v2` (`70.443` events từ `73.373` dòng `auth.log*` trên 8 ZIP; `51.907` development / `18.536` holdout; `contract_check`: 0 lỗi).
+Ngày kiểm: 02/12/2026 (Việt Nam). Mốc Team 2 tham chiếu: `b187608`.
+Snapshot local: `ait-auth-v3`, gồm `70.443` events từ `73.373` dòng
+`auth.log*` trên 8 ZIP (`51.907` development / `18.536` holdout).
 
 | Phần | Run | Kết quả |
-|---|---|---|
-| A | `ait_lds-A-20261201T180944Z-19a9bc580d9b` | 44 mục, 29 bảng, 4 PNG; 6 pass / 2 deviation / 5 not_applicable / 31 not_measured |
-| B | `ait_lds-B-20261201T181003Z-fc9c3144a7a2` | 23 mục, 14 PNG; **18 measured / 5 not_applicable / 0 not_measured** trên `51.907` development events (`177` host-scoped `account_key`) |
-| C | `ait_lds-C-20261201T181015Z-18381a9f1d84` | 7 mục, 7 PNG; **7 measured / 0 not_applicable / 0 not_measured**; C1 computable `51.610 / 51.907` (`99,43%`); C5 replay `1.000` units thật / `4.000` phép so sánh khớp `100%` (`mismatches = 0`, `seed = 271828`) |
+| --- | --- | --- |
+| A | `ait_lds-A-20261201T212454Z-5e9052c79c1e` | 44 mục, 4 PNG; 6 pass / 2 deviation / 5 not applicable / 31 not measured |
+| B | `ait_lds-B-20261201T212516Z-0b5ec52c3660` | 23 mục, 14 PNG; 18 measured / 5 not applicable / 0 not measured |
+| C | `ait_lds-C-20261201T212523Z-34ac7e8519d5` | 7/7 measured, 7 PNG; C5 1.000 units / 4.000 comparisons, 0 mismatch |
 
-## Lệnh và kết quả
+## Kiểm tra đã chạy
 
-- `ait_eda.pipeline.build(..., run_id='ait-auth-v2')`: tạo snapshot `outputs/pipeline/ait_lds/ait-auth-v2/` (bao gồm `746` Dovecot PAM authentication failures có đủ `user` và `rhost`).
-- `scripts/run_submission.py --team2-root <Team2-project> --stages ABC --run-id ait-v21-hkdn-a-01`: cả 3 notebook `01/02/03` chạy từ kernel sạch, qua `validate` và `validate_notebook_outputs`.
-- `python -m unittest discover -s tests -v`: **26/26 tests đạt** (gồm parser SSH + Dovecot PAM, behavior metrics, C5 replay 1.000 units, artifact lineage, figure bytes và count conservation).
+- `pipeline.build(..., 'ait-auth-v3')`: publish snapshot mới, không ghi đè;
+  manifest có hash, size và row count cho development/holdout.
+- `scripts/run_submission.py --stages ABC --run-id ait-v21-hkdn-a-01`: ba
+  notebook chạy bằng kernel sạch, qua JSON và inline-output validator Team 2.
+- `python -m unittest discover -s tests -v`: 29/29 test đạt.
+- `ruff format` áp dụng cho `src/`, `scripts/`, `tests/`; `ruff check` đạt.
+- Artifact test đối chiếu completion marker, parent fingerprint, PNG inline với
+  file, quality flags và snapshot lineage.
 
 ## Giới hạn công bố
 
-- `availability_status = unknown`: C5 chứng minh tính đúng đắn của **source-time replay** (`< source_event_time`), không chứng nhận vận hành online.
-- Cả 8 scenario đã được khảo sát ở lab trước (`ait-v21-01`), nên `holdout` là partition tái lập (Conditional), không phải holdout chưa từng chạm tới.
-- 31 mục `not_measured` ở EDA A phản ánh giới hạn thực tế của các family log ngoài `audit/auth` (Suricata, DNS, Apache, Exim) chưa có parser toàn corpus.
+- C5 chỉ chứng minh source-time replay với cutoff chặt; không chứng nhận online.
+- Holdout không phải blind evaluation vì tám scenario đã được xem ở lab cũ.
+- 31 mục A chưa đo toàn corpus phản ánh resource/family không có parser phù hợp;
+  không được đổi thành pass bằng số đo của riêng audit/auth.
+- Adapter ZIP syslog chưa phải mapping declarative đã qua schema Team 2; cần
+  reviewer chọn adapter stage hoặc mở rộng mapping reader trước khi merge.

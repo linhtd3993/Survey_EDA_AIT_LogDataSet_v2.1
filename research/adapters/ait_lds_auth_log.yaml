@@ -1,0 +1,67 @@
+adapter_spec_version: "1.0.0"
+source: ait_lds
+source_release: "2.1"
+resource: auth_log
+adapter_version: "0.3.0"
+contract_target: account_events
+contract_version: "0.6.1"
+format: syslog_text
+description: >
+  Đặc tả adapter cục bộ để đọc các dòng auth.log có ngữ nghĩa xác thực,
+  phiên hoặc sudo rõ ràng và chuẩn hóa thành account_events. Đây không phải
+  mapping YAML theo schema Team 2 vì mapping hiện tại chưa hỗ trợ ZIP syslog.
+implementation: src/ait_eda/pipeline.py
+team2_integration_status: adapter_requires_review
+
+identity_protection:
+  algorithm: hmac_sha256
+  key_env_or_local: outputs/private/ait_hmac.key
+  namespaces:
+    account_key: "ait_lds.2.1.{scenario}.{host}"
+    target_account_key: "ait_lds.2.1.{scenario}.{host}"
+    network_key: "ait_lds.2.1.{scenario}.{host}"
+    target_device_key: "ait_lds.2.1.{scenario}"
+
+time_handling:
+  source_event_time: "dataset.yaml[start].year + syslog_stamp (local clock)"
+  event_time_status: unknown
+  observed_at_status: unknown
+  availability_status: unknown
+
+accepted_patterns:
+  - name: ssh_accepted
+    event_class: authentication
+    action_type: login
+    stage: attempted
+    outcome: success
+  - name: ssh_failed
+    event_class: authentication
+    action_type: login
+    stage: attempted
+    outcome: failure
+  - name: dovecot_pam_failure
+    event_class: authentication
+    action_type: login
+    stage: attempted
+    outcome: failure
+  - name: pam_session_opened
+    event_class: session_activity
+    action_type: session_create
+    stage: completed
+    outcome: success
+  - name: pam_session_closed
+    event_class: session_activity
+    action_type: logout
+    stage: observed
+    outcome: unknown
+  - name: sudo_command
+    event_class: session_activity
+    action_type: user_impersonate
+    stage: attempted
+    outcome: unknown
+
+limitations:
+  - "Không nối account_key xuyên host hoặc xuyên scenario khi thiếu bằng chứng identity."
+  - "Không có native available_at; B/C chỉ dùng source-time replay theo protocol đã đăng ký."
+  - "Không tự suy nhãn benign cho dòng không có annotation."
+  - "Cần Team 2 phê duyệt adapter stage hoặc mở rộng mapping reader trước khi tích hợp pipeline chung."

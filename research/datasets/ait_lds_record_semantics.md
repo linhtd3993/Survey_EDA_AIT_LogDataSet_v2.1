@@ -2,7 +2,7 @@
 
 Cập nhật: 2026-12-02. Phạm vi: toàn bộ file `*/auth.log*` trong 8 archive `*_no-pcaps.zip` (73.373 dòng vật lý).
 
-## 1. Bảng ánh xạ ngữ nghĩa chuẩn hóa (`ait-auth-v2`)
+## 1. Bảng ánh xạ ngữ nghĩa chuẩn hóa (`ait-auth-v3`)
 
 | Mẫu nguồn (`auth.log` syslog body) | `event_class` | `action_type` | `stage` | `outcome` | Trường thực thể trích xuất |
 |---|---|---|---|---|---|
