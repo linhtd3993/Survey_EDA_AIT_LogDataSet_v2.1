@@ -8,6 +8,7 @@ Lab độc lập khảo sát và phân tích khám phá **AIT Log Data Set v2.1*
 - [Báo cáo EDA](docs/eda_report.md)
 - [Notebook đã chạy](notebooks/ait_lds_eda.ipynb)
 - [Nghiệm thu, hướng dẫn tái lập và demo](docs/final_acceptance.md)
+- [Rà soát mức sẵn sàng nộp AIT vào HKDN Team 2](docs/hkdn_submission_review.md)
 
 ## Mục lục
 

@@ -1,5 +1,8 @@
 /reference/
-/data/
+/data/*
+!/data/sources/
+/data/sources/*
+!/data/sources/*.yaml
 /outputs/
 /tmp/
 *.zip
