@@ -23,4 +23,4 @@ for item in csv.DictReader((root/'configs/archives.csv').open(encoding='utf-8-si
 out = root/'outputs'
 out.mkdir(exist_ok=True)
 (out/'archive_manifest.json').write_text(json.dumps(records, indent=2, default=str), encoding='utf-8')
-    print([(r['dataset'],r['members'],r['metadata_path']) for r in records])
+print([(r['dataset'],r['members'],r['metadata_path']) for r in records])

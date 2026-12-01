@@ -4,6 +4,7 @@ import csv
 import hashlib
 import io
 import json
+import os
 import re
 from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor
@@ -14,7 +15,10 @@ from zipfile import ZipFile
 from log_reader import count_lines, check_labels, log_path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "outputs/runs/ait-v21-01"
+RUN_ID = os.environ.get("AIT_RUN_ID", "ait-v21-01")
+if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", RUN_ID):
+    raise ValueError("AIT_RUN_ID must be a single safe directory name")
+OUT = ROOT / "outputs" / "runs" / RUN_ID
 MONTHS = b"Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 EPOCH = re.compile(rb'\baudit\((\d+)(?:\.(\d+))?:')
 SYS = re.compile(rb'^(\w{3})\s+(\d{1,2}) (\d\d):(\d\d):(\d\d)')

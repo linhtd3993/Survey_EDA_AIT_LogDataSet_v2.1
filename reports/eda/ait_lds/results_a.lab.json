@@ -1,0 +1,39 @@
+{
+  "source_id": "ait_lds",
+  "release": "2.1",
+  "stage": "A",
+  "evidence_type": "accepted_independent_lab_summary",
+  "run_id": "ait-v21-01",
+  "team2_template_status": "not_completed",
+  "input_scope": "8 *_no-pcaps.zip archives; gather/<host>/logs/; physical lines",
+  "source_artifacts_local": [
+    "outputs/runs/ait-v21-01/manifest.json",
+    "outputs/runs/ait-v21-01/totals.csv",
+    "outputs/runs/ait-v21-01/time_quality.csv",
+    "outputs/runs/ait-v21-01/quality_log.csv"
+  ],
+  "inventory": {
+    "archives": 8,
+    "log_files": 5483,
+    "text_files": 3860,
+    "binary_files": 1623,
+    "physical_text_lines": 261402985,
+    "annotation_rows": 2096892,
+    "matched_annotation_rows": 2096892,
+    "label_assignments": 6284252
+  },
+  "time_profile": {
+    "denominator_lines_in_five_profiled_families": 225191589,
+    "inside_simulation_lines": 194048283,
+    "outside_simulation_lines": 28077729,
+    "unknown_time_lines": 3065577,
+    "unprofiled_text_lines": 36211396
+  },
+  "account_evidence": {
+    "audit_lines_inside_simulation": 222664,
+    "audit_lines_with_usable_acct_and_type": 182972,
+    "scenario_host_acct_groups": 166,
+    "actor_semantics_verified": false
+  },
+  "interpretation": "AIT supports conditional account/host audit exploration. This is a lab baseline, not a Team 2 development snapshot or model feature evaluation."
+}

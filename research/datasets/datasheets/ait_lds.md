@@ -42,7 +42,7 @@ Log trong dataset ghi lại hoạt động bên trong các tổ chức giả đ�
 | Organization Type | Doanh nghiệp vừa và nhỏ (giả định) với kiến trúc mạng 3 vùng (Internet giả lập, DMZ, Intranet) [S2, S3] |
 | Industry | Không rõ (mô phỏng môi trường văn phòng chung có email, WordPress intranet, OwnCloud chia sẻ tệp và tài liệu nội bộ) [S2, S3] |
 | User Type | Nhân viên nội bộ và nhân viên làm việc từ xa qua OpenVPN (giả định), cùng các tổ chức đối tác trao đổi email bên ngoài [S3] |
-| Geography | Quốc gia: Không rõ (mạng ảo hóa cục bộ). Múi giờ cấu hình trên toàn bộ máy chủ và máy trạm: `UTC` [S3] |
+| Geography | Quốc gia: Không rõ (mạng ảo hóa cục bộ). Múi giờ phải kiểm theo cấu hình từng host và định dạng từng log; timestamp không có offset không tự chứng minh UTC [S3]. |
 
 ## 4. Hệ thống sinh ra dữ liệu
 
@@ -94,7 +94,7 @@ Cú pháp dòng log, mã phản hồi giao thức và dấu vết hệ điều h
 | Duration | 4 đến 6 ngày mỗi kịch bản (tổng 40 ngày = 960 giờ vận hành chính thức trên 8 kịch bản) [S1, S3] |
 | Time Representation | Ngày giờ thực của lần chạy testbed [S2, S3] |
 | Time Resolution | 1 giây (`auth.log`, `dnsmasq.log`, `apache_access`, `openvpn.log`, `exim4`); mili-giây (`audit.log`, `system.cpu.log`); micro-giây (`apache_error`, `attacks.log`) [S3, S4] |
-| Timezone của timestamp | `UTC` [S3] |
+| Timezone của timestamp | Có nguồn chứa offset hoặc Unix epoch; Syslog và một số định dạng khác thiếu offset. Chỉ chuẩn hóa UTC khi cấu hình host/nguồn xác nhận được; phần còn lại ghi `unknown` [S3, M: lab `ait-v21-01`]. |
 
 Các tệp định dạng Syslog truyền thống (`auth.log`, `dnsmasq.log`) không ghi năm `YYYY` trong từng dòng; năm phải suy từ tệp cấu hình `dataset.yaml` của từng kịch bản [S3, S4]. Ngoài ra, trên bản V2.0 cũ, kịch bản `wilson` được mô tả chạy `27/01–01/02/2022`, nhưng cấu hình `dataset.yaml` của bản V2.1 ghi `2022-02-03` đến `2022-02-09` UTC [S1, S3].
 
@@ -116,7 +116,7 @@ Các tệp định dạng Syslog truyền thống (`auth.log`, `dnsmasq.log`) kh
 | Nhóm trường | Trường | Ý nghĩa theo tài liệu |
 |---|---|---|
 | Siêu dữ liệu kịch bản | `scenario`, `host`, `rel_path` | Định danh công ty giả lập (1 trong 8 kịch bản), tên máy ảo và đường dẫn tệp log [S3, S4] |
-| Thời gian | `timestamp` (Syslog / ISO-8601 / Epoch) | Thời điểm sự kiện theo UTC; `audit.log` dùng Unix epoch kèm `serial`, Syslog thiếu năm [S3, S4] |
+| Thời gian | `timestamp` (Syslog / ISO-8601 / Epoch) | Thời điểm sự kiện cần parser và bằng chứng timezone theo nguồn; `audit.log` dùng Unix epoch kèm `serial`, Syslog thiếu năm [S3, S4] |
 | Tài khoản & Phiên | `user`, `auid`, `uid`, `ses`, `CN` | Tài khoản Linux/PAM, ID kiểm toán hạt nhân (`4294967295` nghĩa là chưa gán phiên người dùng), tên chứng chỉ OpenVPN [S3, S4] |
 | Mạng & Web | `client_ip`, `method`, `uri`, `status`, `bytes`, `user_agent`, `qname` | Địa chỉ IP nội bộ/VPN, thông tin yêu cầu HTTP Apache và tên miền truy vấn DNS [S3, S4] |
 | Nhãn (tách riêng) | `line`, `labels`, `rules` (trong `labels/`) | Số thứ tự dòng 1-based trong tệp log gốc, danh sách nhãn pha tấn công và tên quy tắc khớp [S4] |
@@ -167,7 +167,7 @@ Nhà phát hành **không áp dụng ẩn danh hóa** vì toàn bộ tổ chức
 | Label Availability | Có — gồm thư mục `labels/` (nhãn từng dòng) và tệp `attacks.log` (mốc thời gian bước tấn công) [S1, S4] |
 | Labeling Method | Tự động theo quy tắc có ngữ cảnh xuất xứ (*Provenance-guided Rule Matching*): `kyoushi-dataset` đối chiếu mốc thời gian/tham số từ nhật ký máy tấn công với bộ quy tắc `rules/*.yaml` [S2, S4] |
 | Mức chi tiết của nhãn | Hai mức: (1) mức **bản ghi** (số dòng 1-based trong `labels/`), và (2) mức **kịch bản / bước tấn công** (`attacks.log`) [S4] |
-| Độ phủ | Bao phủ chuỗi 5 pha tấn công trên 8 chiến dịch (mỗi kịch bản 1 chiến dịch); các nguồn không nằm trong `rules/*.yaml` (như `exim4/mainlog`, `suricata`) không có tệp nhãn dòng trực tiếp. Phần không có nhãn được coi là nền giả lập (nhưng cần kiểm chứng khả năng nhiễu/sót quy tắc ở EDA) [S2, S4] |
+| Độ phủ | Nhãn phản ánh các dòng khớp quy tắc của tác giả; nguồn ngoài `rules/*.yaml` có thể không có nhãn dòng. Vắng annotation nghĩa là **chưa được gắn nhãn**, không phải benign đã xác minh. Không có tập âm tính độc lập để tính tỷ lệ báo nhầm thực tế [S2, S4; M: lab `ait-v21-01`]. |
 
 | Trường / file nhãn | Giá trị | Ý nghĩa theo tác giả | Giới hạn diễn giải |
 |---|---|---|---|
@@ -189,8 +189,8 @@ Nhóm đánh giá dựa trên mục 1–10.
 
 | Hướng nghiên cứu | Đánh giá | Căn cứ (dẫn mục) |
 |---|---|---|
-| Phát hiện chiếm quyền & leo thang đặc quyền nội bộ (`www-data → su → sudo`) trên Linux | **Suitable** | Có đầy đủ log `auth.log`, `audit.log` và nhãn dòng chi tiết cho pha `attacker_change_user`, `escalate`, `escalated_command` (mục 4, 9) |
-| Tương quan cảnh báo đa nguồn (VPN – Web – Auth – Audit – DNS) và chuẩn hóa log đa định dạng | **Suitable** | Có 8 họ nguồn log phần mềm thật đa định dạng đồng bộ thời gian UTC trên cùng hạ tầng (mục 4, 6, 7) |
+| Khảo sát chuỗi xác thực và leo thang trên cùng host Linux | **Conditional** | `auth.log`/`audit.log` có tín hiệu ứng viên; phải xác định vai trò actor của `acct`, thứ tự thời gian và ranh giới session. Nhãn dòng hỗ trợ đối chiếu hồi cứu, chưa xác nhận ca chiếm quyền độc lập (mục 4, 6, 9). |
+| Tương quan VPN – Web – Auth – Audit – DNS | **Conditional** | Có nhiều nguồn trong cùng testbed nhưng cần chứng minh khóa nối account/host/IP và thời điểm khả dụng cho từng cặp nguồn; không gộp tám testbed thành một tổ chức (mục 3, 4, 6). |
 | Đánh giá tổng quát hóa chéo giữa các tổ chức độc lập (Cross-Scenario Split) | **Conditional** | Có 8 mạng doanh nghiệp độc lập (0% trùng thực thể), nhưng chỉ có 8 chiến dịch tấn công nên cỡ mẫu cấp chiến dịch nhỏ (mục 3, 9) |
 | Hành vi nền UEBA cá nhân hóa theo thời gian & khởi động lạnh | **Conditional** | Thời lượng mỗi kịch bản chỉ 4–6 ngày và nhân viên là máy trạng thái nên hành vi nền đều hơn người thật; phải tách tài khoản hệ thống `root`/`cron` (mục 5, 6, 8.2) |
 | Risk-Based Authentication theo địa lý (`GeoIP/ASN`), di chuyển bất khả thi | **Not Evaluable** | Toàn bộ IP thuộc dải mạng ảo hóa cục bộ, không có dữ liệu địa lý thật (mục 5.2, 8.2) |
@@ -208,6 +208,21 @@ Nhóm đánh giá dựa trên mục 1–10.
 - Kiểm chứng độ khớp tham chiếu của toàn bộ tệp nhãn trong `labels/` (số nhãn mồ côi), mức độ mất cân bằng nhãn giữa pha quét Web/DNS với pha leo thang đặc quyền (`su`/`sudo`), hai biến thể `wheeler`/`shaw`, và nguy cơ học nhầm theo vị trí thời gian cuối kịch bản (mục 8.4, 9).
 
 > Kiểm chứng trên toàn dữ liệu và các phát hiện định lượng: xem [báo cáo EDA AIT-LDS v2.1](../../../reports/eda/ait_lds/report.md) và 3 notebook trong `notebooks/eda/ait_lds/`.
+
+### Feature ứng viên và phép kiểm EDA
+
+Đây là **giả thuyết cần kiểm**, chưa phải feature đã được chọn cho mô hình. Đơn vị của các phép đếm phải là `scenario–host–account` hoặc `scenario–host`; `acct` trong audit có thể là tài khoản bị tác động thay vì người thực hiện. EDA A kiểm độ phủ trường và thời gian; EDA B chỉ đo hành vi trên development snapshot; EDA C kiểm thời điểm khả dụng và leakage.
+
+| Ứng viên | EDA giải thích điều gì | Điều kiện để phù hợp HKDN | Trạng thái hiện tại |
+|---|---|---|---|
+| Số event xác thực theo cửa sổ | Nhịp hoạt động trên một host, tỷ lệ thiếu thời gian/định danh | Parser xác định đúng loại event và account; chỉ dùng event đã có trước cutoff | Conditional; mới đo độ phủ nguồn |
+| Số event `su`/`sudo` và loại audit | Tần suất thao tác đặc quyền và thay đổi loại hành động | Phân biệt actor với target; loại log và timestamp đáng tin | Conditional; chưa xác nhận actor |
+| Loại event audit mới trong lịch sử | Loại hoạt động lần đầu quan sát trong lịch sử ngắn của nhóm | Cần warm-up, cutoff và xử lý đồng thời; không dùng nhãn | Chỉ có số đo hồi cứu của lab, chưa là feature online |
+| Mã `ses` trong audit | Khả năng nhóm event cùng mã phiên | Kiểm biên mở/đóng, tái sử dụng mã và namespace host | Chưa đủ căn cứ gọi là phiên đăng nhập |
+| Volume DNS/HTTP theo host | Biến động hoạt động phụ trợ | Khóa nối sang account có chứng cứ; không suy từ IP đơn lẻ | Tín hiệu host, chưa là feature tài khoản |
+| Vị trí, ASN, MFA, thiết bị quen thuộc | Những trục RBA thường dùng | Nguồn phải có trường gốc tương ứng | Not applicable: AIT không cung cấp |
+
+`labels/`, `attacks.log`, `context.yml` và tên kịch bản chỉ dùng để kiểm hồi cứu hoặc mô tả phạm vi. Chúng không phải feature tại thời điểm chấm. Mỗi kết luận sau EDA phải dẫn tới run, mẫu số và giới hạn trong `reports/eda/ait_lds/report.md`.
 
 ## 12. Tài liệu tham chiếu
 

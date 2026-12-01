@@ -1,5 +1,13 @@
 # Survey & EDA — AIT Log Data Set v2.1
 
+## Bắt đầu đọc
+
+Repo này có hai lớp kết quả. **Lab độc lập** đã nghiệm thu trên tám ZIP no-pcaps với run `ait-v21-01`; [Survey lab](docs/survey_report.md), [EDA lab](docs/eda_report.md) và [biên bản nghiệm thu](docs/final_acceptance.md) ghi số đo và giới hạn. **Hồ sơ cho HKDN Team 2** đang được chuẩn hóa tại [manifest nguồn](data/sources/ait_lds.yaml), [datasheet](research/datasets/datasheets/ait_lds.md) và [báo cáo EDA chung](reports/eda/ait_lds/report.md). Báo cáo chung cho biết rõ giai đoạn nào đã có bằng chứng, giai đoạn nào còn thiếu đầu vào.
+
+Kết luận hiện tại: AIT là nguồn bổ trợ có điều kiện cho hành vi xác thực/audit trên từng host Linux. Các feature trong Survey và báo cáo là **ứng viên cần kiểm**, chưa phải feature model đã được chứng minh. [EDA 01 tái kiểm](notebooks/eda/ait_lds/01_structure_quality.ipynb) đọc run intake mới; [EDA 02](notebooks/eda/ait_lds/02_behavior.ipynb) và [EDA 03](notebooks/eda/ait_lds/03_features.ipynb) ghi trạng thái chặn và điều kiện mở. EDA B/C theo Team 2 cần mapping, snapshot development và protocol AIT; notebook cũ ở `notebooks/eda/ait_lds_v2.1/` là bản nghiên cứu tham khảo, có output từ môi trường khác và chưa được chạy lại theo pipeline Team 2.
+
+Để tái lập lab trên Windows, dùng `.venv` và các lệnh trong [biên bản nghiệm thu](docs/final_acceptance.md). Script `archive_manifest.py` đã được sửa lỗi cú pháp trên nhánh chuẩn bị HKDN; chạy bằng `.venv/Scripts/python.exe` để dùng dependency của lab. Dữ liệu ZIP và `outputs/` nằm ngoài Git. Kết quả nộp Team 2 sẽ cần run mới, JSON theo template và test tương ứng trước khi báo hoàn thành.
+
 Lab độc lập khảo sát và phân tích khám phá **AIT Log Data Set v2.1**, chỉ sử dụng tám archive `*_no-pcaps.zip`. Lab tập trung vào nguồn gốc, cấu trúc, chất lượng, thời gian, nhãn và mức độ dữ liệu hỗ trợ nghiên cứu hành vi tài khoản trong bối cảnh bài tập lớn **Account Behavior Security Gateway (ABSG)**.
 
 **Đã nghiệm thu ngày 26/11/2026.** Tám archive no-pcaps có 261.402.985 dòng văn bản theo bộ kiểm kê và 2.096.892 dòng có annotation. Toàn bộ tham chiếu nhãn hợp lệ theo file và số dòng. Phạm vi quan sát tài khoản và giới hạn về thời gian được nêu trong báo cáo.
