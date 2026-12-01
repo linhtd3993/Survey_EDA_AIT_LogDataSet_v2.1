@@ -6,6 +6,7 @@ Execution never depends on this utility. Keep it for provenance of the migration
 from __future__ import annotations
 
 import ast
+import json
 import textwrap
 from pathlib import Path
 
@@ -31,6 +32,110 @@ def save(name, cells):
         "name": "python3",
     }
     nb.write(notebook, DEST / name)
+
+
+SECTION_GUIDE = {
+    "A1": ("Phần 1 — Phạm vi đầu vào và khả năng đọc", "Chứng minh đang đọc đúng file, đúng phiên bản và không mất dữ liệu trước khi phân tích."),
+    "A2": ("Phần 2 — Schema và ngữ nghĩa trường", "Phân biệt trường thật sự quan sát được với giả định; không suy actor, account hoặc session chỉ từ tên trường."),
+    "A3": ("Phần 3 — Khóa, thực thể, nhãn và holdout", "Xác định đơn vị phân tích, khả năng nối nguồn và điều kiện chia tập mà không gây rò rỉ."),
+    "A4": ("Phần 4 — Missingness", "Tách thiếu do cấu trúc log khỏi thiếu do lỗi thu thập để tránh kết luận sai về chất lượng."),
+    "A5": ("Phần 5 — Validity và duplicate", "Kiểm tra miền giá trị và bản ghi lặp nhưng không tự coi log lặp là lỗi nghiệp vụ."),
+    "A6": ("Phần 6 — Thời gian và thứ tự", "Đánh giá timestamp có đủ cho phân tích chuỗi và feature point-in-time hay không."),
+    "A7": ("Phần 7 — Độ phủ và ổn định theo thời gian", "Mô tả mức thu thập theo thời gian mà không đánh đồng số dòng với số account hoặc session."),
+    "A8": ("Phần 8 — Đối chiếu datasheet", "Kiểm tra các kết luận kỹ thuật có đúng với phạm vi và giới hạn nguồn công bố."),
+    "A9": ("Phần 9 — Quyết định bàn giao", "Nêu rõ đầu vào nào đủ dùng, còn thiếu gì và cổng nào chặn EDA B/C."),
+    "B1": ("Phần 1 — Khối lượng và lịch sử hoạt động", "Định lượng mức độ hoạt động, độ tập trung và độ dài lịch sử theo account_key đã mapping."),
+    "B2": ("Phần 2 — Quan hệ account–network–device", "Đo diversity và novelty bằng cửa sổ lịch sử nghiêm ngặt trước thời điểm sự kiện."),
+    "B3": ("Phần 3 — Session và chuỗi hành động", "Kiểm tra session suy ra và thứ tự action có tạo tín hiệu hành vi hợp lệ hay không."),
+    "B4": ("Phần 4 — Peer group", "Xác nhận nguồn có thuộc tính đủ tin cậy để so sánh hành vi giữa các nhóm đồng cấp hay không."),
+    "B5": ("Phần 5 — Stability và cold-start", "Đo độ ổn định theo thời gian và mức lịch sử tối thiểu trước khi dùng feature novelty."),
+    "B6": ("Phần 6 — Quan hệ đa biến", "Kiểm tra các quan hệ giữa biến và giới hạn của những phép nối đa nguồn."),
+    "B7": ("Phần 7 — Missingness theo hành vi", "Xem thiếu dữ liệu có phụ thuộc action_type và làm lệch feature hay không."),
+    "B8": ("Phần 8 — Ứng viên feature", "Chỉ chọn feature có bằng chứng đo được từ B1–B7."),
+    "B9": ("Phần 9 — Bàn giao sang EDA C", "Chốt feature, điều kiện tính và giới hạn cần giữ khi profiling."),
+    "C1": ("Phần 1 — Computability", "Đo tỷ lệ feature tính được và phân biệt thiếu lịch sử với thiếu đầu vào."),
+    "C2": ("Phần 2 — Phân phối feature", "Mô tả thang đo, độ lệch, giá trị 0 và đuôi phân phối trước khi mô hình hóa."),
+    "C3": ("Phần 3 — Redundancy", "Phát hiện feature gần trùng nhau để tránh giữ tín hiệu dư thừa."),
+    "C4": ("Phần 4 — Stability", "Kiểm tra phân phối feature có đổi mạnh giữa hai nửa thời gian hay không."),
+    "C5": ("Phần 5 — Point-in-time replay", "Chứng minh phép tính chỉ dùng lịch sử trước cutoff trong giới hạn source-time đã công bố."),
+    "C6": ("Phần 6 — Diễn giải nghiệp vụ", "Nối feature với ý nghĩa cho analyst và điều kiện triển khai ở hệ thống mục tiêu."),
+    "C7": ("Phần 7 — Quyết định bàn giao", "Chốt feature có thể giữ và các điều kiện vẫn chặn chứng nhận online/modeling."),
+}
+
+GOAL_OVERRIDES = {
+    "A2.1": "Xác định trường nào thực sự xuất hiện trong từng loại log, thay vì áp một schema chung cho toàn corpus.",
+    "A2.2": "Kiểm tra representation thực tế của các trường định danh ứng viên trước khi ép kiểu hoặc chuẩn hóa.",
+    "A2.3": "Phân biệt token phân loại như record type/outcome với trường có thể đại diện thực thể.",
+    "A2.4": "Đo độ phủ và số token khác nhau của acct/uid/auid/ses nhưng chưa đồng nhất token với con người.",
+    "A2.5": "Tách token rỗng được nguồn quy ước khỏi trường hoàn toàn không xuất hiện trong record type.",
+    "A6.8": "Xác định nguồn có event_time, observed_at, available_at hoặc label_available_at độc lập hay không.",
+    "B2": "Đo giá trị network/device mới so với đúng lịch sử trước sự kiện ở cửa sổ 1 ngày và 7 ngày.",
+    "C5": "Tính lại feature độc lập trên mẫu thật và so khớp với output pipeline tại cùng cutoff.",
+}
+
+REASON_TRANSLATIONS = {
+    "Measured for audit/auth only; other log families need separate parsers. No corpus-wide pass claimed.": "Mới đo đầy đủ tập con audit/auth; các họ log còn lại cần parser riêng, vì vậy chưa được kết luận đạt cho toàn corpus.",
+    "No independently verified collection/availability timestamp.": "Chưa có timestamp thu thập/khả dụng độc lập đã được xác minh; event_time không đủ để chứng nhận feature online.",
+}
+
+
+def item_group(item_id):
+    if item_id.startswith("A"):
+        return item_id.split(".")[0]
+    if item_id.startswith("B"):
+        return item_id.split(".")[0]
+    return item_id
+
+
+def previous_item(stage, item_id):
+    path = ROOT / f"reports/eda/ait_lds/results_{stage.lower()}.json"
+    if not path.is_file():
+        return {}
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    return payload.get("items", {}).get(item_id, {})
+
+
+def item_intro(stage, item_id, fallback_description=""):
+    prior = previous_item(stage, item_id)
+    title = prior.get("title", fallback_description or item_id)
+    group = item_group(item_id)
+    why = SECTION_GUIDE[group][1]
+    goal = GOAL_OVERRIDES.get(
+        item_id,
+        f"Kiểm tra **{title.lower()}** trên đúng population đã khai báo và lưu bằng chứng có thể truy vết.",
+    )
+    return markdown(
+        f"### {item_id} — {title}\n\n"
+        f"**Mục tiêu:** {goal}\n\n"
+        f"**Để làm gì:** {why}\n\n"
+        "**Cách đọc:** bảng/hình ngay dưới là bằng chứng; trạng thái của mục áp dụng cho population ghi trong artifact, không tự mở rộng ra toàn bộ nguồn."
+    )
+
+
+def result_note(stage, item_id):
+    prior = previous_item(stage, item_id)
+    status = prior.get("status", "chưa có kết quả trước")
+    reason = prior.get("reason")
+    reason = REASON_TRANSLATIONS.get(reason, reason)
+    meaning = {
+        "pass": "Đã đo đủ phạm vi của mục và chưa phát hiện điều kiện làm mục này thất bại.",
+        "measured": "Đã có phép đo thực nghiệm; insight nằm trong bảng/hình và được dùng cho quyết định downstream.",
+        "deviation": "Đã đo được và phát hiện sai lệch cần giữ như một giới hạn của dữ liệu.",
+        "not_measured": "Có thể có bằng chứng ở tập con, nhưng chưa đủ để kết luận cho toàn population của mục; đây không có nghĩa là dữ liệu hoàn toàn không tồn tại.",
+        "not_applicable": "Phép kiểm không phù hợp với schema/phạm vi nguồn hiện có; không nên tạo số liệu tượng trưng để lấp mục.",
+    }.get(status, "Cần chạy notebook để tạo kết quả chính thức.")
+    reason_text = f" **Lý do trực tiếp:** {reason}" if reason else ""
+    return markdown(
+        f"**Kết quả và ý nghĩa ({item_id} — `{status}`):** {meaning}{reason_text}"
+    )
+
+
+def add_section(cells, current_group, item_id):
+    group = item_group(item_id)
+    if group != current_group:
+        title, purpose = SECTION_GUIDE[group]
+        cells.append(markdown(f"## {title}\n\n{purpose}"))
+    return group
 
 
 COMMON = """
@@ -292,13 +397,13 @@ display(selected_counts)
                 blocks[key] = (
                     f"skip({key!r},'not_measured','Chưa có field profile đầy đủ cho mọi resource. Audit/auth có bằng chứng tập con ở các mục tương ứng.')"
                 )
+    current_group = None
     for key, body in blocks.items():
-        explanation = INTERPRET[key.split(".")[0]]
+        current_group = add_section(cells, current_group, key)
         cells += [
-            markdown(
-                f"## {key}\n\n{explanation}\n\n**Phạm vi và quyết định:** đọc bảng/flag ngay bên dưới. Khi population chỉ là audit/auth, không diễn giải thành kết quả toàn corpus."
-            ),
+            item_intro("A", key),
             code(OVERRIDES.get(key, body)),
+            result_note("A", key),
         ]
     cells += [
         markdown("""## Quyết định cho feature và giai đoạn tiếp theo
@@ -815,9 +920,12 @@ with run.measure('B9'):
 """,
         ),
     ]
+    current_group = None
     for item_id, desc, code_body in b_blocks:
-        cells.append(markdown(f"## {item_id}\n\n{desc}"))
+        current_group = add_section(cells, current_group, item_id)
+        cells.append(item_intro("B", item_id, desc))
         cells.append(code(code_body))
+        cells.append(result_note("B", item_id))
     cells.append(code("run.finish()"))
     save("02_behavior.ipynb", cells)
 
@@ -1014,9 +1122,12 @@ with run.measure('C7'):
 """,
         ),
     ]
+    current_group = None
     for item_id, desc, code_body in c_blocks:
-        cells.append(markdown(f"## {item_id}\n\n{desc}"))
+        current_group = add_section(cells, current_group, item_id)
+        cells.append(item_intro("C", item_id, desc))
         cells.append(code(code_body))
+        cells.append(result_note("C", item_id))
     cells.append(code("run.finish()"))
     save("03_features.ipynb", cells)
 

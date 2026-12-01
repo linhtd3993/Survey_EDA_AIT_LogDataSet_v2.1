@@ -14,9 +14,9 @@ source_manifest: ../../../data/sources/ait_lds.yaml
 
 | Stage | Run | Số mục | Trạng thái | Số hình |
 | --- | --- | --- | --- | --- |
-| A | ait_lds-A-20261201T212454Z-5e9052c79c1e | 44 | {'pass': 6, 'not_measured': 31, 'not_applicable': 5, 'deviation': 2} | 4 |
-| B | ait_lds-B-20261201T212516Z-0b5ec52c3660 | 23 | {'measured': 18, 'not_applicable': 5} | 14 |
-| C | ait_lds-C-20261201T212523Z-34ac7e8519d5 | 7 | {'measured': 7} | 7 |
+| A | ait_lds-A-20261201T214709Z-b8595a0aeab2 | 44 | {'pass': 6, 'not_measured': 31, 'not_applicable': 5, 'deviation': 2} | 4 |
+| B | ait_lds-B-20261201T214745Z-15e934f82cd4 | 23 | {'measured': 18, 'not_applicable': 5} | 14 |
+| C | ait_lds-C-20261201T214755Z-43a2a193d498 | 7 | {'measured': 7} | 7 |
 
 Snapshot `ait-auth-v3` được tạo từ 73,373 dòng `auth.log*`, gồm 51,907 development events và 18,536 holdout events. B có 18 mục `measured`; C có 7 mục `measured`. `not_applicable` là giới hạn có bằng chứng, không phải phép đo thất bại.
 

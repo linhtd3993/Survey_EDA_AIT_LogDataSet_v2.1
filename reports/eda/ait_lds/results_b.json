@@ -3,12 +3,12 @@
   "source_id": "ait_lds",
   "stage": "B",
   "run": {
-    "run_id": "ait_lds-B-20261201T212516Z-0b5ec52c3660",
+    "run_id": "ait_lds-B-20261201T214745Z-15e934f82cd4",
     "mode": "full",
     "execution_status": "completed",
-    "started_at": "2026-12-01T21:25:16Z",
-    "finished_at": "2026-12-01T21:25:19Z",
-    "git_commit": "b9be6d56cdfffa4f28f3923c8f93ee58bf4bcebc",
+    "started_at": "2026-12-01T21:47:45Z",
+    "finished_at": "2026-12-01T21:47:50Z",
+    "git_commit": "973bbb028388726b893ea270e3cfa068318f48aa",
     "git_dirty": true,
     "environment": {
       "python": "3.12.10",
@@ -125,7 +125,7 @@
   },
   "references": {
     "template": {
-      "path": "reports/eda/ait_lds/runs/ait_lds-B-20261201T212516Z-0b5ec52c3660/inputs/template.md",
+      "path": "reports/eda/ait_lds/runs/ait_lds-B-20261201T214745Z-15e934f82cd4/inputs/template.md",
       "sha256": "525d1ceaa6cd5d8febf202d1102b3451e80b96809dfafe641dfdac0bf0f48bf4"
     },
     "datasheet": {
@@ -146,15 +146,15 @@
     },
     "parent_a": {
       "path": "reports/eda/ait_lds/results_a.json",
-      "sha256": "b310f828ffb81e2f64fee6ca8707b8f5bc1d8cd96c4d4cf527281c29b5194213"
+      "sha256": "7f2bb5a542148df3dd6b6ab659a0b9ef7db13d49534b862e954161b3c2798b05"
     },
     "behavior_code": {
       "path": "src/ait_eda/behavior.py",
       "sha256": "bdcb6eec1e2f0bbe095f9cfb6054504fd39e7687e7450b65e06ce4f3ce0e3313"
     },
     "notebook": {
-      "path": "reports/eda/ait_lds/runs/ait_lds-B-20261201T212516Z-0b5ec52c3660/inputs/notebook.ipynb",
-      "sha256": "aab724378c87f1fd6bafa5a55149b326e86efeaac9d8f0f3043a549bb5d0ed63"
+      "path": "reports/eda/ait_lds/runs/ait_lds-B-20261201T214745Z-15e934f82cd4/inputs/notebook.ipynb",
+      "sha256": "1cf0842e843433e2ebfa08dc2204738e87b19c39b0f347cf7483d21ee2bcf795"
     }
   },
   "resources": [
@@ -2823,7 +2823,7 @@
     {
       "artifact_id": "fig_B1_1_b1_1_ccdf",
       "kind": "figure",
-      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T212516Z-0b5ec52c3660/B1.1_b1_1_ccdf.png",
+      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T214745Z-15e934f82cd4/B1.1_b1_1_ccdf.png",
       "item_ids": [
         "B1.1"
       ],
@@ -2847,7 +2847,7 @@
     {
       "artifact_id": "fig_B1_1_b1_1_failure_hist",
       "kind": "figure",
-      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T212516Z-0b5ec52c3660/B1.1_b1_1_failure_hist.png",
+      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T214745Z-15e934f82cd4/B1.1_b1_1_failure_hist.png",
       "item_ids": [
         "B1.1"
       ],
@@ -2871,7 +2871,7 @@
     {
       "artifact_id": "fig_B1_2_b1_2_lorenz",
       "kind": "figure",
-      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T212516Z-0b5ec52c3660/B1.2_b1_2_lorenz.png",
+      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T214745Z-15e934f82cd4/B1.2_b1_2_lorenz.png",
       "item_ids": [
         "B1.2"
       ],
@@ -2895,7 +2895,7 @@
     {
       "artifact_id": "fig_B2_b2_window_dist",
       "kind": "figure",
-      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T212516Z-0b5ec52c3660/B2_b2_window_dist.png",
+      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T214745Z-15e934f82cd4/B2_b2_window_dist.png",
       "item_ids": [
         "B2"
       ],
@@ -2919,7 +2919,7 @@
     {
       "artifact_id": "fig_B2_b2_novelty_rates",
       "kind": "figure",
-      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T212516Z-0b5ec52c3660/B2_b2_novelty_rates.png",
+      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T214745Z-15e934f82cd4/B2_b2_novelty_rates.png",
       "item_ids": [
         "B2"
       ],
@@ -2943,7 +2943,7 @@
     {
       "artifact_id": "fig_B3_1_b3_1_session_ccdf",
       "kind": "figure",
-      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T212516Z-0b5ec52c3660/B3.1_b3_1_session_ccdf.png",
+      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T214745Z-15e934f82cd4/B3.1_b3_1_session_ccdf.png",
       "item_ids": [
         "B3.1"
       ],
@@ -2967,7 +2967,7 @@
     {
       "artifact_id": "fig_B3_2_b3_2_transition_matrix",
       "kind": "figure",
-      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T212516Z-0b5ec52c3660/B3.2_b3_2_transition_matrix.png",
+      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T214745Z-15e934f82cd4/B3.2_b3_2_transition_matrix.png",
       "item_ids": [
         "B3.2"
       ],
@@ -2991,7 +2991,7 @@
     {
       "artifact_id": "fig_B5_1_b5_1_stability",
       "kind": "figure",
-      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T212516Z-0b5ec52c3660/B5.1_b5_1_stability.png",
+      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T214745Z-15e934f82cd4/B5.1_b5_1_stability.png",
       "item_ids": [
         "B5.1"
       ],
@@ -3015,7 +3015,7 @@
     {
       "artifact_id": "fig_B5_2_b5_2_cold_start",
       "kind": "figure",
-      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T212516Z-0b5ec52c3660/B5.2_b5_2_cold_start.png",
+      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T214745Z-15e934f82cd4/B5.2_b5_2_cold_start.png",
       "item_ids": [
         "B5.2"
       ],
@@ -3039,7 +3039,7 @@
     {
       "artifact_id": "fig_B5_3_b5_3_segment_stability",
       "kind": "figure",
-      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T212516Z-0b5ec52c3660/B5.3_b5_3_segment_stability.png",
+      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T214745Z-15e934f82cd4/B5.3_b5_3_segment_stability.png",
       "item_ids": [
         "B5.3"
       ],
@@ -3063,7 +3063,7 @@
     {
       "artifact_id": "fig_B6_1_b6_1_numeric_assoc",
       "kind": "figure",
-      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T212516Z-0b5ec52c3660/B6.1_b6_1_numeric_assoc.png",
+      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T214745Z-15e934f82cd4/B6.1_b6_1_numeric_assoc.png",
       "item_ids": [
         "B6.1"
       ],
@@ -3087,7 +3087,7 @@
     {
       "artifact_id": "fig_B6_2_b6_2_cat_assoc",
       "kind": "figure",
-      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T212516Z-0b5ec52c3660/B6.2_b6_2_cat_assoc.png",
+      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T214745Z-15e934f82cd4/B6.2_b6_2_cat_assoc.png",
       "item_ids": [
         "B6.2"
       ],
@@ -3111,7 +3111,7 @@
     {
       "artifact_id": "fig_B6_3_b6_3_graph_degree",
       "kind": "figure",
-      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T212516Z-0b5ec52c3660/B6.3_b6_3_graph_degree.png",
+      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T214745Z-15e934f82cd4/B6.3_b6_3_graph_degree.png",
       "item_ids": [
         "B6.3"
       ],
@@ -3135,7 +3135,7 @@
     {
       "artifact_id": "fig_B7_b7_missingness",
       "kind": "figure",
-      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T212516Z-0b5ec52c3660/B7_b7_missingness.png",
+      "path": "reports/eda/ait_lds/figures/ait_lds-B-20261201T214745Z-15e934f82cd4/B7_b7_missingness.png",
       "item_ids": [
         "B7"
       ],

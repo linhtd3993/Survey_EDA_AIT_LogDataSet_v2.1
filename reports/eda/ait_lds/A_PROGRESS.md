@@ -2,7 +2,7 @@
 
 Kiểm cấu trúc, chất lượng và phạm vi kết luận; không nâng phép đo audit/auth thành kết luận cho mọi log family.
 
-Run: `ait_lds-A-20261201T212454Z-5e9052c79c1e`. Snapshot: `không áp dụng ở A`. Protocol: `không áp dụng ở A`.
+Run: `ait_lds-A-20261201T214709Z-b8595a0aeab2`. Snapshot: `không áp dụng ở A`. Protocol: `không áp dụng ở A`.
 
 | Mục | Câu hỏi | Trạng thái | Số bảng | Lý do / bằng chứng |
 | --- | --- | --- | --- | --- |

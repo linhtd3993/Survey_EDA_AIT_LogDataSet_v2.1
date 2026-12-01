@@ -2,7 +2,7 @@
 
 Đo feature chọn từ B và kiểm replay C5 trên 1.000 đơn vị thật.
 
-Run: `ait_lds-C-20261201T212523Z-34ac7e8519d5`. Snapshot: `ait-auth-v3`. Protocol: `protocol`.
+Run: `ait_lds-C-20261201T214755Z-43a2a193d498`. Snapshot: `ait-auth-v3`. Protocol: `protocol`.
 
 | Mục | Câu hỏi | Trạng thái | Số bảng | Lý do / bằng chứng |
 | --- | --- | --- | --- | --- |

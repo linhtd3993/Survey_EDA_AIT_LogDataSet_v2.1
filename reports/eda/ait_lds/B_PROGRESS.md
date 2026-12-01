@@ -2,7 +2,7 @@
 
 Đo hành vi trên development snapshot đã publish; không đọc holdout hoặc annotation.
 
-Run: `ait_lds-B-20261201T212516Z-0b5ec52c3660`. Snapshot: `ait-auth-v3`. Protocol: `protocol`.
+Run: `ait_lds-B-20261201T214745Z-15e934f82cd4`. Snapshot: `ait-auth-v3`. Protocol: `protocol`.
 
 | Mục | Câu hỏi | Trạng thái | Số bảng | Lý do / bằng chứng |
 | --- | --- | --- | --- | --- |

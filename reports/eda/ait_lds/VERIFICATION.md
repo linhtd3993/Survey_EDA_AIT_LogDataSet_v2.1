@@ -6,9 +6,9 @@ Snapshot local: `ait-auth-v3`, gồm `70.443` events từ `73.373` dòng
 
 | Phần | Run | Kết quả |
 | --- | --- | --- |
-| A | `ait_lds-A-20261201T212454Z-5e9052c79c1e` | 44 mục, 4 PNG; 6 pass / 2 deviation / 5 not applicable / 31 not measured |
-| B | `ait_lds-B-20261201T212516Z-0b5ec52c3660` | 23 mục, 14 PNG; 18 measured / 5 not applicable / 0 not measured |
-| C | `ait_lds-C-20261201T212523Z-34ac7e8519d5` | 7/7 measured, 7 PNG; C5 1.000 units / 4.000 comparisons, 0 mismatch |
+| A | `ait_lds-A-20261201T214709Z-b8595a0aeab2` | 44 mục, 4 PNG; 6 pass / 2 deviation / 5 not applicable / 31 not measured |
+| B | `ait_lds-B-20261201T214745Z-15e934f82cd4` | 23 mục, 14 PNG; 18 measured / 5 not applicable / 0 not measured |
+| C | `ait_lds-C-20261201T214755Z-43a2a193d498` | 7/7 measured, 7 PNG; C5 1.000 units / 4.000 comparisons, 0 mismatch |
 
 ## Kiểm tra đã chạy
 
