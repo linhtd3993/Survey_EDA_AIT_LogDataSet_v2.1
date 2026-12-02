@@ -4,6 +4,14 @@ Repository cá nhân này chuẩn bị phần đóng góp AIT-LDS v2.1 cho HKDN 
 Bản hiện hành gồm Survey, EDA A/B/C, adapter `auth.log`, feature source-time
 replay, kết quả machine-readable, hình và test. Không có model hoặc chỉ số ATO.
 
+## Báo cáo HTML để trình bày
+
+Mở [báo cáo Survey & EDA AIT-LDS](reports/presentation/ait_lds_survey_eda.html)
+bằng trình duyệt: đủ 8 phần, 11 biểu đồ nhúng, phụ lục 74 mục và nút in/lưu PDF.
+HTML dùng kết quả tích hợp Team 2 mới hơn tại `4db8d6e` (snapshot
+`ait-auth-team2-v1`); các mục trạng thái lab bên dưới vẫn mô tả bản cá nhân cũ.
+Xem [hướng dẫn và cách tạo lại](reports/presentation/README.md).
+
 ## Trạng thái hiện hành
 
 | Phần | Kết quả |
