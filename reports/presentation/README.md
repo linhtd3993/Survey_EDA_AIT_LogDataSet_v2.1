@@ -1,8 +1,21 @@
 # Báo cáo trình bày AIT-LDS
 
-Mở `ait_lds_survey_eda.html` bằng Chrome, Edge hoặc Firefox. HTML chứa đủ 8 phần,
-11 biểu đồ nhúng và phụ lục 74 mục A/B/C; không cần server hay kết nối mạng.
-Nút **In / Lưu PDF** mở hộp thoại in. Phụ lục tự mở khi in để không bỏ sót nội dung.
+Mở `ait_lds_survey_eda.html` bằng Chrome, Edge hoặc Firefox. HTML gồm 8 trang,
+17 biểu đồ SVG vẽ từ bảng tổng hợp, 2 hình gốc và phụ lục 74 mục A/B/C.
+Tất cả dữ liệu/hình/mã đều nhúng trong một file; không cần server hay kết nối mạng.
+Nút **In / Lưu PDF** in toàn bộ 8 trang và 74 mục, kể cả khi đang lọc phụ lục.
+
+## Cách trình bày và tương tác
+
+- Sidebar chuyển giữa các trang; mỗi trang có kết luận, KPI, biểu đồ và hệ quả.
+- Trang chất lượng: chọn scenario cho timestamp; chọn scenario/family cho dòng
+  theo ngày. Bộ lọc chỉ đổi biểu đồ tương ứng, không đổi các KPI toàn nguồn.
+- Trang feature: chọn feature để xem định nghĩa, phân vị, độ thưa và quyết định.
+- Phụ lục: lọc A/B/C, trạng thái hoặc tìm câu hỏi; mở “Bằng chứng” xem lý do gốc.
+- Rê chuột trên biểu đồ SVG để xem giá trị qua tooltip trình duyệt.
+
+Không có bộ lọc role: snapshot AIT hiện chưa xác minh role theo thời điểm.
+Không tạo bộ lọc development theo scenario khi bảng B/C chưa có breakdown đó.
 
 ## Nguồn kết quả
 
@@ -29,16 +42,19 @@ checkout Team 2; không cần raw ZIP, snapshot, khóa HMAC hoặc chạy lại 
 
 Generator giữ các run ID của bản trình bày này để tránh đưa số liệu mới vào phần
 diễn giải cũ. Khi có run mới, cần rà lại nội dung, biểu đồ và số liệu trước khi
-cập nhật `expected_runs` trong script rồi tạo lại HTML. SHA-256 nguồn và hình nhúng
+cập nhật `EXPECTED_RUNS` trong script rồi tạo lại HTML. SHA-256 nguồn và hình nhúng
 được đọc lại mỗi lần tạo. Không dùng script này để thay đổi kết quả EDA.
 
-## Nội dung 8 phần
+Giao diện/nội dung được lưu tại `dashboard.template.html`; script đọc JSON và
+nhúng các bảng tổng hợp cần thiết. HTML là bản để mở/gửi; template là nguồn biên tập.
 
-1. Tóm tắt điều hành và quyết định sử dụng.
-2. Dataset, phạm vi resource, actor và thời gian.
-3. Quy trình và vai trò nhóm file.
-4. EDA A: cấu trúc, chất lượng và giới hạn toàn corpus.
-5. EDA B: tập trung hoạt động, failure, novelty, phiên và missingness.
-6. EDA C: bốn feature, coverage, phân phối, tương quan, ổn định, replay.
-7. Mức phù hợp với từng nhu cầu HKDN.
-8. Hạn chế, nguồn bằng chứng và phụ lục A/B/C.
+## Nội dung 8 trang
+
+1. Tổng quan: sáu phát hiện chính và phân bố action/outcome.
+2. Dataset và phương pháp: từ corpus đa nguồn tới snapshot auth.
+3. Chất lượng: timestamp, ngoài cửa sổ, khối lượng intake theo ngày.
+4. Hành vi nền: tập trung theo account, lifecycle phiên, khác biệt action.
+5. Network và chuỗi: missingness, novelty, độ nhạy phiên, chuyển tiếp.
+6. Feature: coverage, giá trị 0, phân vị, tương quan, PSI, source-time replay.
+7. Quyết định: dùng AIT cho phần nào của HKDN và việc cần nghiên cứu thêm.
+8. Phụ lục: kết quả có diễn giải, lý do gốc, nhóm file, giới hạn và provenance.
