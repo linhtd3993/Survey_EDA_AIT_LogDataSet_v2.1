@@ -10,11 +10,10 @@ import json
 import subprocess
 from pathlib import Path
 
-
 EXPECTED_RUNS = {
-    "a": "ait_lds-A-20261201T233006Z-f906280aaa62",
-    "b": "ait_lds-B-20261201T233026Z-0bcbe33637fc",
-    "c": "ait_lds-C-20261201T233033Z-3f9dd8721e06",
+    "a": "ait_lds-A-20261203T155512Z-85f32f2552f4",
+    "b": "ait_lds-B-20261203T155545Z-8ce510ba6d88",
+    "c": "ait_lds-C-20261203T155557Z-d82e5e0766a9",
 }
 TABLE_IDS = {
     "archive_inventory", "timestamp_parse", "time_scope", "daily_volume",

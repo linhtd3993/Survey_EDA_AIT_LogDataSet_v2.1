@@ -1,0 +1,42 @@
+schema_version: "1.0.0"
+source: ait_lds
+source_release: "2.1"
+feature_module: src/ait_eda/features.py
+snapshot_dependency: outputs/pipeline/ait_lds/current.json
+time_axis: source_event_time
+availability_assumption: "source_time_replay_offline_only (availability_status=unknown)"
+cutoff_rule: "strict_less_than_source_event_time (ties excluded)"
+warmup_rule: "insufficient_history when zero prior events exist for account_key"
+
+features:
+  - name: prior_event_count_1h
+    dtype: integer
+    grain: account_key
+    window: "1h"
+    source_b_basis: "B1.1 / B5.1"
+    missing_handling: "null when feature_status=insufficient_history"
+    analyst_meaning: "So luong su kien xac thuc/phien truoc do cua tai khoan trong 1 gio gan nhat."
+
+  - name: action_unseen_before
+    dtype: integer
+    grain: account_key
+    window: "all_prior_history"
+    source_b_basis: "B3.2 / B5.2"
+    missing_handling: "null when feature_status=insufficient_history"
+    analyst_meaning: "Co bao hieu action_type hien tai chua tung xuat hien trong lich su truoc do cua tai khoan."
+
+  - name: failed_login_count_1h
+    dtype: integer
+    grain: account_key
+    window: "1h"
+    source_b_basis: "B1.1"
+    missing_handling: "null when feature_status=insufficient_history"
+    analyst_meaning: "So lan dang nhap that bai (SSH/PAM) cua tai khoan trong 1 gio truoc thoi diem hien tai."
+
+  - name: distinct_network_count_24h
+    dtype: integer
+    grain: account_key
+    window: "24h"
+    source_b_basis: "B2 / B5.2"
+    missing_handling: "null when feature_status=insufficient_history"
+    analyst_meaning: "So luong network_key (IP nguon da gia danh hoa) khac nhau trong 24 gio truoc do."

@@ -19,31 +19,34 @@ Không tạo bộ lọc development theo scenario khi bảng B/C chưa có break
 
 ## Nguồn kết quả
 
-Báo cáo sử dụng bản Team 2 `data/eda-ait_lds-Linh` tại `4db8d6e`, với run A/B/C
-`233006Z` / `233026Z` / `233033Z` của ngày 01/12/2026 UTC (02/12/2026 giờ Việt Nam).
-Phần 8 ghi run ID đầy đủ, SHA-256 JSON và liên kết về notebook/tài liệu nguồn.
-Kết quả này khác các run `ait-auth-v3` cũ trong `reports/eda/ait_lds/` của repo cá nhân.
-Các file lab cũ được giữ nguyên.
+Báo cáo sử dụng bản Team 2 được lưu trong thư mục `team2/` của repo cá nhân,
+được sao chép từ nhánh `data/eda-ait_lds-Linh` tại `4db8d6e`, với run A/B/C
+`ait_lds-A-20261203T155512Z-85f32f2552f4`,
+`ait_lds-B-20261203T155545Z-8ce510ba6d88` và
+`ait_lds-C-20261203T155557Z-d82e5e0766a9` của ngày 03/12/2026 UTC.
+Phần 8 ghi run ID đầy đủ, SHA-256 JSON và revision của repo cá nhân tại thời điểm
+tạo HTML. Kết quả khác các run `ait-auth-v3` cũ trong `legacy/`.
 
-Đây là tài liệu trình bày cá nhân. CI và nghiệm thu Team 2 được xác minh riêng.
-HTML chưa được thêm vào PR #33 của Team 2.
+Đây là tài liệu trình bày cá nhân. Notebook A/B/C và Team 2 normalize đã chạy local;
+CI/review của Team 2 là quy trình riêng. HTML không thuộc bộ file chuẩn trong PR Team 2.
 
 ## Tạo lại
 
 Chạy từ gốc Practice Project với Python 3.12+ (chỉ dùng thư viện chuẩn):
 
 ```powershell
-python scripts/build_presentation_html.py --source-root 'D:\CODE\HKND\CODE\team2_dev_for_ait\intern2_sgod_uth_2026_account_data_scientists_team2'
+python scripts/build_presentation_html.py --source-root 'team2'
 Start-Process '.\reports\presentation\ait_lds_survey_eda.html'
 ```
 
-Đổi đường dẫn `--source-root` nếu máy khác. Cần ba JSON và các hình tương ứng trong
-checkout Team 2; không cần raw ZIP, snapshot, khóa HMAC hoặc chạy lại EDA.
+Khi chạy ở thư mục gốc repo cá nhân, `team2/` là source root. Cần ba JSON và các
+hình tương ứng trong thư mục này; không cần raw ZIP, snapshot hay khóa HMAC để dựng
+lại riêng báo cáo HTML.
 
-Generator giữ các run ID của bản trình bày này để tránh đưa số liệu mới vào phần
-diễn giải cũ. Khi có run mới, cần rà lại nội dung, biểu đồ và số liệu trước khi
-cập nhật `EXPECTED_RUNS` trong script rồi tạo lại HTML. SHA-256 nguồn và hình nhúng
-được đọc lại mỗi lần tạo. Không dùng script này để thay đổi kết quả EDA.
+Generator ghim đúng ba run ID đã rà soát. Khi có run mới, cần rà lại nội dung,
+biểu đồ và số liệu trước khi cập nhật `EXPECTED_RUNS` trong script rồi tạo lại HTML.
+SHA-256 nguồn và hình nhúng được đọc lại mỗi lần tạo. Không dùng script này để
+thay đổi kết quả EDA.
 
 Giao diện/nội dung được lưu tại `dashboard.template.html`; script đọc JSON và
 nhúng các bảng tổng hợp cần thiết. HTML là bản để mở/gửi; template là nguồn biên tập.

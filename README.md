@@ -1,142 +1,66 @@
-# AIT-LDS Survey & EDA cho HKDN Team 2
+# AIT-LDS Survey và EDA
 
-Repository cá nhân này chuẩn bị phần đóng góp AIT-LDS v2.1 cho HKDN Team 2.
-Bản hiện hành gồm Survey, EDA A/B/C, adapter `auth.log`, feature source-time
-replay, kết quả machine-readable, hình và test. Không có model hoặc chỉ số ATO.
+Repo cá nhân này lưu bản lab, bộ chạy tương thích Team 2 và báo cáo trình bày AIT-LDS v2.1.
 
-## Báo cáo HTML để trình bày
+## Nơi làm việc chính
 
-Mở [báo cáo Survey & EDA AIT-LDS](reports/presentation/ait_lds_survey_eda.html)
-bằng trình duyệt: 8 trang theo phát hiện, 17 biểu đồ SVG, 2 hình gốc,
-bộ chọn/lọc dữ liệu, phụ lục 74 mục và nút in/lưu PDF.
-HTML dùng kết quả tích hợp Team 2 mới hơn tại `4db8d6e` (snapshot
-`ait-auth-team2-v1`); các mục trạng thái lab bên dưới vẫn mô tả bản cá nhân cũ.
-Xem [hướng dẫn và cách tạo lại](reports/presentation/README.md).
+- [`team2/`](team2/) là bản Practice Project dựa trên project Team 2 tại commit `4db8d6e`, cộng hai cấu hình AIT cần để tái lập Survey. Chạy lệnh pipeline từ thư mục này; mã xử lý, contract, mapping, notebook, kết quả và test nằm cùng một cây thư mục.
+- [`reports/presentation/ait_lds_survey_eda.html`](reports/presentation/ait_lds_survey_eda.html) là báo cáo HTML cá nhân, được tạo từ kết quả trong `team2/`.
+- [`legacy/`](legacy/) giữ notebook/lần chạy lab trước để đối chiếu; không dùng các kết quả cũ thay cho run hiện hành.
 
-## Trạng thái hiện hành
+## Phạm vi kết quả hiện có
 
-| Phần | Kết quả |
-| --- | --- |
-| Survey | Manifest nguồn, datasheet, phạm vi resource và ngữ nghĩa record đã có |
-| EDA A | 44 mục: 6 pass, 2 deviation, 5 not applicable, 31 not measured ở cấp toàn corpus; có 4 hình |
-| EDA B | 23 mục: 18 measured, 5 not applicable, không còn not measured; có 14 hình |
-| EDA C | 7/7 measured; C5 replay 1.000 đơn vị, 4.000 phép so sánh; có 7 hình |
-| Snapshot | `ait-auth-v3`: 51.907 development và 18.536 holdout events |
-| Tích hợp Team 2 | Còn cần reviewer chọn adapter stage hoặc mở rộng mapping reader cho ZIP syslog |
+Các con số B/C hiện tại là trên `auth.log*` đã chuẩn hóa, không phải toàn bộ họ log AIT. EDA A kiểm kê rộng hơn, nhưng 31/44 mục còn `not_measured` trên toàn corpus vì chưa có parser/mapping cho các resource khác. `audit.log*` được khảo sát một phần nhưng chưa vào snapshot B/C; OpenVPN, DNS, CPU, Web và Email cần parser cùng grain riêng.
 
-`not_applicable` là kết luận kỹ thuật có lý do: ví dụ AIT không có MFA hoặc
-GeoIP thật. Nó không được đổi thành phép đo chỉ để tăng tỷ lệ hoàn thành.
+| Giai đoạn | Trạng thái và phạm vi |
+|---|---|
+| Survey | Manifest 8 archive và datasheet ở `team2/data/` và `team2/research/` |
+| EDA 01 / A | 44 mục: 6 pass, 2 deviation, 5 not applicable, 31 not measured toàn corpus |
+| EDA 02 / B | 18/23 mục đo trên development snapshot `auth.log*` |
+| EDA 03 / C | 7/7 mục đo trên feature tạo từ snapshot `auth.log*` |
+| Team 2 normalize | Hoàn tất `purpose=events`: 73.373 auth-log lines, 70.443 accepted, 2.930 rejected (3,993%), ngưỡng AIT ghi trong manifest là 5% |
+| Team 2 research | `split/curate/freeze` chưa hoàn tất; normalize events không tạo annotation hay holdout nghiên cứu |
 
-## Cây thư mục
+Phân biệt “đã có notebook và kết quả chạy” với “đã phân tích toàn bộ dataset”. Báo cáo phải nêu rõ resource, population và mẫu số của từng phép đo.
 
-```text
-ait_lds_survey_eda/
-├── data/sources/                  # manifest nguồn; raw ZIP bị ignore
-├── research/
-│   ├── adapters/                  # đặc tả adapter syslog cục bộ
-│   ├── datasets/                  # datasheet, resource scope, record semantics
-│   ├── feature_specs/             # feature chọn từ EDA B
-│   └── protocols/                 # split, exposure, source-time replay
-├── src/ait_eda/                   # adapter, phép đo B, feature/replay C
-├── notebooks/eda/ait_lds/         # 01–03 canonical, đã chạy
-├── reports/eda/ait_lds/           # JSON, hình latest, báo cáo và quality log
-├── scripts/                       # intake, tạo snapshot, chạy/validate notebook
-├── tests/                         # test intake, parser, lineage, artifact, replay
-├── configs/                       # metadata công bố + cấu hình local mẫu
-└── legacy/                        # lab gốc, Toan reference, earlier runs; không nộp
-```
+B/C hiện dùng snapshot AIT riêng tạo bởi `ait_eda.pipeline.build` (51.907 development events, 18.536 holdout events), không dùng snapshot `normalize` của Team 2 (70.443 events). Holdout đã từng được xem trong lab nên không phải blind evaluation.
 
-## Kết luận dữ liệu
+## Chạy từ bản Team 2 trong repo cá nhân
 
-AIT phù hợp có điều kiện cho các câu hỏi về authentication/session/sudo trong
-namespace `(scenario, host)`, độ mới của network/device và feature lịch sử theo
-`source_event_time`. AIT không đủ để đánh giá ATO thực tế, MFA, impossible
-travel, precision/recall của gateway hoặc hoạt động online vì thiếu ground truth
-account-compromise độc lập và native `available_at`. Dòng không annotation
-không được coi là benign.
-
-Chi tiết nằm trong [datasheet](research/datasets/datasheets/ait_lds.md),
-[protocol](research/protocols/ait_lds.md) và
-[báo cáo EDA](reports/eda/ait_lds/report.md).
-
-## Chuẩn bị môi trường
+Đọc [`team2/README.md`](team2/README.md), [`team2/docs/guides/workflow.md`](team2/docs/guides/workflow.md) và [`team2/data/README.md`](team2/data/README.md) trước khi ingest. Cài môi trường từ thư mục `team2/`:
 
 ```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r configs\requirements.txt
+Set-Location team2
+uv sync --locked --group analysis
 ```
 
-Tạo `configs/local_paths.json` từ `configs/local_paths.example.json`, hoặc đặt:
+Đặt 8 ZIP `*_no-pcaps.zip` vào `team2/data/landing/ait_lds/` hoặc cấu hình `ABSG_INPUT_ROOT` theo hướng dẫn của Team 2. ZIP, output, snapshot, khóa HMAC và cấu hình local không được commit. Mapping `mappings/ait_lds/auth_log.yaml` chạy bằng `--purpose events`; ngưỡng reject 5% được chọn theo kết quả đo 3,993%, không thay mặc định chung 1%. Đây chưa phải luồng research có split/curate/freeze.
+
+Để tái lập Survey A, hai file `team2/configs/archives.csv` và `team2/configs/published_windows.csv` khai báo fingerprint archive và cửa sổ thời gian. Ba script Survey dùng cùng landing path; `inventory.py` đếm cả dòng timed, còn `verify.py` đối soát tổng dòng và annotation.
+
+Ba notebook A/B/C có output nằm tại `team2/notebooks/eda/ait_lds/`. Bản sạch trong `source/` là input đã bỏ output/count; runner dùng nó để pin hash và truy vết kết quả JSON. Không xóa `source/` nếu chưa đổi quy trình provenance và tạo lại JSON.
+
+## So sánh với dataset khác trong Team 2
+
+Trong `team2/notebooks/eda/`, AIT, LANL và RBA đều có ba notebook 01–03. AIT có thêm ba notebook sạch trong `source/` vì runner ghim SHA-256 đầu vào; đây không phải ba phép EDA khác. AIT có 3 JSON kết quả và 25 hình latest-run. Reader, mapping, snapshot AIT, hai cấu hình inventory và test là phần riêng cần để chạy ZIP AIT; hai datasheet phụ giải thích resource scope và ngữ nghĩa record. Báo cáo tiến độ/lab dư so với cấu trúc chuẩn, được giữ trong nhánh cá nhân để tham khảo, không phải đầu ra bắt buộc nộp Team 2.
+
+## Thay đổi trong bản Practice Project
+
+- Bản gốc nhánh Team 2 tại `4db8d6e` có 167 file được theo dõi; bản cá nhân giữ các mã nguồn cần thiết. Một bản `data_integrity_audit.md` trùng byte với tài liệu đã lưu trong `legacy/` được loại khỏi thư mục báo cáo đang chạy.
+- Sửa `inventory.py` để đếm đúng các dòng log có timestamp; sửa đường dẫn archive cũ sang `data/landing/ait_lds/` trong ba script Survey. Chạy lại Survey/verify trên đủ tám archive.
+- Cập nhật notebook A/B/C, JSON và 25 hình theo lần chạy ngày 03/12; các hình/run cũ ngày 01/12 không đưa vào bộ hiện hành. Bản notebook `source/` giữ đầu vào sạch có hash để tái lập.
+- Cập nhật report generator để ghi đúng mapping/reader Team 2 và phân biệt normalize `purpose=events` với snapshot AIT riêng dùng cho B/C.
+- Hai file `configs/archives.csv` và `configs/published_windows.csv` được thêm vì Survey cần chúng nhưng nhánh Team 2 nguồn không có trong snapshot đã sao chép.
+- Raw ZIP, normalized data, snapshot, khóa và thư mục scratch được giữ ở local/ignore; không đưa vào Git. `legacy/practice_pre_team2/` giữ bản lab cá nhân cũ để tra cứu.
+
+Kiểm chứng lần chạy này: Survey/verify qua đủ 8 archive; Team 2 normalize `events` cân bằng 73,373 dòng = 70,443 accepted + 2,930 rejected; EDA A/B/C sinh 44/23/7 mục và 25 hình. Ruff qua; pytest ghi nhận 288 pass, 4 lỗi môi trường được cô lập và 5 ca liên quan chạy lại đều pass. Đây chưa phải luồng Team 2 `research` split/curate/freeze.
+
+## Tạo lại báo cáo HTML
+
+Từ thư mục gốc repo cá nhân:
 
 ```powershell
-$env:ABSG_TEAM2_ROOT = 'D:\path\to\intern2_sgod_uth_2026_account_data_scientists_team2'
+python scripts/build_presentation_html.py --source-root team2
 ```
 
-Không commit `configs/local_paths.json`.
-
-## Chuẩn bị Survey/EDA A từ raw local
-
-Đặt đúng tám file `*_no-pcaps.zip` trong `data/archives/`. Có thể tải và kiểm
-checksum theo metadata đã đăng ký:
-
-```powershell
-.\.venv\Scripts\python.exe scripts\download.py
-.\.venv\Scripts\python.exe scripts\archive_manifest.py
-$env:AIT_RUN_ID = 'ait-v21-hkdn-a-01'
-.\.venv\Scripts\python.exe scripts\inventory.py
-.\.venv\Scripts\python.exe scripts\extended_time.py
-.\.venv\Scripts\python.exe scripts\profile_events.py
-.\.venv\Scripts\python.exe scripts\verify.py
-```
-
-Các lệnh trên sinh inventory, totals và manifest dưới `outputs/`; tất cả bị
-ignore vì chứa artifact lớn hoặc đường dẫn cục bộ.
-
-## Tạo snapshot B/C
-
-Mỗi `run_id` chỉ được xuất bản một lần. Không tái sử dụng tên snapshot cũ.
-
-```powershell
-$env:PYTHONPATH = 'src'
-.\.venv\Scripts\python.exe -c "from pathlib import Path; from ait_eda.pipeline import build; from ait_eda.runtime import resolve_team2_root; root=Path.cwd(); print(build(root, resolve_team2_root(root), 'ait-auth-v4'))"
-```
-
-Pipeline kiểm hash raw, giả danh hóa account/network/device bằng HMAC, kiểm tập
-con contract/quality dùng cho adapter, ghi hash + row count cho CSV và cập nhật
-`outputs/pipeline/ait_lds/current.json` nguyên tử. Khóa HMAC nằm dưới
-`outputs/private/` và tuyệt đối không được nộp.
-
-## Chạy EDA A/B/C và kiểm thử
-
-```powershell
-.\.venv\Scripts\python.exe scripts\prepare_submission_notebooks.py
-.\.venv\Scripts\python.exe scripts\run_submission.py --stages ABC --run-id ait-v21-hkdn-a-01
-.\.venv\Scripts\python.exe scripts\write_submission_reports.py
-$env:PYTHONPATH = 'src'
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
-```
-
-`run_submission.py` tự tìm checkout Team 2 từ biến môi trường, file cấu hình
-local hoặc vị trí checkout lân cận. Nó chạy từng notebook trong kernel sạch,
-validate output inline và validate JSON theo writer Team 2.
-
-## File nộp và file sinh ra
-
-[SUBMISSION_FILES.md](reports/eda/ait_lds/SUBMISSION_FILES.md) là manifest dành
-cho reviewer, phân biệt rõ:
-
-- file cần đưa vào nhánh đóng góp Team 2;
-- file được runner sinh và nên commit như kết quả EDA;
-- snapshot/raw/key/config local không được commit;
-- nội dung trong `legacy/` chỉ để đối chiếu, không nộp.
-
-Đặc tả [AIT auth adapter](research/adapters/ait_lds_auth_log.yaml) không tự nhận
-là mapping declarative đã hợp schema Team 2. AIT là ZIP syslog; Team 2 cần phê
-duyệt adapter stage hoặc bổ sung reader trước khi hợp nhất vào pipeline chung.
-
-## Quy tắc Git
-
-Làm việc trên nhánh cá nhân. Trước khi chuyển file sang repository nhóm, tạo
-nhánh mới từ `origin/dev`, chỉ chép các file trong manifest nộp, chạy test ở mốc
-Team 2 hiện hành và mở PR vào `dev`. Không push trực tiếp vào `dev`/`master` và
-không đưa raw data, output local hoặc secret vào Git.
+Báo cáo là sản phẩm trình bày riêng, không thay notebook, report hoặc kết quả chuẩn trong `team2/reports/eda/ait_lds/`.

@@ -1,0 +1,138 @@
+mapping_spec_version: 0.4.0
+mapping_id: ait_lds.auth_log
+mapping_version: 0.1.0
+source:
+  source_id: ait_lds
+  release: "2.1"
+  identity_namespace: ait_lds.2.1
+  resource: auth_log_archives
+  reader:
+    format: ait_syslog_zip
+    encoding: utf-8
+    compression: none
+  columns:
+    - scenario
+    - host
+    - source_time
+    - account_identity
+    - target_account_identity
+    - network_identity
+    - device_identity
+    - auth_method
+    - auth_factor
+    - event_class
+    - action_type
+    - stage
+    - outcome
+    - parse_reason
+  null_values: []
+target:
+  contract: contracts/account_events.odcs.yaml
+  version: 0.6.1
+  object: account_events
+privacy_policy_version: 0.3.0
+identity:
+  strategy: file_record
+  key_fields: []
+  scope_fields: []
+time:
+  event_time: {input: null, status: unknown}
+  observed_at: {input: null, status: unknown}
+  available_at: {input: null, status: unknown}
+constants: {}
+rules:
+  - inputs: [scenario]
+    category: provenance
+    action: drop
+    outputs: []
+    reason: Scenario is embedded in scoped identifiers and retained in input lineage only.
+  - inputs: [host]
+    category: device_identifier
+    action: drop
+    outputs: []
+    reason: Raw hostname is embedded in scoped identifiers and never published.
+  - inputs: [source_time]
+    category: behavior_context
+    action: keep
+    outputs: [source_event_time]
+    transform: copy
+    on_missing: reject_record
+  - inputs: [account_identity]
+    category: account_identifier
+    action: pseudonymize
+    outputs: [account_key]
+    transform: identifier_hmac
+    on_missing: reject_record
+    options: {normalization: preserve_exact}
+  - inputs: [target_account_identity]
+    category: account_identifier
+    action: pseudonymize
+    outputs: [target_account_key]
+    transform: identifier_hmac
+    on_missing: "null"
+    options: {normalization: preserve_exact}
+  - inputs: [network_identity]
+    category: network_address
+    action: pseudonymize
+    outputs: [network_key]
+    transform: identifier_hmac
+    on_missing: "null"
+    options: {normalization: preserve_exact}
+  - inputs: [device_identity]
+    category: device_identifier
+    action: pseudonymize
+    outputs: [target_device_key]
+    transform: identifier_hmac
+    on_missing: reject_record
+    options: {normalization: preserve_exact}
+  - inputs: [auth_method]
+    category: behavior_context
+    action: keep
+    outputs: [auth_method]
+    transform: copy
+    on_missing: "null"
+  - inputs: [auth_factor]
+    category: behavior_context
+    action: keep
+    outputs: [auth_factor]
+    transform: copy
+    on_missing: "null"
+  - inputs: [event_class]
+    category: behavior_context
+    action: keep
+    outputs: [event_class]
+    transform: copy
+    on_missing: reject_record
+  - inputs: [action_type]
+    category: behavior_context
+    action: keep
+    outputs: [action_type]
+    transform: copy
+    on_missing: reject_record
+  - inputs: [stage]
+    category: behavior_context
+    action: keep
+    outputs: [stage]
+    transform: copy
+    on_missing: reject_record
+  - inputs: [outcome]
+    category: behavior_context
+    action: keep
+    outputs: [outcome]
+    transform: copy
+    on_missing: unknown
+  - inputs: [parse_reason]
+    category: provenance
+    action: drop
+    outputs: []
+    reason: Safe parser status is counted through DLQ; raw log content is never retained.
+labels: null
+limitations:
+  - Only auth.log and rotated auth.log members are parsed. Other AIT log families remain outside
+    this mapping and keep their EDA A not_measured status until separate mappings exist.
+  - Scenario and host are part of the pre-HMAC token, so identities cannot join across hosts or
+    scenarios. acct fields from audit.log are not used as actors by this mapping.
+  - source_time combines the source syslog clock with the year declared in dataset.yaml. The
+    source does not provide an independently verified UTC offset or available_at timestamp.
+  - Unsupported auth.log lines go to the pipeline DLQ with safe error codes. Their raw text is not
+    copied to standardized output, logs, result JSON or committed fixtures.

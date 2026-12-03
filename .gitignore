@@ -13,3 +13,18 @@ __pycache__/
 .ipynb_checkpoints/
 .env
 /configs/local_paths.json
+
+# Local Team 2 runtime state inside the personal practice copy.
+/team2/data/*
+!/team2/data/README.md
+!/team2/data/sources/
+/team2/data/sources/*
+!/team2/data/sources/*.yaml
+/team2/outputs/
+/team2/tmp/
+/team2/reports/eda/*/runs/
+/team2/reports/eda/*/intake_quality.json
+/team2/reports/eda/*/*.sample.json
+/team2/reports/eda/*/figures_sample/
+# Superseded AIT figures from the 2026-12-01 run; keep only the verified latest set.
+/team2/reports/eda/ait_lds/figures/*20261201T*/
